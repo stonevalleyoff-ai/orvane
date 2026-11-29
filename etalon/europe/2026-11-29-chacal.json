@@ -1,0 +1,726 @@
+{
+ "etalon": 1,
+ "experience": "chacal",
+ "protocole": {
+  "version": 2,
+  "date": "2026-11-27",
+  "empreinte": "1ba7dccf8893917e7fe1f63c2618a12b19e58a285aeae74e5892a09015b8fd31"
+ },
+ "monde": "europe",
+ "date": "2026-11-29",
+ "ans": 44,
+ "lieux": 223,
+ "reel": {
+  "IT": 1984,
+  "AT": 1987,
+  "SK": 1989,
+  "DE": 1997,
+  "CZ": 2006,
+  "CH": 2011,
+  "PL": 2015,
+  "DK": 2015,
+  "NL": 2016,
+  "FR": 2017
+ },
+ "ecarts": [
+  {
+   "pays": "IT",
+   "reel": 1984,
+   "simule": null,
+   "ecart": 41
+  },
+  {
+   "pays": "AT",
+   "reel": 1987,
+   "simule": null,
+   "ecart": 38
+  },
+  {
+   "pays": "SK",
+   "reel": 1989,
+   "simule": null,
+   "ecart": 36
+  },
+  {
+   "pays": "DE",
+   "reel": 1997,
+   "simule": null,
+   "ecart": 28
+  },
+  {
+   "pays": "CZ",
+   "reel": 2006,
+   "simule": null,
+   "ecart": 19
+  },
+  {
+   "pays": "CH",
+   "reel": 2011,
+   "simule": null,
+   "ecart": 14
+  },
+  {
+   "pays": "PL",
+   "reel": 2015,
+   "simule": null,
+   "ecart": 10
+  },
+  {
+   "pays": "DK",
+   "reel": 2015,
+   "simule": null,
+   "ecart": 10
+  },
+  {
+   "pays": "NL",
+   "reel": 2016,
+   "simule": null,
+   "ecart": 9
+  },
+  {
+   "pays": "FR",
+   "reel": 2017,
+   "simule": null,
+   "ecart": 8
+  }
+ ],
+ "tests": [
+  {
+   "id": "chacal-vague",
+   "nom": "La vague du chacal doré",
+   "valeur": [
+    null,
+    null,
+    null
+   ],
+   "valeur_dite": "écart médian sans fin (la plupart des pays jamais atteints) ; 0/10 pays atteints en 2024 — IT — (1984), AT — (1987), SK — (1989), DE — (1997), CZ — (2006), CH — (2011), PL — (2015), DK — (2015), NL — (2016), FR — (2017) | écart médian sans fin (la plupart des pays jamais atteints) ; 1/10 pays atteints en 2024 — IT — (1984), AT 1986 (1987), SK — (1989), DE — (1997), CZ — (2006), CH — (2011), PL — (2015), DK — (2015), NL — (2016), FR — (2017) | écart médian sans fin (la plupart des pays jamais atteints) ; 0/10 pays atteints en 2024 — IT — (1984), AT — (1987), SK — (1989), DE — (1997), CZ — (2006), CH — (2011), PL — (2015), DK — (2015), NL — (2016), FR — (2017)",
+   "cible": "au moins 8 pays sur 10 atteints, à moins de 8 ans des premières observations en médiane (une première observation est souvent un jeune de passage)",
+   "etat": "echec",
+   "nature": "validation"
+  }
+ ],
+ "graines": [
+  {
+   "graine": 1,
+   "tests": [
+    {
+     "id": "chacal-vague",
+     "nom": "La vague du chacal doré",
+     "valeur": null,
+     "valeur_dite": "écart médian sans fin (la plupart des pays jamais atteints) ; 0/10 pays atteints en 2024 — IT — (1984), AT — (1987), SK — (1989), DE — (1997), CZ — (2006), CH — (2011), PL — (2015), DK — (2015), NL — (2016), FR — (2017)",
+     "cible": "au moins 8 pays sur 10 atteints, à moins de 8 ans des premières observations en médiane (une première observation est souvent un jeune de passage)",
+     "etat": "echec",
+     "nature": "validation"
+    }
+   ],
+   "serie": [
+    {
+     "an": 1981,
+     "HR": 1134,
+     "BG": 3851,
+     "TR": 2263,
+     "GR": 759
+    },
+    {
+     "an": 1982,
+     "HR": 671,
+     "BG": 2155,
+     "TR": 1221,
+     "GR": 431
+    },
+    {
+     "an": 1983,
+     "HR": 395,
+     "BG": 1182,
+     "TR": 651,
+     "GR": 259,
+     "BA": 3
+    },
+    {
+     "an": 1984,
+     "HR": 235,
+     "BG": 636,
+     "TR": 348,
+     "GR": 152,
+     "RO": 10
+    },
+    {
+     "an": 1985,
+     "HR": 148,
+     "BG": 325,
+     "TR": 184,
+     "GR": 108,
+     "RO": 13
+    },
+    {
+     "an": 1986,
+     "HR": 103,
+     "BG": 167,
+     "TR": 99,
+     "GR": 73,
+     "RO": 11
+    },
+    {
+     "an": 1987,
+     "HR": 82,
+     "BG": 86,
+     "TR": 53,
+     "GR": 42,
+     "RO": 8
+    },
+    {
+     "an": 1988,
+     "HR": 46,
+     "BG": 41,
+     "TR": 28,
+     "GR": 25,
+     "RO": 9
+    },
+    {
+     "an": 1989,
+     "HR": 25,
+     "BG": 21,
+     "TR": 14,
+     "GR": 14,
+     "RO": 6
+    },
+    {
+     "an": 1990,
+     "HR": 13,
+     "BG": 11,
+     "TR": 7,
+     "GR": 5,
+     "RO": 2
+    },
+    {
+     "an": 1991,
+     "HR": 7,
+     "BG": 6,
+     "TR": 4
+    },
+    {
+     "an": 1992,
+     "HR": 2,
+     "BG": 3
+    },
+    {
+     "an": 1993
+    },
+    {
+     "an": 1994
+    },
+    {
+     "an": 1995
+    },
+    {
+     "an": 1996
+    },
+    {
+     "an": 1997
+    },
+    {
+     "an": 1998
+    },
+    {
+     "an": 1999
+    },
+    {
+     "an": 2000
+    },
+    {
+     "an": 2001
+    },
+    {
+     "an": 2002
+    },
+    {
+     "an": 2003
+    },
+    {
+     "an": 2004
+    },
+    {
+     "an": 2005
+    },
+    {
+     "an": 2006
+    },
+    {
+     "an": 2007
+    },
+    {
+     "an": 2008
+    },
+    {
+     "an": 2009
+    },
+    {
+     "an": 2010
+    },
+    {
+     "an": 2011
+    },
+    {
+     "an": 2012
+    },
+    {
+     "an": 2013
+    },
+    {
+     "an": 2014
+    },
+    {
+     "an": 2015
+    },
+    {
+     "an": 2016
+    },
+    {
+     "an": 2017
+    },
+    {
+     "an": 2018
+    },
+    {
+     "an": 2019
+    },
+    {
+     "an": 2020
+    },
+    {
+     "an": 2021
+    },
+    {
+     "an": 2022
+    },
+    {
+     "an": 2023
+    },
+    {
+     "an": 2024
+    }
+   ]
+  },
+  {
+   "graine": 7920,
+   "tests": [
+    {
+     "id": "chacal-vague",
+     "nom": "La vague du chacal doré",
+     "valeur": null,
+     "valeur_dite": "écart médian sans fin (la plupart des pays jamais atteints) ; 1/10 pays atteints en 2024 — IT — (1984), AT 1986 (1987), SK — (1989), DE — (1997), CZ — (2006), CH — (2011), PL — (2015), DK — (2015), NL — (2016), FR — (2017)",
+     "cible": "au moins 8 pays sur 10 atteints, à moins de 8 ans des premières observations en médiane (une première observation est souvent un jeune de passage)",
+     "etat": "echec",
+     "nature": "validation"
+    }
+   ],
+   "serie": [
+    {
+     "an": 1981,
+     "HR": 1133,
+     "BG": 3847,
+     "TR": 2264,
+     "GR": 757
+    },
+    {
+     "an": 1982,
+     "HR": 670,
+     "BG": 2147,
+     "TR": 1232,
+     "GR": 428
+    },
+    {
+     "an": 1983,
+     "HR": 396,
+     "BG": 1159,
+     "TR": 667,
+     "GR": 275
+    },
+    {
+     "an": 1984,
+     "HR": 232,
+     "BG": 621,
+     "TR": 352,
+     "GR": 177
+    },
+    {
+     "an": 1985,
+     "HR": 131,
+     "BG": 328,
+     "TR": 187,
+     "GR": 113,
+     "RS": 8
+    },
+    {
+     "an": 1986,
+     "HR": 69,
+     "BG": 169,
+     "TR": 99,
+     "GR": 70,
+     "RS": 11,
+     "AT": 4
+    },
+    {
+     "an": 1987,
+     "HR": 37,
+     "BG": 88,
+     "TR": 53,
+     "GR": 41,
+     "RS": 10,
+     "AT": 4
+    },
+    {
+     "an": 1988,
+     "HR": 19,
+     "BG": 46,
+     "TR": 30,
+     "GR": 20,
+     "RS": 7,
+     "AT": 3
+    },
+    {
+     "an": 1989,
+     "HR": 10,
+     "BG": 24,
+     "TR": 18,
+     "GR": 9,
+     "RS": 5,
+     "AT": 2
+    },
+    {
+     "an": 1990,
+     "HR": 5,
+     "BG": 12,
+     "TR": 13,
+     "GR": 5,
+     "RS": 3
+    },
+    {
+     "an": 1991,
+     "HR": 3,
+     "BG": 7,
+     "TR": 11
+    },
+    {
+     "an": 1992,
+     "BG": 4,
+     "TR": 9
+    },
+    {
+     "an": 1993,
+     "TR": 11
+    },
+    {
+     "an": 1994,
+     "TR": 6
+    },
+    {
+     "an": 1995,
+     "TR": 3
+    },
+    {
+     "an": 1996
+    },
+    {
+     "an": 1997
+    },
+    {
+     "an": 1998
+    },
+    {
+     "an": 1999
+    },
+    {
+     "an": 2000
+    },
+    {
+     "an": 2001
+    },
+    {
+     "an": 2002
+    },
+    {
+     "an": 2003
+    },
+    {
+     "an": 2004
+    },
+    {
+     "an": 2005
+    },
+    {
+     "an": 2006
+    },
+    {
+     "an": 2007
+    },
+    {
+     "an": 2008
+    },
+    {
+     "an": 2009
+    },
+    {
+     "an": 2010
+    },
+    {
+     "an": 2011
+    },
+    {
+     "an": 2012
+    },
+    {
+     "an": 2013
+    },
+    {
+     "an": 2014
+    },
+    {
+     "an": 2015
+    },
+    {
+     "an": 2016
+    },
+    {
+     "an": 2017
+    },
+    {
+     "an": 2018
+    },
+    {
+     "an": 2019
+    },
+    {
+     "an": 2020
+    },
+    {
+     "an": 2021
+    },
+    {
+     "an": 2022
+    },
+    {
+     "an": 2023
+    },
+    {
+     "an": 2024
+    }
+   ]
+  },
+  {
+   "graine": 15839,
+   "tests": [
+    {
+     "id": "chacal-vague",
+     "nom": "La vague du chacal doré",
+     "valeur": null,
+     "valeur_dite": "écart médian sans fin (la plupart des pays jamais atteints) ; 0/10 pays atteints en 2024 — IT — (1984), AT — (1987), SK — (1989), DE — (1997), CZ — (2006), CH — (2011), PL — (2015), DK — (2015), NL — (2016), FR — (2017)",
+     "cible": "au moins 8 pays sur 10 atteints, à moins de 8 ans des premières observations en médiane (une première observation est souvent un jeune de passage)",
+     "etat": "echec",
+     "nature": "validation"
+    }
+   ],
+   "serie": [
+    {
+     "an": 1981,
+     "HR": 1136,
+     "BG": 3857,
+     "TR": 2265,
+     "GR": 750
+    },
+    {
+     "an": 1982,
+     "HR": 690,
+     "BG": 2161,
+     "TR": 1228,
+     "GR": 400,
+     "RO": 4
+    },
+    {
+     "an": 1983,
+     "HR": 440,
+     "BG": 1156,
+     "TR": 640,
+     "GR": 231,
+     "RO": 59
+    },
+    {
+     "an": 1984,
+     "HR": 304,
+     "BG": 608,
+     "TR": 336,
+     "GR": 147,
+     "RO": 61
+    },
+    {
+     "an": 1985,
+     "HR": 235,
+     "BG": 318,
+     "TR": 178,
+     "GR": 100,
+     "RO": 47
+    },
+    {
+     "an": 1986,
+     "HR": 206,
+     "BG": 167,
+     "TR": 87,
+     "GR": 61,
+     "RO": 33
+    },
+    {
+     "an": 1987,
+     "HR": 192,
+     "BG": 88,
+     "TR": 42,
+     "GR": 33,
+     "RO": 21,
+     "HU": 4
+    },
+    {
+     "an": 1988,
+     "HR": 190,
+     "BG": 46,
+     "TR": 22,
+     "GR": 18,
+     "RO": 13,
+     "HU": 3
+    },
+    {
+     "an": 1989,
+     "HR": 188,
+     "BG": 24,
+     "TR": 11,
+     "GR": 10,
+     "RO": 8,
+     "HU": 2
+    },
+    {
+     "an": 1990,
+     "HR": 101,
+     "BG": 13,
+     "TR": 6,
+     "GR": 6,
+     "RO": 5
+    },
+    {
+     "an": 1991,
+     "HR": 54,
+     "BG": 7,
+     "TR": 3,
+     "GR": 2,
+     "RO": 3
+    },
+    {
+     "an": 1992,
+     "HR": 29,
+     "BG": 4
+    },
+    {
+     "an": 1993,
+     "HR": 16
+    },
+    {
+     "an": 1994,
+     "HR": 9
+    },
+    {
+     "an": 1995,
+     "HR": 3
+    },
+    {
+     "an": 1996
+    },
+    {
+     "an": 1997
+    },
+    {
+     "an": 1998
+    },
+    {
+     "an": 1999
+    },
+    {
+     "an": 2000
+    },
+    {
+     "an": 2001
+    },
+    {
+     "an": 2002
+    },
+    {
+     "an": 2003
+    },
+    {
+     "an": 2004
+    },
+    {
+     "an": 2005
+    },
+    {
+     "an": 2006
+    },
+    {
+     "an": 2007
+    },
+    {
+     "an": 2008
+    },
+    {
+     "an": 2009
+    },
+    {
+     "an": 2010
+    },
+    {
+     "an": 2011
+    },
+    {
+     "an": 2012
+    },
+    {
+     "an": 2013
+    },
+    {
+     "an": 2014
+    },
+    {
+     "an": 2015
+    },
+    {
+     "an": 2016
+    },
+    {
+     "an": 2017
+    },
+    {
+     "an": 2018
+    },
+    {
+     "an": 2019
+    },
+    {
+     "an": 2020
+    },
+    {
+     "an": 2021
+    },
+    {
+     "an": 2022
+    },
+    {
+     "an": 2023
+    },
+    {
+     "an": 2024
+    }
+   ]
+  }
+ ],
+ "comptes": {
+  "ok": 0,
+  "limite": 0,
+  "echec": 1
+ }
+}

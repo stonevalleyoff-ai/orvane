@@ -1,0 +1,740 @@
+{
+ "etalon": 1,
+ "experience": "loup",
+ "protocole": {
+  "version": 2,
+  "date": "2026-11-27",
+  "empreinte": "1ba7dccf8893917e7fe1f63c2618a12b19e58a285aeae74e5892a09015b8fd31"
+ },
+ "monde": "europe",
+ "date": "2026-11-29",
+ "ans": 31,
+ "lieux": 96,
+ "reel": {
+  "1992": 2,
+  "2000": 35,
+  "2005": 60,
+  "2010": 190,
+  "2015": 300,
+  "2018": 430,
+  "2020": 580,
+  "2023": 1100
+ },
+ "tests": [
+  {
+   "id": "loup-arrivee",
+   "nom": "Le loup arrive en France",
+   "valeur": [
+    1994,
+    1994,
+    1993
+   ],
+   "cible": "au plus tard en 1995 (le premier en 1992)",
+   "etat": "ok",
+   "nature": "reglage",
+   "valeur_dite": "1994 | 1994 | 1993"
+  },
+  {
+   "id": "loup-cent",
+   "nom": "Cent loups en France",
+   "valeur": [
+    2012,
+    2010,
+    2011
+   ],
+   "cible": "vers 2008 (± 6 ans)",
+   "etat": "ok",
+   "nature": "reglage",
+   "valeur_dite": "2012 | 2010 | 2011"
+  },
+  {
+   "id": "loup-2023",
+   "nom": "Les loups de France en 2023",
+   "valeur": [
+    314,
+    331,
+    262
+   ],
+   "cible": "~1100 (à moins d'un facteur 3)",
+   "etat": "limite",
+   "nature": "reglage",
+   "valeur_dite": "314 | 331 | 262"
+  }
+ ],
+ "graines": [
+  {
+   "graine": 1,
+   "tests": [
+    {
+     "id": "loup-arrivee",
+     "nom": "Le loup arrive en France",
+     "valeur": 1994,
+     "cible": "au plus tard en 1995 (le premier en 1992)",
+     "etat": "ok",
+     "nature": "reglage"
+    },
+    {
+     "id": "loup-cent",
+     "nom": "Cent loups en France",
+     "valeur": 2012,
+     "cible": "vers 2008 (± 6 ans)",
+     "etat": "ok",
+     "nature": "reglage"
+    },
+    {
+     "id": "loup-2023",
+     "nom": "Les loups de France en 2023",
+     "valeur": 314,
+     "cible": "~1100 (à moins d'un facteur 3)",
+     "etat": "limite",
+     "nature": "reglage"
+    }
+   ],
+   "serie": [
+    {
+     "an": 1992,
+     "france": 0,
+     "lieux": 0,
+     "italie": 343
+    },
+    {
+     "an": 1993,
+     "france": 0,
+     "lieux": 0,
+     "italie": 355
+    },
+    {
+     "an": 1994,
+     "france": 4,
+     "lieux": 1,
+     "italie": 376
+    },
+    {
+     "an": 1995,
+     "france": 8,
+     "lieux": 2,
+     "italie": 404
+    },
+    {
+     "an": 1996,
+     "france": 18,
+     "lieux": 4,
+     "italie": 434
+    },
+    {
+     "an": 1997,
+     "france": 20,
+     "lieux": 4,
+     "italie": 478
+    },
+    {
+     "an": 1998,
+     "france": 22,
+     "lieux": 4,
+     "italie": 514
+    },
+    {
+     "an": 1999,
+     "france": 24,
+     "lieux": 4,
+     "italie": 536
+    },
+    {
+     "an": 2000,
+     "france": 26,
+     "lieux": 4,
+     "italie": 513
+    },
+    {
+     "an": 2001,
+     "france": 32,
+     "lieux": 5,
+     "italie": 521
+    },
+    {
+     "an": 2002,
+     "france": 35,
+     "lieux": 5,
+     "italie": 539
+    },
+    {
+     "an": 2003,
+     "france": 38,
+     "lieux": 5,
+     "italie": 562
+    },
+    {
+     "an": 2004,
+     "france": 46,
+     "lieux": 6,
+     "italie": 585
+    },
+    {
+     "an": 2005,
+     "france": 51,
+     "lieux": 6,
+     "italie": 615
+    },
+    {
+     "an": 2006,
+     "france": 57,
+     "lieux": 6,
+     "italie": 646
+    },
+    {
+     "an": 2007,
+     "france": 63,
+     "lieux": 6,
+     "italie": 688
+    },
+    {
+     "an": 2008,
+     "france": 70,
+     "lieux": 6,
+     "italie": 733
+    },
+    {
+     "an": 2009,
+     "france": 76,
+     "lieux": 6,
+     "italie": 781
+    },
+    {
+     "an": 2010,
+     "france": 85,
+     "lieux": 6,
+     "italie": 831
+    },
+    {
+     "an": 2011,
+     "france": 96,
+     "lieux": 6,
+     "italie": 887
+    },
+    {
+     "an": 2012,
+     "france": 107,
+     "lieux": 6,
+     "italie": 945
+    },
+    {
+     "an": 2013,
+     "france": 120,
+     "lieux": 6,
+     "italie": 1007
+    },
+    {
+     "an": 2014,
+     "france": 133,
+     "lieux": 6,
+     "italie": 1071
+    },
+    {
+     "an": 2015,
+     "france": 148,
+     "lieux": 7,
+     "italie": 1136
+    },
+    {
+     "an": 2016,
+     "france": 164,
+     "lieux": 7,
+     "italie": 1200
+    },
+    {
+     "an": 2017,
+     "france": 181,
+     "lieux": 7,
+     "italie": 1265
+    },
+    {
+     "an": 2018,
+     "france": 200,
+     "lieux": 8,
+     "italie": 1329
+    },
+    {
+     "an": 2019,
+     "france": 219,
+     "lieux": 8,
+     "italie": 1391
+    },
+    {
+     "an": 2020,
+     "france": 240,
+     "lieux": 8,
+     "italie": 1452
+    },
+    {
+     "an": 2021,
+     "france": 267,
+     "lieux": 10,
+     "italie": 1507
+    },
+    {
+     "an": 2022,
+     "france": 290,
+     "lieux": 10,
+     "italie": 1561
+    },
+    {
+     "an": 2023,
+     "france": 314,
+     "lieux": 10,
+     "italie": 1612
+    }
+   ]
+  },
+  {
+   "graine": 7920,
+   "tests": [
+    {
+     "id": "loup-arrivee",
+     "nom": "Le loup arrive en France",
+     "valeur": 1994,
+     "cible": "au plus tard en 1995 (le premier en 1992)",
+     "etat": "ok",
+     "nature": "reglage"
+    },
+    {
+     "id": "loup-cent",
+     "nom": "Cent loups en France",
+     "valeur": 2010,
+     "cible": "vers 2008 (± 6 ans)",
+     "etat": "ok",
+     "nature": "reglage"
+    },
+    {
+     "id": "loup-2023",
+     "nom": "Les loups de France en 2023",
+     "valeur": 331,
+     "cible": "~1100 (à moins d'un facteur 3)",
+     "etat": "limite",
+     "nature": "reglage"
+    }
+   ],
+   "serie": [
+    {
+     "an": 1992,
+     "france": 0,
+     "lieux": 0,
+     "italie": 343
+    },
+    {
+     "an": 1993,
+     "france": 0,
+     "lieux": 0,
+     "italie": 355
+    },
+    {
+     "an": 1994,
+     "france": 4,
+     "lieux": 1,
+     "italie": 370
+    },
+    {
+     "an": 1995,
+     "france": 9,
+     "lieux": 2,
+     "italie": 385
+    },
+    {
+     "an": 1996,
+     "france": 9,
+     "lieux": 2,
+     "italie": 417
+    },
+    {
+     "an": 1997,
+     "france": 13,
+     "lieux": 3,
+     "italie": 452
+    },
+    {
+     "an": 1998,
+     "france": 15,
+     "lieux": 3,
+     "italie": 500
+    },
+    {
+     "an": 1999,
+     "france": 16,
+     "lieux": 3,
+     "italie": 555
+    },
+    {
+     "an": 2000,
+     "france": 18,
+     "lieux": 3,
+     "italie": 620
+    },
+    {
+     "an": 2001,
+     "france": 29,
+     "lieux": 5,
+     "italie": 673
+    },
+    {
+     "an": 2002,
+     "france": 37,
+     "lieux": 6,
+     "italie": 719
+    },
+    {
+     "an": 2003,
+     "france": 42,
+     "lieux": 6,
+     "italie": 764
+    },
+    {
+     "an": 2004,
+     "france": 47,
+     "lieux": 6,
+     "italie": 808
+    },
+    {
+     "an": 2005,
+     "france": 53,
+     "lieux": 6,
+     "italie": 843
+    },
+    {
+     "an": 2006,
+     "france": 60,
+     "lieux": 6,
+     "italie": 869
+    },
+    {
+     "an": 2007,
+     "france": 66,
+     "lieux": 5,
+     "italie": 897
+    },
+    {
+     "an": 2008,
+     "france": 79,
+     "lieux": 6,
+     "italie": 920
+    },
+    {
+     "an": 2009,
+     "france": 93,
+     "lieux": 7,
+     "italie": 945
+    },
+    {
+     "an": 2010,
+     "france": 103,
+     "lieux": 7,
+     "italie": 976
+    },
+    {
+     "an": 2011,
+     "france": 115,
+     "lieux": 7,
+     "italie": 1007
+    },
+    {
+     "an": 2012,
+     "france": 128,
+     "lieux": 7,
+     "italie": 1042
+    },
+    {
+     "an": 2013,
+     "france": 142,
+     "lieux": 7,
+     "italie": 1080
+    },
+    {
+     "an": 2014,
+     "france": 157,
+     "lieux": 7,
+     "italie": 1122
+    },
+    {
+     "an": 2015,
+     "france": 174,
+     "lieux": 7,
+     "italie": 1165
+    },
+    {
+     "an": 2016,
+     "france": 192,
+     "lieux": 7,
+     "italie": 1211
+    },
+    {
+     "an": 2017,
+     "france": 211,
+     "lieux": 7,
+     "italie": 1253
+    },
+    {
+     "an": 2018,
+     "france": 232,
+     "lieux": 7,
+     "italie": 1300
+    },
+    {
+     "an": 2019,
+     "france": 241,
+     "lieux": 7,
+     "italie": 1348
+    },
+    {
+     "an": 2020,
+     "france": 263,
+     "lieux": 7,
+     "italie": 1396
+    },
+    {
+     "an": 2021,
+     "france": 288,
+     "lieux": 9,
+     "italie": 1442
+    },
+    {
+     "an": 2022,
+     "france": 303,
+     "lieux": 9,
+     "italie": 1485
+    },
+    {
+     "an": 2023,
+     "france": 331,
+     "lieux": 9,
+     "italie": 1535
+    }
+   ]
+  },
+  {
+   "graine": 15839,
+   "tests": [
+    {
+     "id": "loup-arrivee",
+     "nom": "Le loup arrive en France",
+     "valeur": 1993,
+     "cible": "au plus tard en 1995 (le premier en 1992)",
+     "etat": "ok",
+     "nature": "reglage"
+    },
+    {
+     "id": "loup-cent",
+     "nom": "Cent loups en France",
+     "valeur": 2011,
+     "cible": "vers 2008 (± 6 ans)",
+     "etat": "ok",
+     "nature": "reglage"
+    },
+    {
+     "id": "loup-2023",
+     "nom": "Les loups de France en 2023",
+     "valeur": 262,
+     "cible": "~1100 (à moins d'un facteur 3)",
+     "etat": "limite",
+     "nature": "reglage"
+    }
+   ],
+   "serie": [
+    {
+     "an": 1992,
+     "france": 0,
+     "lieux": 0,
+     "italie": 343
+    },
+    {
+     "an": 1993,
+     "france": 4,
+     "lieux": 1,
+     "italie": 350
+    },
+    {
+     "an": 1994,
+     "france": 12,
+     "lieux": 3,
+     "italie": 365
+    },
+    {
+     "an": 1995,
+     "france": 20,
+     "lieux": 5,
+     "italie": 387
+    },
+    {
+     "an": 1996,
+     "france": 21,
+     "lieux": 5,
+     "italie": 424
+    },
+    {
+     "an": 1997,
+     "france": 23,
+     "lieux": 5,
+     "italie": 469
+    },
+    {
+     "an": 1998,
+     "france": 25,
+     "lieux": 5,
+     "italie": 506
+    },
+    {
+     "an": 1999,
+     "france": 29,
+     "lieux": 5,
+     "italie": 539
+    },
+    {
+     "an": 2000,
+     "france": 33,
+     "lieux": 5,
+     "italie": 569
+    },
+    {
+     "an": 2001,
+     "france": 37,
+     "lieux": 5,
+     "italie": 599
+    },
+    {
+     "an": 2002,
+     "france": 43,
+     "lieux": 5,
+     "italie": 629
+    },
+    {
+     "an": 2003,
+     "france": 49,
+     "lieux": 5,
+     "italie": 664
+    },
+    {
+     "an": 2004,
+     "france": 61,
+     "lieux": 6,
+     "italie": 699
+    },
+    {
+     "an": 2005,
+     "france": 69,
+     "lieux": 6,
+     "italie": 740
+    },
+    {
+     "an": 2006,
+     "france": 77,
+     "lieux": 6,
+     "italie": 755
+    },
+    {
+     "an": 2007,
+     "france": 86,
+     "lieux": 7,
+     "italie": 767
+    },
+    {
+     "an": 2008,
+     "france": 90,
+     "lieux": 7,
+     "italie": 790
+    },
+    {
+     "an": 2009,
+     "france": 94,
+     "lieux": 7,
+     "italie": 825
+    },
+    {
+     "an": 2010,
+     "france": 99,
+     "lieux": 7,
+     "italie": 870
+    },
+    {
+     "an": 2011,
+     "france": 104,
+     "lieux": 7,
+     "italie": 918
+    },
+    {
+     "an": 2012,
+     "france": 111,
+     "lieux": 7,
+     "italie": 974
+    },
+    {
+     "an": 2013,
+     "france": 118,
+     "lieux": 7,
+     "italie": 1036
+    },
+    {
+     "an": 2014,
+     "france": 127,
+     "lieux": 7,
+     "italie": 1101
+    },
+    {
+     "an": 2015,
+     "france": 137,
+     "lieux": 7,
+     "italie": 1168
+    },
+    {
+     "an": 2016,
+     "france": 148,
+     "lieux": 7,
+     "italie": 1239
+    },
+    {
+     "an": 2017,
+     "france": 161,
+     "lieux": 7,
+     "italie": 1312
+    },
+    {
+     "an": 2018,
+     "france": 171,
+     "lieux": 7,
+     "italie": 1382
+    },
+    {
+     "an": 2019,
+     "france": 186,
+     "lieux": 7,
+     "italie": 1459
+    },
+    {
+     "an": 2020,
+     "france": 203,
+     "lieux": 7,
+     "italie": 1534
+    },
+    {
+     "an": 2021,
+     "france": 222,
+     "lieux": 8,
+     "italie": 1608
+    },
+    {
+     "an": 2022,
+     "france": 241,
+     "lieux": 8,
+     "italie": 1674
+    },
+    {
+     "an": 2023,
+     "france": 262,
+     "lieux": 9,
+     "italie": 1744
+    }
+   ]
+  }
+ ],
+ "comptes": {
+  "ok": 2,
+  "limite": 1,
+  "echec": 0
+ }
+}
