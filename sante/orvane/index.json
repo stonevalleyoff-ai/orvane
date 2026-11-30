@@ -3,6 +3,15 @@
  "monde": "orvane",
  "rapports": [
   {
+   "fichier": "2026-11-30.json",
+   "date": "2026-11-30",
+   "cycle": 70,
+   "titre": "Les carnivores de la genèse 7 tiennent ; leurs omnivores reculent, les souches s'étendent",
+   "resume": "Treize cycles depuis le 17 novembre, un chaque nuit à 03:06, sans trou. Les deux alertes du dernier rapport sont réglées : les retraits localisés ne se perdent plus depuis le 19 novembre, et les carnivores de la genèse 7 ne reculent plus depuis le correctif du 24 (satiété de 0,23 à 0,38). Leurs voisins omnivores, eux, perdent 2 % par cycle, avec une satiété de 0,08. Et les maladies gagnent : 382 767 bêtes infectées sur 18 lignées, dont 11 touchées par une souche que porte un insecte.",
+   "alertes": 3,
+   "a_surveiller": 4
+  },
+  {
    "fichier": "2026-11-17.json",
    "date": "2026-11-17",
    "cycle": 57,
