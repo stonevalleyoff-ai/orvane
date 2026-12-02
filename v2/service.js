@@ -107,6 +107,16 @@ async function lotsEnLigne(tampon, profil, id) {
   return { lots: out, lu: true };
 }
 
+// les jeux branchés sur le monde, et ce que chacun en montre (leur exposition) : lus comme la v1 les lit (hebergement/cycle.js,
+// profil.monde.pressions.jeux), dans le Supabase du monde ; publiés dans jeux.json, où chaque traducteur lit la sienne
+async function jeuxEnLigne(profil) {
+  const Pp = pressionsDe(profil), secret = secretDe(Pp);
+  if (SANS_RESEAU || !Pp || !Pp.jeux || !Pp.url || !Pp.cle || !secret) return null;
+  const r = await fetch(`${Pp.url.replace(/\/$/, '')}/rest/v1/rpc/${Pp.jeux}`, { method: 'POST', headers: { apikey: Pp.cle, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_secret: secret }) });
+  if (!r.ok) throw new Error(`Supabase ${r.status} : ${(await r.text()).slice(0, 300)}`);
+  return (await r.json()).filter(j => j && j.actif !== false).map(j => ({ id: j.id, nom: j.nom, actif: j.actif, exposition: j.exposition || {} }));
+}
+
 (async () => {
   const t0 = Date.now();
   const profil = lire('profil.json'); if (!profil || !profil.monde) throw new Error(`pas de profil : ${f('profil.json')}`);
@@ -131,6 +141,8 @@ async function lotsEnLigne(tampon, profil, id) {
   const tampon = lire('tampon.json', { dernier_id: 0 }), liens = lire('v2.json', null);
   let lus = { lots: [], lu: false }, echec = null;
   try { lus = await lotsEnLigne(tampon, profil, id); } catch (e) { echec = e.message || String(e); console.log(`::warning title=${id} · lots::${echec}. Le monde tourne sans ; les lots attendront.`); }
+  let jeux = null;
+  try { jeux = await jeuxEnLigne(profil); } catch (e) { echec = echec || e.message || String(e); console.log(`::warning title=${id} · jeux::${e.message || e}. Les jeux publiés restent ceux d'hier.`); }
   // les lots du dossier (lots/*.json : un lot, ou une liste ; comme la v1), rangés dans lots/traites/ une fois le jour publié
   const locaux = existe('lots') ? fs.readdirSync(f('lots')).filter(n => n.endsWith('.json')).sort() : [];
   for (const n of locaux) { try { const x = JSON.parse(fs.readFileSync(f('lots/' + n), 'utf8')); for (const [i, lot] of (Array.isArray(x) ? x : [x]).entries()) if (lot && typeof lot === 'object') lus.lots.push({ ...lot, _local: n, _id: lot._id ?? `${n}#${i}` }); } catch (e) { console.log(`lot illisible : ${n}`); } }
@@ -168,7 +180,7 @@ async function lotsEnLigne(tampon, profil, id) {
   fs.rmSync(f('morceaux'), { recursive: true, force: true });
   for (const [c, o] of Object.entries({ ...Dm, ...planches, ...herbier })) octets += ecrire('morceaux/' + c, o);
   if (premier || !existe('generation-0.json')) octets += ecrire('generation-0.json', P);
-  if (!existe('jeux.json')) ecrire('jeux.json', []);
+  if (jeux) ecrire('jeux.json', jeux, true); else if (!existe('jeux.json')) ecrire('jeux.json', []);
   const ecartes = Object.entries(tr.ecartes).reduce((s, [, n]) => s + n, 0);
   for (const n of locaux) { fs.mkdirSync(f('lots/traites'), { recursive: true }); fs.renameSync(f('lots/' + n), f('lots/traites/' + n)); }
   ecrire('tampon.json', { ...tampon, ...(enLigne.length ? { dernier_id: enLigne[enLigne.length - 1]._id, derniere_lecture: enLigne[enLigne.length - 1]._recu } : {}), dernier_jour: { lots: lus.lots.length, messages: tr.messages.length, ecartes: tr.ecartes, rejetes: ag.rejetes, doublons: ag.doublons } }, true);

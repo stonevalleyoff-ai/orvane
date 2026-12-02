@@ -216,6 +216,20 @@ node hebergement/cycle.js .essai --sans-reseau --cycles 5   # rejouer des lots s
 
 Le premier cycle part de l'amorce du profil (`monde.amorce`), et pose la naissance du monde (`monde.ne`). Une **fusion** se commande dans le profil (`monde.fusions : [{ id, source, part }]`) : le cycle de la nuit suivante verse la source dans le monde, une seule fois (docs/14). C'est ainsi que la mer d'Orvane (`mondes/marin/`) rejoint le monde d'Orvane (`mer-1`). Avec `ponts` (`{ id, source, ponts: 3 }`), la source devient plutôt un continent du monde, relié par quelques ponts (docs/23). De même, `monde.parcelles : { par: 4 }` découpe le monde en parcelles au cycle suivant, une fois pour toutes (docs/15) : l'état tourne alors par parcelle, l'instantané publié et l'historique restent par biome. Et `monde.synthetique : true` éveille la Mère au cycle suivant, une fois pour toutes : la vie synthétique (docs/16) ; `monde.flore : true`, la flore (docs/17), dont les plantes sont publiées à part (`flore.json`) ; `monde.pathogenes : true`, les souches (docs/18). Pour repartir de zéro : supprimer `etat.json`, `generation-0.json`, `instantane.json`, `historique.json`, `tampon.json`, et poser dans le profil `monde.renaitre` (une date, `"2026-11-06"`) : la passe suivante repart de `main` au lieu de la branche `publication`, une fois ; une autre date, une autre renaissance. Les traducteurs verront un monde neuf (autre naissance) et repartiront de sa génération 0.
 
+## Un monde de la V2
+
+Un monde dont le profil dit `monde.moteur = "v2"` (le lot K de la V2, `v2/REMPLACER-LA-V1.md`) tourne dans la même action, le même dossier (`mondes/<id>/`) et la même publication qu'un monde de la v1, mais c'est `v2/service.js` qui fait sa journée, et non `hebergement/cycle.js` :
+- **le rythme.** Une fois par jour, à `monde.heure`, il joue `monde.cycles_par_jour` cycles de la V2 (13 par défaut ; jamais un multiple de 12, sinon chaque jour publierait la même saison), et publie une fois. Les jours manqués se rattrapent, `monde.rattrapage` au plus ;
+- **l'état.** Il vit dans `etat.v2.gz` (l'état entier de la V2, compressé), repris de la publication comme celui de la v1. Le premier jour part de l'amorce (`monde.amorce`, d'ordinaire `amorce.v2.gz`, écrite à la main dans `main`). `etat.json` ne porte que ce que lisent la reprise, la veille et la sauvegarde (`cycle.n`, `cycle.date`, `monde.ne`) ;
+- **les lots.** Ils se lisent dans le Supabase du monde que nomme `monde.pressions.comme` (son URL, sa clé publique, le nom de son secret : rien n'est recopié), pour l'identifiant de ce monde-ci ;
+- **ce qui est publié.** La vue au format de la v1 (`instantane.json`, `flore.json`, `morceaux/`, `historique.json`), validée par le schéma de la v1 avant toute écriture, que les jeux lisent comme un monde de la v1 ; l'instantané de la V2 (`v2/instantane.json`) ; les liens entre les deux (`v2.json`) ; le journal des empreintes, pour rejouer un jour au bit près ;
+- **les gardes.** Son profil est vérifié par le service (`node v2/service.js --verifier-profil mondes/<id>/profil.json`), pas par le schéma de profil de la v1 ; `outils/reference.js` ne le mesure pas ; les archives et les sauvegardes le gardent comme les autres.
+
+```
+node v2/service.js orvane-v2 --sans-reseau --jours 1 --coeurs 4   # un jour, lots du dossier seulement
+node v2/service.js orvane-v2 --auto                               # les jours dus (ce que fait l'action)
+```
+
 ## La santé du moteur
 
 Chaque lundi, un rapport de santé du monde d'Orvane paraît dans l'Observatoire (vue Santé, docs/51). Ses mesures viennent de `outils/sante.js`, son récit d'une tâche planifiée. Les rapports vivent sur la branche `sante` (`sante/<monde>/index.json` et un fichier par rapport), jamais sur `main` : l'étape « les rapports de santé » du cycle les recopie dans le site à chaque passe. Un rapport poussé sur `sante` est en ligne dans l'heure ; sans la branche, le site se publie comme avant.
