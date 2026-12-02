@@ -1,0 +1,38 @@
+# Orvane V2 — la répétition du service, trente jours (le lot K, K5 : v2/REMPLACER-LA-V1.md, « Le lot K, en détail »).
+# Trente jours de suite du service sur le monde orvane-v2, chacun repris de ce que le précédent a publié, à 13 cycles par jour, sur la
+# machine des Actions, avec des pannes provoquées (v2/repetition.js) : un service tué au milieu (jour 5), Supabase injoignable (jour 9),
+# un état abîmé (jour 14), un jour sauté (jour 20). Chaque jour doit publier, ou laisser le monde tel qu'il était, et le lendemain
+# rattraper ; le jour 2 est rejoué au bit près. Elle ne tourne que sur la branche du lot, quand ce fichier change ; elle ne touche
+# jamais la branche publication ni un monde en ligne, et ne garde que son rapport et le dernier dossier publié (un artefact, sept jours).
+name: repetition-v2
+on:
+  push:
+    branches: [ccr-db88c291-cfred8]
+    paths: ['.github/workflows/repetition-v2.yml']
+permissions:
+  contents: read
+concurrency:
+  group: repetition-v2-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  repetition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: trente jours du service, et ses pannes
+        run: |
+          t0=$(date +%s)
+          node v2/repetition.js --amorce mondes/orvane-v2/amorce.v2.gz --dossier "$RUNNER_TEMP/rep/mondes/orvane-v2" --jours 30 --cycles-par-jour 13 \
+            --coeurs "$(nproc)" --sortie "$RUNNER_TEMP/rep/repetition.json" | tee "$RUNNER_TEMP/rep/repetition.txt"
+          { echo '```'; grep -E "✗|jour 2 rejoué|journal se suit|tout tient|ne tient pas" "$RUNNER_TEMP/rep/repetition.txt"; echo "$(( ($(date +%s) - t0) / 60 )) min en tout"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: l'artefact (le rapport et le dernier dossier publié, sept jours)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: repetition-v2
+          path: ${{ runner.temp }}/rep
+          retention-days: 7
+          if-no-files-found: ignore

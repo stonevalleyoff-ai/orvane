@@ -12,11 +12,11 @@
 // avancer de cycles_par_jour cycles par jour dû, sans trou ni doublon ; un jour rejoué depuis le même état, avec les mêmes lots, donne la
 // même empreinte (le jour 2 est rejoué).
 //   node v2/repetition.js --amorce monde.v2 --dossier /tmp/rep/mondes/orvane-v2 --v1 . [--jours 30] [--cycles-par-jour 1]
-//        [--pannes tue:5,supabase:9,abime:14,saute:20] [--sortie rapport.json]
+//        [--pannes tue:5,supabase:9,abime:14,saute:20] [--coeurs 4] [--sortie rapport.json]
 'use strict';
 const fs = require('fs'), path = require('path'), { spawnSync } = require('child_process');
 const a = process.argv.slice(2), arg = (k, d) => { const i = a.indexOf(k); return i >= 0 && a[i + 1] != null ? a[i + 1] : d; };
-const AMORCE = arg('--amorce'), D = path.resolve(arg('--dossier', '')), V1 = path.resolve(arg('--v1', path.join(__dirname, '..'))), JOURS = +arg('--jours', 30), CPJ = +arg('--cycles-par-jour', 1);
+const AMORCE = arg('--amorce'), D = path.resolve(arg('--dossier', '')), V1 = path.resolve(arg('--v1', path.join(__dirname, '..'))), JOURS = +arg('--jours', 30), CPJ = +arg('--cycles-par-jour', 1), COEURS = arg('--coeurs', '1');
 const PANNES = Object.fromEntries(String(arg('--pannes', 'tue:5,supabase:9,abime:14,saute:20')).split(',').filter(Boolean).map(x => { const [k, j] = x.split(':'); return [+j, k]; }));
 if (!AMORCE || !arg('--dossier')) { console.error('il faut --amorce <monde gardé> --dossier <dossier du monde>'); process.exit(2); }
 const SERVICE = path.join(__dirname, 'service.js'), copie = (de, vers) => { fs.rmSync(vers, { recursive: true, force: true }); fs.cpSync(de, vers, { recursive: true }); };
@@ -24,7 +24,7 @@ const jourDe = j => new Date(Date.UTC(2026, 11, 2 + j, 3, 30)).toISOString();   
 const lire = (n, d) => { try { return JSON.parse(fs.readFileSync(path.join(D, n), 'utf8')); } catch (e) { return d; } };
 function service(j, extra = {}) {
   const env = { ...process.env, ...(extra.env || {}) }, t0 = Date.now();
-  const r = spawnSync(process.execPath, ['--max-old-space-size=6000', SERVICE, 'orvane-v2', '--dossier', D, '--v1', V1, '--auto', '--maintenant', jourDe(j), ...(extra.args || [])],
+  const r = spawnSync(process.execPath, ['--max-old-space-size=6000', SERVICE, 'orvane-v2', '--dossier', D, '--v1', V1, '--auto', '--maintenant', jourDe(j), '--coeurs', COEURS, ...(extra.args || [])],
     { env, encoding: 'utf8', timeout: extra.timeout || 0, maxBuffer: 1 << 26 });
   return { code: r.status == null ? 'tué' : r.status, sortie: ((r.stdout || '') + (r.stderr || '')).trim().split('\n').slice(-2).join(' / ').slice(0, 300), s: Math.round((Date.now() - t0) / 1000) };
 }
@@ -78,7 +78,7 @@ for (let j = 1; j <= JOURS; j++) {
   // le rejeu : le jour 2, rejoué depuis le même état avec les mêmes lots, donne la même empreinte
   if (j === 2 && r.code === 0) {
     const ici = D + '.rejeu'; copie(AVANT, ici);
-    const rr = spawnSync(process.execPath, ['--max-old-space-size=6000', SERVICE, 'orvane-v2', '--dossier', ici, '--v1', V1, '--auto', '--maintenant', jourDe(j)], { encoding: 'utf8' });
+    const rr = spawnSync(process.execPath, ['--max-old-space-size=6000', SERVICE, 'orvane-v2', '--dossier', ici, '--v1', V1, '--auto', '--maintenant', jourDe(j), '--coeurs', COEURS], { encoding: 'utf8' });
     const a1 = (x.journal || {}).apres, a2 = ((JSON.parse(fs.readFileSync(path.join(ici, 'journal.json'), 'utf8')).at(-1)) || {}).apres;
     verif(rr.status === 0 && a1 && a1 === a2, `jour 2 rejoué : la même empreinte (${a1} · ${a2})`); fs.rmSync(ici, { recursive: true, force: true });
   }

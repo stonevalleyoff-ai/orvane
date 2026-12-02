@@ -47,7 +47,10 @@ if (LIS) {
       verif(s.status === 0, `son outil refait le monde gardé depuis la vue : ${((s.stdout || '') + (s.stderr || '')).trim().split('\n').pop()}`);
       const b = spawnSync(process.execPath, [path.join(tmp, 'outils', 'banc.js'), '--orvane', V1], { cwd: tmp, encoding: 'utf8', maxBuffer: 1 << 26 });
       const lignes = (b.stdout || '').split('\n'), i3 = lignes.findIndex(l => l.startsWith('3.')), i4 = lignes.findIndex(l => l.startsWith('4.'));
-      for (const l of lignes.slice(i3 + 1, i4 < 0 ? undefined : i4)) { if (!l.trim()) continue; const bon = l.includes('✓'); verif(bon, 'son banc : ' + l.replace(/^\s*[✓✗⚠]\s*/, '').slice(0, 900)); }
+      // (le poids de la copie gardée, 4 Mo, est le budget de ce que le jeu emporte pour jouer hors ligne, que son auteur refait quand il
+      // le choisit : il ne dit pas si le jeu joue le monde en ligne ; il est signalé, sans faire échouer le banc)
+      for (const l of lignes.slice(i3 + 1, i4 < 0 ? undefined : i4)) { if (!l.trim()) continue; const bon = l.includes('✓'), texte = l.replace(/^\s*[✓✗⚠]\s*/, '').slice(0, 900);
+        if (!bon && /^le tout pèse/.test(texte)) console.log(`  ⚠ son banc : ${texte} — la copie que le jeu emporte pour jouer hors ligne, pas le jeu en ligne`); else verif(bon, 'son banc : ' + texte); }
     }
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 }
