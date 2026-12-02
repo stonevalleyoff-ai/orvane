@@ -24,7 +24,7 @@ jobs:
         with: { node-version: '22' }
       - name: trente jours du service, et ses pannes
         run: |
-          t0=$(date +%s)
+          t0=$(date +%s); mkdir -p "$RUNNER_TEMP/rep"
           node v2/repetition.js --amorce mondes/orvane-v2/amorce.v2.gz --dossier "$RUNNER_TEMP/rep/mondes/orvane-v2" --jours 30 --cycles-par-jour 13 \
             --coeurs "$(nproc)" --sortie "$RUNNER_TEMP/rep/repetition.json" | tee "$RUNNER_TEMP/rep/repetition.txt"
           { echo '```'; grep -E "✗|jour 2 rejoué|journal se suit|tout tient|ne tient pas" "$RUNNER_TEMP/rep/repetition.txt"; echo "$(( ($(date +%s) - t0) / 60 )) min en tout"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
