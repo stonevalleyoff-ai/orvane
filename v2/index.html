@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orvane V2 · prototype</title>
+<meta name="description" content="Un monde vivant en petit, toutes ses couches : physique, biologie, cognition, écologie, compilateur. Beaucoup de cycles, pour voir ce qui émerge.">
+<meta name="theme-color" content="#0f1318">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f1318'/%3E%3Cellipse cx='16' cy='15' rx='9' ry='6' fill='%23ffb547'/%3E%3Cpath d='M10 20l-2 6M14 21l-1 5M18 21l1 5M22 20l2 6' stroke='%23ffb547' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="tete">
+  <a class="retour" href="../">← Fourre-tout</a>
+  <h1>Orvane <b>V2</b><span>prototype léger</span></h1>
+  <p>Un petit monde avec toutes les couches de la V2 : une physique à deux échelles (le soleil, l'énergie, le vent, l'eau, la matière ; la mécanique et les ondes), un génome ouvert, des cerveaux représentatifs qui apprennent en grandissant, se transmettent ce qu'ils ont appris et s'éprouvent dans une arène où traînent des pierres et des noix, une écologie qui compte des millions de bêtes, et un compilateur qui révèle ce que l'évolution a produit. Rien n'y est nommé d'avance : ni grimper, ni l'écholocation, ni le leurre, ni l'outil.</p>
+</header>
+
+<section class="commandes" aria-label="Commandes">
+  <div class="rangee">
+    <label>série <select id="serie"><option value="">…</option></select></label>
+    <button id="b-serie" class="principal">Voir la série</button>
+    <span class="ou">ou un monde en direct :</span>
+    <label>graine <input id="graine" type="number" value="4" min="1"></label>
+    <label>cycles <input id="cycles" type="number" value="400" step="100" min="10"></label>
+    <label>mode <select id="mode">
+      <option value="complet">complet</option>
+      <option value="sans_apprentissage">sans apprentissage</option>
+      <option value="cerveaux_figes">cerveaux figés (sans cognition)</option>
+      <option value="sans_evolution">sans évolution</option>
+    </select></label>
+    <button id="b-lancer">Lancer</button>
+    <button id="b-arreter" disabled>Arrêter</button>
+  </div>
+  <details class="lois">
+    <summary>Les lois du monde (fixées à sa naissance)</summary>
+    <div class="rangee">
+      <label>gravité <input id="gravite" type="range" min="3" max="30" step="0.1" value="9.8"><output id="o-gravite">9.8</output> m/s²</label>
+      <label>atténuation du son <input id="son" type="range" min="0.05" max="1" step="0.01" value="0.25"><output id="o-son">0.25</output> /m</label>
+      <label>lumière de la nuit <input id="nuit" type="range" min="0" max="0.2" step="0.005" value="0.01"><output id="o-nuit">0.01</output></label>
+    </div>
+  </details>
+  <div class="etat" id="etat">…</div>
+  <div class="barre"><i id="barre"></i></div>
+</section>
+
+<main class="grille">
+  <section class="panneau">
+    <h2>La carte</h2>
+    <p class="aide"><span id="carte-quoi">Un continent de zones de 250 km.</span> Leur habitat se lit sur leur état physique (le relief, l'eau, le couvert, les cavités) et change avec lui. Les ronds : les lignées qui y pèsent le plus ; un clic ouvre la fiche.</p>
+    <div class="rangee" style="margin-bottom:8px"><label>couche <select id="couche"></select></label><label><input type="checkbox" id="vent"> le vent</label></div>
+    <canvas id="carte" aria-label="La carte des zones et des lignées"></canvas>
+    <div class="legende" id="legende-carte"></div>
+  </section>
+  <section class="panneau">
+    <h2>Au fil des cycles</h2>
+    <p class="aide">Un cycle vaut un mois ; douze font une année.</p>
+    <div id="courbes"></div>
+  </section>
+  <section class="panneau large">
+    <h2>La généalogie des lignées</h2>
+    <p class="aide">Chaque trait est une lignée, de sa naissance à son extinction (†) ; les losanges, les capacités que le compilateur lui a reconnues ; les ronds creux, les comportements qu'il a observés sans les nommer. Un clic ouvre la fiche.</p>
+    <div class="genea" id="genealogie"></div>
+  </section>
+  <section class="panneau large">
+    <h2>La fiche</h2>
+    <div id="fiche"><p class="vide">Choisis une lignée sur la carte ou dans la généalogie.</p></div>
+  </section>
+  <section class="panneau large">
+    <h2>Le journal</h2>
+    <div class="filtres">
+      <label><input type="checkbox" value="nouveauté" checked> nouveautés</label>
+      <label><input type="checkbox" value="structure" checked> structures nouvelles</label>
+      <label><input type="checkbox" value="comportement" checked> comportements observés</label>
+      <label><input type="checkbox" value="dépendance" checked> dépendances nouvelles</label>
+      <label><input type="checkbox" value="convergence" checked> convergences</label>
+      <label><input type="checkbox" value="stratégie" checked> stratégies</label>
+      <label><input type="checkbox" value="speciation" checked> spéciations</label>
+      <label><input type="checkbox" value="extinction" checked> extinctions</label>
+      <label><input type="checkbox" value="transformation"> transformations</label>
+      <label><input type="checkbox" value="habitat"> habitats qui changent</label>
+    </div>
+    <ol class="journal" id="journal"></ol>
+  </section>
+</main>
+<footer>Un prototype, pas Orvane : ses lois, ses ancêtres et ses constantes sont des choix d'essai, dits dans <a href="LISEZ-MOI.md">LISEZ-MOI.md</a>. Déterministe : la même graine et les mêmes lois rendent le même monde.</footer>
+<div class="bulle" id="bulle" role="tooltip"></div>
+<script src="traducteur.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

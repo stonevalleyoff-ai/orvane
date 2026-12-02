@@ -37,7 +37,12 @@ jobs:
       - name: les mondes du dépôt respectent le contrat
         run: |
           r=0
-          for f in mondes/*/profil.json; do node outils/verifier.js "$f" --profil || r=1; done
+          for f in mondes/*/profil.json; do
+            # (un monde de la V2, profil.monde.moteur = "v2" : son profil est celui du service de la V2, qui le vérifie)
+            if [ "$(node -e 'try { process.stdout.write(String(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).monde?.moteur || "")) } catch (e) {}' "$f")" = v2 ]; then
+              node v2/service.js --verifier-profil "$f" || r=1; continue; fi
+            node outils/verifier.js "$f" --profil || r=1
+          done
           for f in mondes/*/instantane.json mondes/*/amorce.json; do [ -f "$f" ] && { node outils/verifier.js "$f" --instantane || r=1; }; done
           for f in mondes/*/bilans/*.json; do [ -f "$f" ] && { node outils/verifier.js "$f" || r=1; }; done   # (les bilans de saison, docs/4 : d'ordinaire dans la publication seulement)
           exit $r

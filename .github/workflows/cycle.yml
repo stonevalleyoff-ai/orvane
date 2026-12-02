@@ -74,8 +74,16 @@ jobs:
           for m in mondes/*/; do
             id="$(basename "$m")"
             [ -f "${m}profil.json" ] || { echo "$id : pas un monde hébergé (pas de profil.json), passé"; continue; }   # (des données, pas un monde)
-            if printf '%s' "$CYCLES" | grep -Eq '^[0-9]{1,4}$'; then set -- --cycles "$CYCLES"; else set -- --auto; fi
-            c=0; node hebergement/cycle.js "$id" "$@" || c=$?
+            moteur=$(node -e 'try { process.stdout.write(String(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).monde?.moteur || "v1")) } catch (e) { process.stdout.write("v1") }' "${m}profil.json")
+            if [ "$moteur" = v2 ]; then
+              # un monde de la V2 (v2/service.js ; v2/REMPLACER-LA-V1.md, le lot K) : chaque jour dû, profil.monde.cycles_par_jour cycles
+              # de la V2, une publication. « cycles », donné à la main, compte ici des jours, trois au plus (un jour de la V2 dure des minutes)
+              if printf '%s' "$CYCLES" | grep -Eq '^[0-9]{1,4}$'; then j=$CYCLES; [ "$j" -gt 3 ] && j=3; set -- --jours "$j"; else set -- --auto; fi
+              c=0; node --max-old-space-size=6000 v2/service.js "$id" "$@" --coeurs "$(nproc)" || c=$?
+            else
+              if printf '%s' "$CYCLES" | grep -Eq '^[0-9]{1,4}$'; then set -- --cycles "$CYCLES"; else set -- --auto; fi
+              c=0; node hebergement/cycle.js "$id" "$@" || c=$?
+            fi
             if [ "$c" = 2 ]; then echec=1                     # le monde a tourné, mais sans les lots en ligne (le message dit pourquoi)
             elif [ "$c" != 0 ]; then
               # un monde interrompu en route n'est pas publié à moitié : on rend son dossier tel qu'il était

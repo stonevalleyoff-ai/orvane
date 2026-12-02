@@ -4,8 +4,8 @@
 // (27 Mo réécrits par cycle quand il vivait dans `main`). `main` garde le code, et ce qu'un auteur écrit de chaque monde.
 //
 // Dans un dossier de monde (mondes/<id>/), deux sortes de fichiers :
-//  - ce qu'on écrit à la main, qui vient toujours de `main` : profil.json, amorce.json, ancetres.json, genese.json, et les lots ou
-//    les noms déposés à la main (lots/, noms/) ;
+//  - ce qu'on écrit à la main, qui vient toujours de `main` : profil.json, amorce.json (amorce.v2.gz pour un monde de la V2),
+//    ancetres.json, genese.json, et les lots ou les noms déposés à la main (lots/, noms/) ;
 //  - ce que le cycle écrit (etat.json, instantane.json, historique.json, tampon.json, flore.json, jeux.json, generation-0.json,
 //    chronique/, museum.json, morceaux/, bilans/, lots/traites/, noms/traites/) : il vient de la publication, sauf si `main` en porte
 //    un plus récent (son etat.json a un cycle plus avancé) ou un monde né à nouveau (un autre monde.ne). (Tout ce qui n'est ni écrit à
@@ -21,7 +21,7 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 
-const ECRITS = new Set(['profil.json', 'amorce.json', 'ancetres.json', 'genese.json']);   // ce qu'un auteur écrit d'un monde
+const ECRITS = new Set(['profil.json', 'amorce.json', 'amorce.v2.gz', 'ancetres.json', 'genese.json']);   // ce qu'un auteur écrit d'un monde (amorce.v2.gz : celle d'un monde de la V2)
 const DEPOTS = ['lots', 'noms'];                                                           // ce qu'on y dépose à la main ; le cycle en range ce qu'il a lu dans <dépôt>/traites/
 const lireEtat = d => { try { const E = JSON.parse(fs.readFileSync(path.join(d, 'etat.json'), 'utf8')); return { n: E.cycle?.n ?? null, ne: E.monde?.ne ?? null }; } catch (e) { return null; } };
 const copier = (a, b) => fs.cpSync(a, b, { recursive: true, force: true });

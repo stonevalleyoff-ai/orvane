@@ -1,0 +1,47 @@
+{
+ "regle": "Le correctif de la quête (après le lot D : la quête partagée entre les mets végétaux). La quête effective reste de 150 s par jour si, avec la quête partagée, les trois familles d'ancêtres (le rampeur, le brouteur, le chasseur) ont encore une lignée vivante au cycle 300 du monde complet, sur chacune des graines 4, 5 et 6 ; sinon, on retient la plus petite valeur de 200, 300 et 450 s qui le fait. C'est la règle d'origine (« calée pour que les ancêtres vivent »), écrite cette fois avant le calcul. Les graines 1, 2 et 3, celles des séries, n'y servent pas. Le monde maigre est la moitié de la valeur retenue. Un réglage : il passe presque par construction.",
+ "protocole": 7,
+ "retenue": 150,
+ "monde_maigre": 75,
+ "essais": [
+  {
+   "quete": 150,
+   "graine": 4,
+   "cycles": 300,
+   "familles": [
+    "rampeur",
+    "brouteur",
+    "chasseur"
+   ],
+   "toutes": true,
+   "biomasse_t": 513642,
+   "rassasie": 0.989
+  },
+  {
+   "quete": 150,
+   "graine": 5,
+   "cycles": 300,
+   "familles": [
+    "rampeur",
+    "brouteur",
+    "chasseur"
+   ],
+   "toutes": true,
+   "biomasse_t": 589,
+   "rassasie": 0.934
+  },
+  {
+   "quete": 150,
+   "graine": 6,
+   "cycles": 300,
+   "familles": [
+    "rampeur",
+    "brouteur",
+    "chasseur"
+   ],
+   "toutes": true,
+   "biomasse_t": 135,
+   "rassasie": 0.948
+  }
+ ]
+}

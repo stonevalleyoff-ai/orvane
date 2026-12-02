@@ -58,7 +58,9 @@ if (require.main === module) {
   const dossier = a.find((x, i) => !x.startsWith('--') && !OPTS.includes(a[i - 1]));
   if (!dossier) { console.error('node outils/reference.js <dossier qui contient mondes/> [--mondes a,b] [--sortie f.json] [--notes f.md] [--sans-cycle]'); process.exit(2); }
   const base = fs.existsSync(path.join(dossier, 'mondes')) ? path.join(dossier, 'mondes') : dossier, choisis = arg('--mondes') ? arg('--mondes').split(',') : null;
-  const ids = fs.readdirSync(base).filter(id => !id.startsWith('.') && fs.existsSync(path.join(base, id, 'etat.json')) && (!choisis || choisis.includes(id))).sort();
+  // (un monde de la V2, profil.monde.moteur = "v2", v2/service.js : son état n'est pas celui du moteur de la v1, il n'est pas mesuré ici)
+  const v2 = id => { try { return JSON.parse(fs.readFileSync(path.join(base, id, 'profil.json'), 'utf8')).monde?.moteur === 'v2'; } catch (e) { return false; } };
+  const ids = fs.readdirSync(base).filter(id => !id.startsWith('.') && fs.existsSync(path.join(base, id, 'etat.json')) && !v2(id) && (!choisis || choisis.includes(id))).sort();
   const R = { date: new Date().toISOString(), ...(arg('--source') ? { source: arg('--source') } : {}), moteur: Journal.moteur(racine), machine: { processeur: os.cpus()[0]?.model ?? null, coeurs: os.cpus().length, node: process.version }, fenetre_stabilite: FENETRE, mondes: {} };
   for (const id of ids) { const t0 = Date.now();
     try { R.mondes[id] = mesurer(path.join(base, id), !a.includes('--sans-cycle')); } catch (e) { R.mondes[id] = { erreur: String(e.message || e).slice(0, 300) }; }

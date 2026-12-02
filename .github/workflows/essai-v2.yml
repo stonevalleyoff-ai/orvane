@@ -1,0 +1,71 @@
+# Orvane V2 — l'essai du service, sur la machine des Actions (le lot K, K5 : v2/REMPLACER-LA-V1.md, « Le lot K, en détail »).
+# Il ne tourne que sur la branche du lot, et ne touche jamais la branche publication ni l'état d'un monde en ligne : il ne garde
+# qu'un artefact (sept jours).
+#  - les étalons de la V2 (node v2/etalons.js) ;
+#  - un monde d'essai, dans un dossier à part : le premier jour part de l'amorce (mondes/orvane-v2/amorce.v2.gz), le deuxième de ce que
+#    le premier a publié ; le deuxième jour, rejoué depuis le même état, doit donner la même empreinte ; la vue v1 publiée passe le banc
+#    de la vue (v2/bancvue.js). Sans amorce dans la branche, cette partie attend. Sans réseau : les lots en ligne ne sont pas lus ici.
+name: essai-v2
+on:
+  push:
+    branches: [ccr-db88c291-cfred8]
+    paths: ['v2/**', 'mondes/orvane-v2/**', 'hebergement/**', '.github/workflows/essai-v2.yml', '.github/workflows/cycle.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: essai-v2-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  etalons:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: la machine
+        run: echo "$(nproc) cœurs, $(free -g | awk '/Mem/ {print $2}') Go, node $(node --version)" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: les étalons de la V2
+        run: |
+          t0=$(date +%s)
+          node --max-old-space-size=6000 v2/etalons.js | tee "$RUNNER_TEMP/etalons.txt"
+          echo "$(tail -1 "$RUNNER_TEMP/etalons.txt") ($(( $(date +%s) - t0 )) s)" >> "$GITHUB_STEP_SUMMARY"
+          grep -q "étalons tiennent" "$RUNNER_TEMP/etalons.txt" && ! grep -q "✗" "$RUNNER_TEMP/etalons.txt"
+      - name: le profil du monde V2
+        run: |
+          if [ -f mondes/orvane-v2/profil.json ]; then node v2/service.js --verifier-profil mondes/orvane-v2/profil.json; else echo "pas encore de monde orvane-v2"; fi
+  jour:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: deux jours du monde d'essai, et le deuxième rejoué
+        run: |
+          if [ ! -f mondes/orvane-v2/amorce.v2.gz ]; then echo "pas encore d'amorce dans la branche : rien à essayer"; exit 0; fi
+          D="$RUNNER_TEMP/essai/mondes/orvane-v2"; mkdir -p "$D" && cp mondes/orvane-v2/profil.json "$D/"
+          jour() { node --max-old-space-size=6000 v2/service.js orvane-v2 --dossier "$1" --jours 1 --coeurs "$(nproc)" --sans-reseau --maintenant "$2" --amorce mondes/orvane-v2/amorce.v2.gz; }
+          jour "$D" 2026-12-03T03:30:00Z
+          cp -a "$D" "$RUNNER_TEMP/veille"
+          jour "$D" 2026-12-04T03:30:00Z
+          jour "$RUNNER_TEMP/veille" 2026-12-04T03:30:00Z
+          node -e '
+            const L = f => JSON.parse(require("fs").readFileSync(f, "utf8")), [a, b] = [L(process.argv[1]), L(process.argv[2])].map(j => j.at(-1));
+            const s = j => `cycles ${j.de} → ${j.a}, ${Math.round(j.duree_ms / 1000)} s (les cycles ${Math.round(j.duree_cycles_ms / 1000)} s), ${j.memoire_mo} Mo`;
+            console.log(`- le jour 2 : ${s(a)}\n- rejoué : ${s(b)}\n- empreintes : ${a.apres} · ${b.apres} → ${a.apres === b.apres ? "les mêmes" : "DIFFÉRENTES"}`);
+            if (a.apres !== b.apres) process.exit(1);' "$D/journal.json" "$RUNNER_TEMP/veille/journal.json" | tee -a "$GITHUB_STEP_SUMMARY"
+          du -sh "$D" "$D/etat.v2.gz" "$D/morceaux" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: la vue v1 publiée, au banc de la vue
+        run: |
+          D="$RUNNER_TEMP/essai/mondes/orvane-v2"; [ -f "$D/instantane.json" ] || { echo "rien de publié"; exit 0; }
+          node v2/bancvue.js "$D" | tee "$RUNNER_TEMP/banc.txt"; tail -1 "$RUNNER_TEMP/banc.txt" >> "$GITHUB_STEP_SUMMARY"
+      - name: l'artefact (le dossier du monde d'essai, sept jours)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: essai-v2
+          path: ${{ runner.temp }}/essai
+          retention-days: 7
+          if-no-files-found: ignore

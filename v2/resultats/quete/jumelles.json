@@ -1,0 +1,16 @@
+[
+ {
+  "quete": 150,
+  "mode": "partagee",
+  "bonne": 1009,
+  "mauvaise": 3,
+  "rapport": 360.568
+ },
+ {
+  "quete": 150,
+  "mode": "par_mets",
+  "bonne": 1050,
+  "mauvaise": 1029,
+  "rapport": 1.02
+ }
+]
