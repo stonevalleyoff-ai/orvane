@@ -53,7 +53,8 @@ jobs:
           jour "$RUNNER_TEMP/veille" 2026-12-04T03:30:00Z
           node -e '
             const L = f => JSON.parse(require("fs").readFileSync(f, "utf8")), [a, b] = [L(process.argv[1]), L(process.argv[2])].map(j => j.at(-1));
-            const s = j => `cycles ${j.de} → ${j.a}, ${Math.round(j.duree_ms / 1000)} s (les cycles ${Math.round(j.duree_cycles_ms / 1000)} s), ${j.memoire_mo} Mo`;
+            const med = x => { const y = [...x].sort((p, q) => p - q); return y.length ? y[y.length >> 1] : 0; }, c = j => j.cycles_ms || [];
+            const s = j => `cycles ${j.de} → ${j.a} sur ${j.coeurs} cœurs, ${Math.round(j.duree_ms / 1000)} s en tout ; un cycle ${(med(c(j).slice(0, -1)) / 1000).toFixed(1)} s (médiane), le dernier, qui compile, ${Math.round((c(j).at(-1) || 0) / 1000)} s ; ${j.memoire_mo} Mo au plus`;
             console.log(`- le jour 2 : ${s(a)}\n- rejoué : ${s(b)}\n- empreintes : ${a.apres} · ${b.apres} → ${a.apres === b.apres ? "les mêmes" : "DIFFÉRENTES"}`);
             if (a.apres !== b.apres) process.exit(1);' "$D/journal.json" "$RUNNER_TEMP/veille/journal.json" | tee -a "$GITHUB_STEP_SUMMARY"
           du -sh "$D" "$D/etat.v2.gz" "$D/morceaux" | tee -a "$GITHUB_STEP_SUMMARY"

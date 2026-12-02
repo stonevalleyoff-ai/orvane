@@ -152,11 +152,12 @@ async function jeuxEnLigne(profil) {
   const ag = Tp.agreger(tr.messages, vueM, M.etatTampon || {}, {});
   M.etatTampon = ag.etat;
   // les jours
-  const bassin = COEURS > 1 ? require('./parallele.js').creerBassin(COEURS) : null, n0 = M.cycle;
+  const bassin = COEURS > 1 ? require('./parallele.js').creerBassin(COEURS) : null, n0 = M.cycle, parCycle = [];
   try {
     for (let j = 0; j < jours; j++) for (let k = 0; k < C; k++) {
-      const dernier = j === jours - 1 && k === C - 1;
+      const dernier = j === jours - 1 && k === C - 1, tc = Date.now();
       await W.cycleParallele(M, { compiler: dernier, ...(j === 0 && k === 0 && ag.pressions.length ? { pressions: ag.pressions } : {}), ...(Object.keys(ag.vecu).length ? { vecu: ag.vecu } : {}) }, bassin);
+      parCycle.push(Date.now() - tc);   // (le dernier compile)
     }
   } finally { if (bassin) bassin.fermer(); }
   const tCycles = Date.now() - t0;
@@ -189,7 +190,7 @@ async function jeuxEnLigne(profil) {
   const historique = [...lire('historique.json', []).filter(h => h && h.cycle && h.cycle.n < P.cycle.n), alleger(P)].slice(-(P0.historique || 365));
   octets += ecrire('historique.json', historique);
   const journal = lire('journal.json', []);
-  journal.push({ date, de: n0, a: M.cycle, jours, cycles: M.cycle - n0, avant, apres, lots: lus.lots.length, messages: tr.messages.length, ecartes, pressions: ag.pressions, vecu: ag.vecu, duree_ms: Date.now() - t0, duree_cycles_ms: tCycles, memoire_mo: Math.round(process.resourceUsage().maxRSS / 1024) });
+  journal.push({ date, de: n0, a: M.cycle, jours, cycles: M.cycle - n0, avant, apres, lots: lus.lots.length, messages: tr.messages.length, ecartes, pressions: ag.pressions, vecu: ag.vecu, duree_ms: Date.now() - t0, duree_cycles_ms: tCycles, cycles_ms: parCycle, coeurs: COEURS, memoire_mo: Math.round(process.resourceUsage().maxRSS / 1024) });
   ecrire('journal.json', journal.slice(-400), true);
   ecrire('etat.json', { orvane: P.orvane, moteur: 'v2', monde: { id, ne }, cycle: { n: M.cycle, date } }, true);   // en dernier : la reprise de la v1 le lit
   const vivants = P.taxons.length, bio = Math.round((Date.now() - t0) / 1000);
