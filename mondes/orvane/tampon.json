@@ -1,0 +1,63 @@
+{
+ "lisse": {},
+ "dernier_id": 79,
+ "lisseQ": {
+  "dunouro": {
+   "montagne": {
+    "audace": {
+     "s": 0.0103,
+     "w": 0.0154
+    },
+    "taille": {
+     "s": 0.0065,
+     "w": 0.0154
+    },
+    "vitesse": {
+     "s": -0.0087,
+     "w": 0.0154
+    }
+   }
+  }
+ },
+ "derniere_lecture": "2026-12-04T11:09:22.21483+00:00",
+ "bilan": {
+  "orvane": "1.1",
+  "monde": {
+   "id": "orvane",
+   "ne": "2026-10-29T15:30:11.656Z"
+  },
+  "saison": {
+   "id": "an-0-automne",
+   "an": 0,
+   "nom": "automne",
+   "de": 75,
+   "a": 104
+  },
+  "compte": {
+   "de": 75,
+   "a": 75,
+   "cycles": 1,
+   "date_de": "2026-12-05T03:06:09.435Z",
+   "date_a": "2026-12-05T03:06:09.435Z"
+  },
+  "plafonds": {
+   "par_compte_cycle": 30,
+   "part_max_compte": 0.15,
+   "part_max_jeu": 0.5,
+   "part_max_population": 0.2,
+   "part_max_population_jeu": 0.05
+  },
+  "memoire_cycles": 5,
+  "jeux": {
+   "stone-valley": {
+    "nom": "Stone Valley",
+    "plafond": 0.05,
+    "lots": 1,
+    "evenements": 3,
+    "cycles": 1,
+    "taxons": {}
+   }
+  },
+  "noms": {}
+ }
+}
