@@ -1,0 +1,3494 @@
+{
+ "etalon": 1,
+ "protocole": {
+  "version": 2,
+  "date": "2026-11-27",
+  "empreinte": "1ba7dccf8893917e7fe1f63c2618a12b19e58a285aeae74e5892a09015b8fd31"
+ },
+ "monde": "europe",
+ "date": "2026-12-06",
+ "ans": 3,
+ "depart": "2026-11-17",
+ "fin": "2029-11-16",
+ "duree_s": 4376,
+ "comptes": {
+  "ok": 7,
+  "limite": 3,
+  "echec": 2
+ },
+ "tests": [
+  {
+   "id": "stabilite",
+   "nom": "La stabilité",
+   "valeur": [
+    0.99,
+    0.99,
+    0.99
+   ],
+   "cible": "≥ 0.9 des espèces à moins d'un facteur 2 de leur année d'avant",
+   "etat": "ok",
+   "source": "un monde sans joueurs, au même climat, garde ses espèces : chacune à moins d'un facteur 2 de sa première année",
+   "nature": "garde-fou",
+   "valeur_dite": "0.99 | 0.99 | 0.99"
+  },
+  {
+   "id": "hors",
+   "nom": "Aucune espèce ne fond ni ne s'emballe",
+   "valeur": [
+    2,
+    2,
+    2
+   ],
+   "valeur_dite": "2 : ombre ×0.466, abeilles-bourdons ×2.144 | 2 : abeilles-bourdons ×2.168, ombre ×0.468 | 2 : abeilles-bourdons ×2.162, ombre ×0.466",
+   "cible": "aucune espèce sous ×0.5 ni au-dessus de ×2 de son année d'avant",
+   "etat": "limite",
+   "source": "un monde sans joueurs, au même climat, garde ses espèces : chacune à moins d'un facteur 2 de sa première année",
+   "nature": "garde-fou"
+  },
+  {
+   "id": "cigogne-depart",
+   "nom": "Les cigognes : le départ",
+   "valeur": [
+    237,
+    237,
+    237
+   ],
+   "valeur_dite": "25/08 | 25/08 | 25/08",
+   "cible": "du 03/08 au 12/09",
+   "etat": "ok",
+   "source": "les cigognes blanches quittent l’Europe de début août à début septembre",
+   "nature": "guide"
+  },
+  {
+   "id": "cigogne-retour",
+   "nom": "Les cigognes : le retour",
+   "valeur": [
+    67,
+    67,
+    67
+   ],
+   "valeur_dite": "08/03 | 08/03 | 08/03",
+   "cible": "du 14/02 au 10/04",
+   "etat": "ok",
+   "source": "elles reviennent de mi-février à début avril",
+   "nature": "validation"
+  },
+  {
+   "id": "carnivores",
+   "nom": "Les prédateurs : combien de carnivores vivent de dix tonnes de proies",
+   "valeur": [
+    1.44,
+    1.58,
+    1.56
+   ],
+   "valeur_dite": "écart médian ×1.4 (au départ ×2.0) | écart médian ×1.6 (au départ ×2.0) | écart médian ×1.6 (au départ ×2.0)",
+   "cible": "à moins d'un facteur 3 de la loi (hors loup, ours, lynx, glouton)",
+   "etat": "ok",
+   "source": "Carbone & Gittleman 2002, Science 295 : 89,1 × M^−1,05 carnivores par 10 000 kg de proies. Les grands carnivores d'Europe sont tenus sous la loi par les hommes : ils sont dits à part (grands_carnivores), et doivent remonter vers elle dans un monde sans joueurs",
+   "nature": "guide"
+  },
+  {
+   "id": "grands-carnivores",
+   "nom": "Les grands carnivores remontent (sans joueurs, rien ne les tient bas)",
+   "valeur": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "valeur_dite": "loup +10.1 %/an, lynx-boreal +16.7 %/an, lynx-pardelle +9.6 %/an, ours-brun +4.6 %/an, glouton -6.1 %/an | loup +10.2 %/an, lynx-boreal +16.9 %/an, lynx-pardelle +9.5 %/an, ours-brun +5.0 %/an, glouton -5.9 %/an | loup +10.2 %/an, lynx-boreal +16.9 %/an, lynx-pardelle +9.3 %/an, ours-brun +4.9 %/an, glouton -5.8 %/an",
+   "cible": "chacun croît d'au moins 2 % par an",
+   "etat": "limite",
+   "source": "le loup remonte de 5 à 10 % par an en Europe, là où on le laisse (LCIE)",
+   "nature": "guide"
+  },
+  {
+   "id": "chasse",
+   "nom": "Les hommes : la chasse",
+   "valeur": [
+    0.53,
+    0.53,
+    0.53
+   ],
+   "valeur_dite": "sanglier 64 %, chevreuil 53 %, cerf-elaphe 22 %, daim 14 %, cerf-sika 26 %, elan 29 %, mouflon 89 %, chamois 62 % | sanglier 64 %, chevreuil 53 %, cerf-elaphe 22 %, daim 14 %, cerf-sika 26 %, elan 29 %, mouflon 89 %, chamois 62 % | sanglier 64 %, chevreuil 53 %, cerf-elaphe 22 %, daim 14 %, cerf-sika 26 %, elan 29 %, mouflon 89 %, chamois 62 %",
+   "cible": "le monde prend au moins la moitié de ce que disent les tableaux de chasse (en médiane sur les espèces chassées)",
+   "etat": "ok",
+   "source": "FACE (2025), Ungulate Harvest Report : les tableaux de chasse de 34 pays (docs/56)",
+   "nature": "reglage"
+  },
+  {
+   "id": "rendement",
+   "nom": "Garde-fou : le rendement des chasseurs",
+   "garde_fou": true,
+   "valeur": [
+    {
+     "chaud": 0.0046,
+     "froid": 0.0512
+    },
+    {
+     "chaud": 0.0046,
+     "froid": 0.0513
+    },
+    {
+     "chaud": 0.0046,
+     "froid": 0.0512
+    }
+   ],
+   "valeur_dite": "à sang chaud 0.5 %, à sang froid 5.1 % de ce qu'ils mangent devient des petits | à sang chaud 0.5 %, à sang froid 5.1 % de ce qu'ils mangent devient des petits | à sang chaud 0.5 %, à sang froid 5.1 % de ce qu'ils mangent devient des petits",
+   "cible": "de 0.5 à 5 % (sang chaud), de 5 à 40 % (sang froid)",
+   "etat": "limite",
+   "source": "Humphreys 1979 (J. Anim. Ecol. 48) : une bête à sang chaud fait de sa chair 1 à 3 % de ce qu'elle assimile, une à sang froid de 10 à 40 % ; le reste part en chaleur (Lindeman 1942). Plus serait créer de la chair de rien",
+   "nature": "reglage"
+  },
+  {
+   "id": "diversite",
+   "nom": "Garde-fou : la diversité des lieux",
+   "garde_fou": true,
+   "valeur": [
+    0.936,
+    0.939,
+    0.935
+   ],
+   "valeur_dite": "Shannon 1.279 (au départ 1.366) : ×0.94 | Shannon 1.282 (au départ 1.366) : ×0.94 | Shannon 1.277 (au départ 1.366) : ×0.94",
+   "cible": "au moins ×0.9",
+   "etat": "ok",
+   "source": "un monde sans joueurs, au même climat, ne s'appauvrit pas en silence : l'entropie de Shannon des parts de biomasse de chaque lieu garde au moins 90 % de ce qu'elle était",
+   "nature": "garde-fou"
+  },
+  {
+   "id": "damuth",
+   "nom": "Garde-fou : la loi de Damuth",
+   "garde_fou": true,
+   "valeur": [
+    -0.688,
+    -0.687,
+    -0.69
+   ],
+   "valeur_dite": "pente -0.688 (au départ -0.697, 69 espèces) | pente -0.687 (au départ -0.697, 69 espèces) | pente -0.69 (au départ -0.697, 69 espèces)",
+   "cible": "-0.75 ± 0.15",
+   "etat": "ok",
+   "source": "Damuth 1981 : la densité des mammifères ∝ masse^−0,75 (l'assemblage l'a posée : le moteur ne doit pas la défaire)",
+   "nature": "garde-fou"
+  },
+  {
+   "id": "calage-adresse",
+   "nom": "Le calage : les chasseurs à la borne de leur adresse",
+   "valeur": [
+    46,
+    46,
+    46
+   ],
+   "valeur_dite": "46 sur 84 (45 à ×50, 1 à ×0.02) | 46 sur 84 (45 à ×50, 1 à ×0.02) | 46 sur 84 (45 à ×50, 1 à ×0.02)",
+   "cible": "aucun chasseur à une borne (×0.02 ou ×50) ; au plus 5 ≈",
+   "etat": "echec",
+   "source": "une adresse à sa borne est un mécanisme qui manque (docs/53, le cinquième rapport)",
+   "nature": "calage"
+  },
+  {
+   "id": "calage-chasse",
+   "nom": "Le calage : les taux de chasse bornés",
+   "valeur": [
+    0.524,
+    0.524,
+    0.524
+   ],
+   "valeur_dite": "66 sur 126 | 66 sur 126 | 66 sur 126",
+   "cible": "aucun taux borné ; au plus 10 % ≈",
+   "etat": "echec",
+   "source": "l'assemblage pose trop peu de bêtes pour ce que la chasse prend (docs/56)",
+   "nature": "calage"
+  }
+ ],
+ "graines": [
+  {
+   "graine": 1,
+   "comptes": {
+    "ok": 7,
+    "limite": 3,
+    "echec": 2
+   },
+   "tests": [
+    {
+     "id": "stabilite",
+     "nom": "La stabilité",
+     "valeur": 0.99,
+     "cible": "≥ 0.9 des espèces à moins d'un facteur 2 de leur année d'avant",
+     "etat": "ok",
+     "detail": {
+      "especes": 201,
+      "extinctions": [],
+      "plus_loin": [
+       {
+        "id": "ombre",
+        "nom": "Ombre commun",
+        "rapport": 0.466
+       },
+       {
+        "id": "abeilles-bourdons",
+        "nom": "Abeilles et bourdons",
+        "rapport": 2.144
+       },
+       {
+        "id": "truite",
+        "nom": "Truite commune",
+        "rapport": 0.503
+       },
+       {
+        "id": "carabes",
+        "nom": "Carabes et coléoptères prédateurs du sol",
+        "rapport": 0.517
+       },
+       {
+        "id": "scolytes",
+        "nom": "Scolytes",
+        "rapport": 1.91
+       },
+       {
+        "id": "colvert",
+        "nom": "Canard colvert",
+        "rapport": 1.878
+       },
+       {
+        "id": "sarcelle",
+        "nom": "Sarcelle d'hiver",
+        "rapport": 1.776
+       },
+       {
+        "id": "foulque",
+        "nom": "Foulque macroule",
+        "rapport": 1.749
+       },
+       {
+        "id": "araignees",
+        "nom": "Araignées",
+        "rapport": 0.593
+       },
+       {
+        "id": "loir",
+        "nom": "Loir gris",
+        "rapport": 0.606
+       },
+       {
+        "id": "fuligule-morillon",
+        "nom": "Fuligule morillon",
+        "rapport": 1.609
+       },
+       {
+        "id": "cygne-tubercule",
+        "nom": "Cygne tuberculé",
+        "rapport": 1.607
+       }
+      ]
+     },
+     "source": "un monde sans joueurs, au même climat, garde ses espèces : chacune à moins d'un facteur 2 de sa première année",
+     "nature": "garde-fou"
+    },
+    {
+     "id": "hors",
+     "nom": "Aucune espèce ne fond ni ne s'emballe",
+     "valeur": 2,
+     "valeur_dite": "2 : ombre ×0.466, abeilles-bourdons ×2.144",
+     "cible": "aucune espèce sous ×0.5 ni au-dessus de ×2 de son année d'avant",
+     "etat": "limite",
+     "detail": {
+      "hors": [
+       {
+        "id": "ombre",
+        "nom": "Ombre commun",
+        "rapport": 0.466
+       },
+       {
+        "id": "abeilles-bourdons",
+        "nom": "Abeilles et bourdons",
+        "rapport": 2.144
+       }
+      ]
+     },
+     "source": "un monde sans joueurs, au même climat, garde ses espèces : chacune à moins d'un facteur 2 de sa première année",
+     "nature": "garde-fou"
+    },
+    {
+     "id": "cigogne-depart",
+     "nom": "Les cigognes : le départ",
+     "valeur": 237,
+     "valeur_dite": "25/08",
+     "cible": "du 03/08 au 12/09",
+     "etat": "ok",
+     "detail": {
+      "jours": [
+       237,
+       239,
+       240
+      ]
+     },
+     "source": "les cigognes blanches quittent l’Europe de début août à début septembre",
+     "nature": "guide"
+    },
+    {
+     "id": "cigogne-retour",
+     "nom": "Les cigognes : le retour",
+     "valeur": 67,
+     "valeur_dite": "08/03",
+     "cible": "du 14/02 au 10/04",
+     "etat": "ok",
+     "detail": {
+      "jours": [
+       67,
+       68,
+       69
+      ]
+     },
+     "source": "elles reviennent de mi-février à début avril",
+     "nature": "validation"
+    },
+    {
+     "id": "carnivores",
+     "nom": "Les prédateurs : combien de carnivores vivent de dix tonnes de proies",
+     "valeur": 1.44,
+     "valeur_dite": "écart médian ×1.4 (au départ ×2.0)",
+     "cible": "à moins d'un facteur 3 de la loi (hors loup, ours, lynx, glouton)",
+     "etat": "ok",
+     "detail": {
+      "grands_carnivores": [
+       {
+        "id": "loup",
+        "depart": 0.042,
+        "fin": 0.038
+       },
+       {
+        "id": "lynx-boreal",
+        "depart": 0.161,
+        "fin": 0.223
+       },
+       {
+        "id": "lynx-pardelle",
+        "depart": 0.832,
+        "fin": 0.316
+       }
+      ],
+      "fin": [
+       {
+        "id": "vison-amerique",
+        "nom": "Vison d'Amérique",
+        "masse_kg": 0.9,
+        "effectif": 7514,
+        "proies_t": 386058,
+        "par_10t": 0.195,
+        "attendu": 99.523,
+        "ecart_log10": -2.709
+       },
+       {
+        "id": "loutre",
+        "nom": "Loutre d'Europe",
+        "masse_kg": 7.809,
+        "effectif": 70175,
+        "proies_t": 1802451,
+        "par_10t": 0.389,
+        "attendu": 10.296,
+        "ecart_log10": -1.422
+       },
+       {
+        "id": "loup",
+        "nom": "Loup gris",
+        "masse_kg": 29.191,
+        "effectif": 41550,
+        "proies_t": 4219516,
+        "par_10t": 0.098,
+        "attendu": 2.578,
+        "ecart_log10": -1.418,
+        "tenu_par_les_hommes": true
+       },
+       {
+        "id": "lynx-boreal",
+        "nom": "Lynx boréal",
+        "masse_kg": 21.15,
+        "effectif": 18955,
+        "proies_t": 235235,
+        "par_10t": 0.806,
+        "attendu": 3.617,
+        "ecart_log10": -0.652,
+        "tenu_par_les_hommes": true
+       },
+       {
+        "id": "renard-polaire",
+        "nom": "Renard polaire",
+        "masse_kg": 3.6,
+        "effectif": 13673,
+        "proies_t": 22454,
+        "par_10t": 6.089,
+        "attendu": 23.215,
+        "ecart_log10": -0.581
+       },
+       {
+        "id": "lynx-pardelle",
+        "nom": "Lynx pardelle",
+        "masse_kg": 10.225,
+        "effectif": 2356,
+        "proies_t": 9634,
+        "par_10t": 2.445,
+        "attendu": 7.758,
+        "ecart_log10": -0.501,
+        "tenu_par_les_hommes": true
+       },
+       {
+        "id": "putois",
+        "nom": "Putois d'Europe",
+        "masse_kg": 0.809,
+        "effectif": 1423476,
+        "proies_t": 388012,
+        "par_10t": 36.686,
+        "attendu": 111.309,
+        "ecart_log10": -0.482
+       },
+       {
+        "id": "grand-dauphin",
+        "nom": "Grand dauphin",
+        "masse_kg": 230,
+        "effectif": 25639,
+        "proies_t": 1250982,
+        "par_10t": 0.205,
+        "attendu": 0.295,
+        "ecart_log10": -0.158
+       },
+       {
+        "id": "genette",
+        "nom": "Genette commune",
+        "masse_kg": 1.867,
+        "effectif": 104137,
+        "proies_t": 31757,
+        "par_10t": 32.792,
+        "attendu": 46.257,
+        "ecart_log10": -0.149
+       },
+       {
+        "id": "chat-forestier",
+        "nom": "Chat forestier",
+        "masse_kg": 5.037,
+        "effectif": 127918,
+        "proies_t": 100696,
+        "par_10t": 12.703,
+        "attendu": 16.315,
+        "ecart_log10": -0.109
+       },
+       {
+        "id": "phoque-veau-marin",
+        "nom": "Phoque veau-marin",
+        "masse_kg": 94.283,
+        "effectif": 231635,
+        "proies_t": 2718045,
+        "par_10t": 0.852,
+        "attendu": 0.753,
+        "ecart_log10": 0.054
+       },
+       {
+        "id": "chacal-dore",
+        "nom": "Chacal doré",
+        "masse_kg": 11,
+        "effectif": 239534,
+        "proies_t": 262662,
+        "par_10t": 9.12,
+        "attendu": 7.185,
+        "ecart_log10": 0.104
+       },
+       {
+        "id": "phoque-moine",
+        "nom": "Phoque moine de Méditerranée",
+        "masse_kg": 284.941,
+        "effectif": 108,
+        "proies_t": 3594,
+        "par_10t": 0.3,
+        "attendu": 0.236,
+        "ecart_log10": 0.104
+       },
+       {
+        "id": "marsouin",
+        "nom": "Marsouin commun",
+        "masse_kg": 52.731,
+        "effectif": 558696,
+        "proies_t": 2905456,
+        "par_10t": 1.923,
+        "attendu": 1.386,
+        "ecart_log10": 0.142
+       },
+       {
+        "id": "phoque-gris",
+        "nom": "Phoque gris",
+        "masse_kg": 197.57,
+        "effectif": 147301,
+        "proies_t": 2959213,
+        "par_10t": 0.498,
+        "attendu": 0.346,
+        "ecart_log10": 0.158
+       },
+       {
+        "id": "orque",
+        "nom": "Orque",
+        "masse_kg": 4300,
+        "effectif": 483,
+        "proies_t": 190521,
+        "par_10t": 0.025,
+        "attendu": 0.014,
+        "ecart_log10": 0.269
+       },
+       {
+        "id": "herisson",
+        "nom": "Hérisson d'Europe",
+        "masse_kg": 0.778,
+        "effectif": 10008109,
+        "proies_t": 306154,
+        "par_10t": 326.898,
+        "attendu": 115.971,
+        "ecart_log10": 0.45
+       },
+       {
+        "id": "dauphin-commun",
+        "nom": "Dauphin commun",
+        "masse_kg": 77.818,
+        "effectif": 524617,
+        "proies_t": 1190645,
+        "par_10t": 4.406,
+        "attendu": 0.921,
+        "ecart_log10": 0.68
+       }
+      ],
+      "depart": [
+       {
+        "id": "vison-amerique",
+        "nom": "Vison d'Amérique",
+        "masse_kg": 0.9,
+        "effectif": 27644,
+        "proies_t": 1217756,
+        "par_10t": 0.227,
+        "attendu": 99.523,
+        "ecart_log10": -2.642
+       },
+       {
+        "id": "loutre",
+        "nom": "Loutre d'Europe",
+        "masse_kg": 7.809,
+        "effectif": 62749,
+        "proies_t": 3597891,
+        "par_10t": 0.174,
+        "attendu": 10.296,
+        "ecart_log10": -1.771
+       },
+       {
+        "id": "loup",
+        "nom": "Loup gris",
+        "masse_kg": 29.191,
+        "effectif": 31053,
+        "proies_t": 2872601,
+        "par_10t": 0.108,
+        "attendu": 2.578,
+        "ecart_log10": -1.378,
+        "tenu_par_les_hommes": true
+       },
+       {
+        "id": "lynx-boreal",
+        "nom": "Lynx boréal",
+        "masse_kg": 21.15,
+        "effectif": 11926,
+        "proies_t": 204920,
+        "par_10t": 0.582,
+        "attendu": 3.617,
+        "ecart_log10": -0.793,
+        "tenu_par_les_hommes": true
+       },
+       {
+        "id": "putois",
+        "nom": "Putois d'Europe",
+        "masse_kg": 0.809,
+        "effectif": 1008375,
+        "proies_t": 445675,
+        "par_10t": 22.626,
+        "attendu": 111.309,
+        "ecart_log10": -0.692
+       },
+       {
+        "id": "genette",
+        "nom": "Genette commune",
+        "masse_kg": 1.867,
+        "effectif": 86323,
+        "proies_t": 29546,
+        "par_10t": 29.217,
+        "attendu": 46.257,
+        "ecart_log10": -0.2
+       },
+       {
+        "id": "grand-dauphin",
+        "nom": "Grand dauphin",
+        "masse_kg": 230,
+        "effectif": 25380,
+        "proies_t": 1103489,
+        "par_10t": 0.23,
+        "attendu": 0.295,
+        "ecart_log10": -0.108
+       },
+       {
+        "id": "lynx-pardelle",
+        "nom": "Lynx pardelle",
+        "masse_kg": 10.225,
+        "effectif": 1788,
+        "proies_t": 2774,
+        "par_10t": 6.446,
+        "attendu": 7.758,
+        "ecart_log10": -0.08,
+        "tenu_par_les_hommes": true
+       },
+       {
+        "id": "chat-forestier",
+        "nom": "Chat forestier",
+        "masse_kg": 5.037,
+        "effectif": 105244,
+        "proies_t": 77512,
+        "par_10t": 13.578,
+        "attendu": 16.315,
+        "ecart_log10": -0.08
+       },
+       {
+        "id": "renard-polaire",
+        "nom": "Renard polaire",
+        "masse_kg": 3.6,
+        "effectif": 3113,
+        "proies_t": 1535,
+        "par_10t": 20.279,
+        "attendu": 23.215,
+        "ecart_log10": -0.059
+       },
+       {
+        "id": "orque",
+        "nom": "Orque",
+        "masse_kg": 4300,
+        "effectif": 382,
+        "proies_t": 207051,
+        "par_10t": 0.018,
+        "attendu": 0.014,
+        "ecart_log10": 0.131
+       },
+       {
+        "id": "marsouin",
+        "nom": "Marsouin commun",
+        "masse_kg": 52.731,
+        "effectif": 576474,
+        "proies_t": 2734777,
+        "par_10t": 2.108,
+        "attendu": 1.386,
+        "ecart_log10": 0.182
+       },
+       {
+        "id": "chacal-dore",
+        "nom": "Chacal doré",
+        "masse_kg": 11,
+        "effectif": 229898,
+        "proies_t": 171713,
+        "par_10t": 13.388,
+        "attendu": 7.185,
+        "ecart_log10": 0.27
+       },
+       {
+        "id": "herisson",
+        "nom": "Hérisson d'Europe",
+        "masse_kg": 0.778,
+        "effectif": 8677859,
+        "proies_t": 374158,
+        "par_10t": 231.93,
+        "attendu": 115.971,
+        "ecart_log10": 0.301
+       },
+       {
+        "id": "phoque-moine",
+        "nom": "Phoque moine de Méditerranée",
+        "masse_kg": 284.941,
+        "effectif": 117,
+        "proies_t": 2315,
+        "par_10t": 0.506,
+        "attendu": 0.236,
+        "ecart_log10": 0.331
+       },
+       {
+        "id": "phoque-veau-marin",
+        "nom": "Phoque veau-marin",
+        "masse_kg": 94.283,
+        "effectif": 254657,
+        "proies_t": 1002846,
+        "par_10t": 2.539,
+        "attendu": 0.753,
+        "ecart_log10": 0.528
+       },
+       {
+        "id": "phoque-gris",
+        "nom": "Phoque gris",
+        "masse_kg": 197.57,
+        "effectif": 152359,
+        "proies_t": 955125,
+        "par_10t": 1.595,
+        "attendu": 0.346,
+        "ecart_log10": 0.663
+       },
+       {
+        "id": "dauphin-commun",
+        "nom": "Dauphin commun",
+        "masse_kg": 77.818,
+        "effectif": 535812,
+        "proies_t": 1156349,
+        "par_10t": 4.634,
+        "attendu": 0.921,
+        "ecart_log10": 0.702
+       }
+      ]
+     },
+     "source": "Carbone & Gittleman 2002, Science 295 : 89,1 × M^−1,05 carnivores par 10 000 kg de proies. Les grands carnivores d'Europe sont tenus sous la loi par les hommes : ils sont dits à part (grands_carnivores), et doivent remonter vers elle dans un monde sans joueurs",
+     "nature": "guide"
+    },
+    {
+     "id": "grands-carnivores",
+     "nom": "Les grands carnivores remontent (sans joueurs, rien ne les tient bas)",
+     "valeur": 0.8,
+     "valeur_dite": "loup +10.1 %/an, lynx-boreal +16.7 %/an, lynx-pardelle +9.6 %/an, ours-brun +4.6 %/an, glouton -6.1 %/an",
+     "cible": "chacun croît d'au moins 2 % par an",
+     "etat": "limite",
+     "detail": {
+      "grands": [
+       {
+        "id": "loup",
+        "par_an": 1.101,
+        "loi": {
+         "id": "loup",
+         "depart": 0.042,
+         "fin": 0.038
+        }
+       },
+       {
+        "id": "lynx-boreal",
+        "par_an": 1.167,
+        "loi": {
+         "id": "lynx-boreal",
+         "depart": 0.161,
+         "fin": 0.223
+        }
+       },
+       {
+        "id": "lynx-pardelle",
+        "par_an": 1.096,
+        "loi": {
+         "id": "lynx-pardelle",
+         "depart": 0.832,
+         "fin": 0.316
+        }
+       },
+       {
+        "id": "ours-brun",
+        "par_an": 1.046,
+        "loi": null
+       },
+       {
+        "id": "glouton",
+        "par_an": 0.939,
+        "loi": null
+       }
+      ]
+     },
+     "source": "le loup remonte de 5 à 10 % par an en Europe, là où on le laisse (LCIE)",
+     "nature": "guide"
+    },
+    {
+     "id": "chasse",
+     "nom": "Les hommes : la chasse",
+     "valeur": 0.53,
+     "valeur_dite": "sanglier 64 %, chevreuil 53 %, cerf-elaphe 22 %, daim 14 %, cerf-sika 26 %, elan 29 %, mouflon 89 %, chamois 62 %",
+     "cible": "le monde prend au moins la moitié de ce que disent les tableaux de chasse (en médiane sur les espèces chassées)",
+     "etat": "ok",
+     "detail": {
+      "especes": [
+       {
+        "id": "sanglier",
+        "reel": 3283351,
+        "monde": 2111158,
+        "part": 0.64
+       },
+       {
+        "id": "chevreuil",
+        "reel": 3621463,
+        "monde": 1922342,
+        "part": 0.53
+       },
+       {
+        "id": "cerf-elaphe",
+        "reel": 932303,
+        "monde": 207718,
+        "part": 0.22
+       },
+       {
+        "id": "daim",
+        "reel": 493668,
+        "monde": 67292,
+        "part": 0.14
+       },
+       {
+        "id": "cerf-sika",
+        "reel": 50614,
+        "monde": 13021,
+        "part": 0.26
+       },
+       {
+        "id": "elan",
+        "reel": 126854,
+        "monde": 36178,
+        "part": 0.29
+       },
+       {
+        "id": "mouflon",
+        "reel": 50982,
+        "monde": 45476,
+        "part": 0.89
+       },
+       {
+        "id": "chamois",
+        "reel": 61003,
+        "monde": 38093,
+        "part": 0.62
+       }
+      ]
+     },
+     "source": "FACE (2025), Ungulate Harvest Report : les tableaux de chasse de 34 pays (docs/56)",
+     "nature": "reglage"
+    },
+    {
+     "id": "rendement",
+     "nom": "Garde-fou : le rendement des chasseurs",
+     "garde_fou": true,
+     "valeur": {
+      "chaud": 0.0046,
+      "froid": 0.0512
+     },
+     "valeur_dite": "à sang chaud 0.5 %, à sang froid 5.1 % de ce qu'ils mangent devient des petits",
+     "cible": "de 0.5 à 5 % (sang chaud), de 5 à 40 % (sang froid)",
+     "etat": "limite",
+     "source": "Humphreys 1979 (J. Anim. Ecol. 48) : une bête à sang chaud fait de sa chair 1 à 3 % de ce qu'elle assimile, une à sang froid de 10 à 40 % ; le reste part en chaleur (Lindeman 1942). Plus serait créer de la chair de rien",
+     "nature": "reglage"
+    },
+    {
+     "id": "diversite",
+     "nom": "Garde-fou : la diversité des lieux",
+     "garde_fou": true,
+     "valeur": 0.936,
+     "valeur_dite": "Shannon 1.279 (au départ 1.366) : ×0.94",
+     "cible": "au moins ×0.9",
+     "etat": "ok",
+     "source": "un monde sans joueurs, au même climat, ne s'appauvrit pas en silence : l'entropie de Shannon des parts de biomasse de chaque lieu garde au moins 90 % de ce qu'elle était",
+     "nature": "garde-fou"
+    },
+    {
+     "id": "damuth",
+     "nom": "Garde-fou : la loi de Damuth",
+     "garde_fou": true,
+     "valeur": -0.688,
+     "valeur_dite": "pente -0.688 (au départ -0.697, 69 espèces)",
+     "cible": "-0.75 ± 0.15",
+     "etat": "ok",
+     "detail": {
+      "depart": {
+       "pente": -0.697,
+       "especes": 69
+      },
+      "fin": {
+       "pente": -0.688,
+       "especes": 69
+      }
+     },
+     "source": "Damuth 1981 : la densité des mammifères ∝ masse^−0,75 (l'assemblage l'a posée : le moteur ne doit pas la défaire)",
+     "nature": "garde-fou"
+    },
+    {
+     "id": "calage-adresse",
+     "nom": "Le calage : les chasseurs à la borne de leur adresse",
+     "valeur": 46,
+     "valeur_dite": "46 sur 84 (45 à ×50, 1 à ×0.02)",
+     "cible": "aucun chasseur à une borne (×0.02 ou ×50) ; au plus 5 ≈",
+     "etat": "echec",
+     "detail": {
+      "haut": [
+       "hermine",
+       "belette",
+       "vison-amerique",
+       "taupe",
+       "pipistrelle",
+       "grand-murin",
+       "noctule",
+       "grand-rhinolophe",
+       "oreillard-roux",
+       "dauphin-commun",
+       "buse-variable",
+       "autour",
+       "milan-royal",
+       "vautour-fauve",
+       "goeland-argente",
+       "sterne-pierregarin",
+       "macareux",
+       "guillemot",
+       "fou-bassan",
+       "martinet-noir",
+       "vipere-peliade",
+       "vipere-aspic",
+       "lezard-vert",
+       "lezard-vivipare",
+       "grenouille-rieuse",
+       "crapaud-commun",
+       "truite",
+       "saumon-atlantique",
+       "brochet",
+       "anguille",
+       "perche",
+       "sandre",
+       "ombre",
+       "cabillaud",
+       "eglefin",
+       "maquereau",
+       "bar",
+       "plie",
+       "aiguillat",
+       "carabes",
+       "araignees",
+       "coccinelles",
+       "libellules",
+       "meduses",
+       "musaraignes"
+      ],
+      "bas": [
+       "renard-polaire"
+      ]
+     },
+     "source": "une adresse à sa borne est un mécanisme qui manque (docs/53, le cinquième rapport)",
+     "nature": "calage"
+    },
+    {
+     "id": "calage-chasse",
+     "nom": "Le calage : les taux de chasse bornés",
+     "valeur": 0.524,
+     "valeur_dite": "66 sur 126",
+     "cible": "aucun taux borné ; au plus 10 % ≈",
+     "etat": "echec",
+     "detail": {
+      "bornes": [
+       {
+        "espece": "sanglier",
+        "pays": "AT",
+        "prelevement": 47821,
+        "effectif": 94649,
+        "taux": 0.505,
+        "borne": 0.423
+       },
+       {
+        "espece": "sanglier",
+        "pays": "HR",
+        "prelevement": 48051,
+        "effectif": 53780,
+        "taux": 0.893,
+        "borne": 0.423
+       },
+       {
+        "espece": "sanglier",
+        "pays": "CZ",
+        "prelevement": 258253,
+        "effectif": 160213,
+        "taux": 1.612,
+        "borne": 0.423
+       },
+       {
+        "espece": "sanglier",
+        "pays": "FR",
+        "prelevement": 863124,
+        "effectif": 1013565,
+        "taux": 0.852,
+        "borne": 0.423
+       },
+       {
+        "espece": "sanglier",
+        "pays": "DE",
+        "prelevement": 550551,
+        "effectif": 630008,
+        "taux": 0.874,
+        "borne": 0.423
+       },
+       {
+        "espece": "sanglier",
+        "pays": "GR",
+        "prelevement": 100371,
+        "effectif": 116621,
+        "taux": 0.861,
+        "borne": 0.423
+       },
+       {
+        "espece": "sanglier",
+        "pays": "HU",
+        "prelevement": 121005,
+        "effectif": 281726,
+        "taux": 0.43,
+        "borne": 0.423
+       },
+       {
+        "espece": "sanglier",
+        "pays": "IT",
+        "prelevement": 300000,
+        "effectif": 426582,
+        "taux": 0.703,
+        "borne": 0.423
+       },
+       {
+        "espece": "sanglier",
+        "pays": "ES",
+        "prelevement": 450150,
+        "effectif": 942268,
+        "taux": 0.478,
+        "borne": 0.423
+       },
+       {
+        "espece": "chevreuil",
+        "pays": "AT",
+        "prelevement": 294361,
+        "effectif": 207143,
+        "taux": 1.421,
+        "borne": 0.175
+       },
+       {
+        "espece": "chevreuil",
+        "pays": "CZ",
+        "prelevement": 124897,
+        "effectif": 344215,
+        "taux": 0.363,
+        "borne": 0.175
+       },
+       {
+        "espece": "chevreuil",
+        "pays": "DK",
+        "prelevement": 68380,
+        "effectif": 174147,
+        "taux": 0.393,
+        "borne": 0.175
+       },
+       {
+        "espece": "chevreuil",
+        "pays": "FR",
+        "prelevement": 606339,
+        "effectif": 2136911,
+        "taux": 0.284,
+        "borne": 0.175
+       },
+       {
+        "espece": "chevreuil",
+        "pays": "DE",
+        "prelevement": 1328380,
+        "effectif": 1354901,
+        "taux": 0.98,
+        "borne": 0.175
+       },
+       {
+        "espece": "chevreuil",
+        "pays": "HU",
+        "prelevement": 106047,
+        "effectif": 577541,
+        "taux": 0.184,
+        "borne": 0.175
+       },
+       {
+        "espece": "chevreuil",
+        "pays": "NL",
+        "prelevement": 20756,
+        "effectif": 79070,
+        "taux": 0.263,
+        "borne": 0.175
+       },
+       {
+        "espece": "chevreuil",
+        "pays": "GB",
+        "prelevement": 229500,
+        "effectif": 893364,
+        "taux": 0.257,
+        "borne": 0.175
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "AT",
+        "prelevement": 58793,
+        "effectif": 102864,
+        "taux": 0.572,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "BE",
+        "prelevement": 4944,
+        "effectif": 32680,
+        "taux": 0.151,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "BG",
+        "prelevement": 1977,
+        "effectif": 3973,
+        "taux": 0.498,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "HR",
+        "prelevement": 5428,
+        "effectif": 20045,
+        "taux": 0.271,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "CZ",
+        "prelevement": 35799,
+        "effectif": 57661,
+        "taux": 0.621,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "DK",
+        "prelevement": 10969,
+        "effectif": 28747,
+        "taux": 0.382,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "EE",
+        "prelevement": 3645,
+        "effectif": 16750,
+        "taux": 0.218,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "FR",
+        "prelevement": 87802,
+        "effectif": 399646,
+        "taux": 0.22,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "DE",
+        "prelevement": 75951,
+        "effectif": 225555,
+        "taux": 0.337,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "HU",
+        "prelevement": 88501,
+        "effectif": 95726,
+        "taux": 0.925,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "IE",
+        "prelevement": 7306,
+        "effectif": 53517,
+        "taux": 0.137,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "LV",
+        "prelevement": 24900,
+        "effectif": 35036,
+        "taux": 0.711,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "LT",
+        "prelevement": 17056,
+        "effectif": 68516,
+        "taux": 0.249,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "NL",
+        "prelevement": 1081,
+        "effectif": 13025,
+        "taux": 0.083,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "NO",
+        "prelevement": 54216,
+        "effectif": 124489,
+        "taux": 0.436,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "PL",
+        "prelevement": 107062,
+        "effectif": 205781,
+        "taux": 0.52,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "SK",
+        "prelevement": 58518,
+        "effectif": 61210,
+        "taux": 0.956,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "ES",
+        "prelevement": 131219,
+        "effectif": 225097,
+        "taux": 0.583,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "GB",
+        "prelevement": 114750,
+        "effectif": 148800,
+        "taux": 0.771,
+        "borne": 0.083
+       },
+       {
+        "espece": "daim",
+        "pays": "HR",
+        "prelevement": 1197,
+        "effectif": 9816,
+        "taux": 0.122,
+        "borne": 0.092
+       },
+       {
+        "espece": "daim",
+        "pays": "CZ",
+        "prelevement": 45335,
+        "effectif": 29022,
+        "taux": 1.562,
+        "borne": 0.092
+       },
+       {
+        "espece": "daim",
+        "pays": "DK",
+        "prelevement": 12433,
+        "effectif": 15249,
+        "taux": 0.815,
+        "borne": 0.092
+       },
+       {
+        "espece": "daim",
+        "pays": "DE",
+        "prelevement": 66243,
+        "effectif": 114214,
+        "taux": 0.58,
+        "borne": 0.092
+       }
+      ]
+     },
+     "source": "l'assemblage pose trop peu de bêtes pour ce que la chasse prend (docs/56)",
+     "nature": "calage"
+    }
+   ]
+  },
+  {
+   "graine": 7920,
+   "comptes": {
+    "ok": 7,
+    "limite": 3,
+    "echec": 2
+   },
+   "tests": [
+    {
+     "id": "stabilite",
+     "nom": "La stabilité",
+     "valeur": 0.99,
+     "cible": "≥ 0.9 des espèces à moins d'un facteur 2 de leur année d'avant",
+     "etat": "ok",
+     "detail": {
+      "especes": 201,
+      "extinctions": [],
+      "plus_loin": [
+       {
+        "id": "abeilles-bourdons",
+        "nom": "Abeilles et bourdons",
+        "rapport": 2.168
+       },
+       {
+        "id": "ombre",
+        "nom": "Ombre commun",
+        "rapport": 0.468
+       },
+       {
+        "id": "truite",
+        "nom": "Truite commune",
+        "rapport": 0.501
+       },
+       {
+        "id": "carabes",
+        "nom": "Carabes et coléoptères prédateurs du sol",
+        "rapport": 0.52
+       },
+       {
+        "id": "scolytes",
+        "nom": "Scolytes",
+        "rapport": 1.905
+       },
+       {
+        "id": "colvert",
+        "nom": "Canard colvert",
+        "rapport": 1.852
+       },
+       {
+        "id": "sarcelle",
+        "nom": "Sarcelle d'hiver",
+        "rapport": 1.771
+       },
+       {
+        "id": "foulque",
+        "nom": "Foulque macroule",
+        "rapport": 1.73
+       },
+       {
+        "id": "araignees",
+        "nom": "Araignées",
+        "rapport": 0.596
+       },
+       {
+        "id": "loir",
+        "nom": "Loir gris",
+        "rapport": 0.606
+       },
+       {
+        "id": "fuligule-morillon",
+        "nom": "Fuligule morillon",
+        "rapport": 1.609
+       },
+       {
+        "id": "campagnol-roussatre",
+        "nom": "Campagnol roussâtre",
+        "rapport": 0.626
+       }
+      ]
+     },
+     "source": "un monde sans joueurs, au même climat, garde ses espèces : chacune à moins d'un facteur 2 de sa première année",
+     "nature": "garde-fou"
+    },
+    {
+     "id": "hors",
+     "nom": "Aucune espèce ne fond ni ne s'emballe",
+     "valeur": 2,
+     "valeur_dite": "2 : abeilles-bourdons ×2.168, ombre ×0.468",
+     "cible": "aucune espèce sous ×0.5 ni au-dessus de ×2 de son année d'avant",
+     "etat": "limite",
+     "detail": {
+      "hors": [
+       {
+        "id": "abeilles-bourdons",
+        "nom": "Abeilles et bourdons",
+        "rapport": 2.168
+       },
+       {
+        "id": "ombre",
+        "nom": "Ombre commun",
+        "rapport": 0.468
+       }
+      ]
+     },
+     "source": "un monde sans joueurs, au même climat, garde ses espèces : chacune à moins d'un facteur 2 de sa première année",
+     "nature": "garde-fou"
+    },
+    {
+     "id": "cigogne-depart",
+     "nom": "Les cigognes : le départ",
+     "valeur": 237,
+     "valeur_dite": "25/08",
+     "cible": "du 03/08 au 12/09",
+     "etat": "ok",
+     "detail": {
+      "jours": [
+       237,
+       239,
+       240
+      ]
+     },
+     "source": "les cigognes blanches quittent l’Europe de début août à début septembre",
+     "nature": "guide"
+    },
+    {
+     "id": "cigogne-retour",
+     "nom": "Les cigognes : le retour",
+     "valeur": 67,
+     "valeur_dite": "08/03",
+     "cible": "du 14/02 au 10/04",
+     "etat": "ok",
+     "detail": {
+      "jours": [
+       67,
+       68,
+       69
+      ]
+     },
+     "source": "elles reviennent de mi-février à début avril",
+     "nature": "validation"
+    },
+    {
+     "id": "carnivores",
+     "nom": "Les prédateurs : combien de carnivores vivent de dix tonnes de proies",
+     "valeur": 1.58,
+     "valeur_dite": "écart médian ×1.6 (au départ ×2.0)",
+     "cible": "à moins d'un facteur 3 de la loi (hors loup, ours, lynx, glouton)",
+     "etat": "ok",
+     "detail": {
+      "grands_carnivores": [
+       {
+        "id": "loup",
+        "depart": 0.042,
+        "fin": 0.038
+       },
+       {
+        "id": "lynx-boreal",
+        "depart": 0.161,
+        "fin": 0.243
+       },
+       {
+        "id": "lynx-pardelle",
+        "depart": 0.832,
+        "fin": 0.615
+       }
+      ],
+      "fin": [
+       {
+        "id": "vison-amerique",
+        "nom": "Vison d'Amérique",
+        "masse_kg": 0.9,
+        "effectif": 7463,
+        "proies_t": 384118,
+        "par_10t": 0.194,
+        "attendu": 99.523,
+        "ecart_log10": -2.709
+       },
+       {
+        "id": "loutre",
+        "nom": "Loutre d'Europe",
+        "masse_kg": 7.809,
+        "effectif": 70575,
+        "proies_t": 1827638,
+        "par_10t": 0.386,
+        "attendu": 10.296,
+        "ecart_log10": -1.426
+       },
+       {
+        "id": "loup",
+        "nom": "Loup gris",
+        "masse_kg": 29.191,
+        "effectif": 41568,
+        "proies_t": 4266933,
+        "par_10t": 0.097,
+        "attendu": 2.578,
+        "ecart_log10": -1.423,
+        "tenu_par_les_hommes": true
+       },
+       {
+        "id": "lynx-boreal",
+        "nom": "Lynx boréal",
+        "masse_kg": 21.15,
+        "effectif": 18962,
+        "proies_t": 216120,
+        "par_10t": 0.877,
+        "attendu": 3.617,
+        "ecart_log10": -0.615,
+        "tenu_par_les_hommes": true
+       },
+       {
+        "id": "putois",
+        "nom": "Putois d'Europe",
+        "masse_kg": 0.809,
+        "effectif": 1419852,
+        "proies_t": 332481,
+        "par_10t": 42.705,
+        "attendu": 111.309,
+        "ecart_log10": -0.416
+       },
+       {
+        "id": "lynx-pardelle",
+        "nom": "Lynx pardelle",
+        "masse_kg": 10.225,
+        "effectif": 2328,
+        "proies_t": 4883,
+        "par_10t": 4.768,
+        "attendu": 7.758,
+        "ecart_log10": -0.211,
+        "tenu_par_les_hommes": true
+       },
+       {
+        "id": "genette",
+        "nom": "Genette commune",
+        "masse_kg": 1.867,
+        "effectif": 103652,
+        "proies_t": 33247,
+        "par_10t": 31.176,
+        "attendu": 46.257,
+        "ecart_log10": -0.171
+       },
+       {
+        "id": "grand-dauphin",
+        "nom": "Grand dauphin",
+        "masse_kg": 230,
+        "effectif": 25641,
+        "proies_t": 1206592,
+        "par_10t": 0.213,
+        "attendu": 0.295,
+        "ecart_log10": -0.143
+       },
+       {
+        "id": "chat-forestier",
+        "nom": "Chat forestier",
+        "masse_kg": 5.037,
+        "effectif": 129779,
+        "proies_t": 83150,
+        "par_10t": 15.608,
+        "attendu": 16.315,
+        "ecart_log10": -0.019
+       },
+       {
+        "id": "phoque-veau-marin",
+        "nom": "Phoque veau-marin",
+        "masse_kg": 94.283,
+        "effectif": 231565,
+        "proies_t": 2767167,
+        "par_10t": 0.837,
+        "attendu": 0.753,
+        "ecart_log10": 0.046
+       },
+       {
+        "id": "phoque-moine",
+        "nom": "Phoque moine de Méditerranée",
+        "masse_kg": 284.941,
+        "effectif": 107,
+        "proies_t": 3906,
+        "par_10t": 0.273,
+        "attendu": 0.236,
+        "ecart_log10": 0.064
+       },
+       {
+        "id": "marsouin",
+        "nom": "Marsouin commun",
+        "masse_kg": 52.731,
+        "effectif": 559006,
+        "proies_t": 3089356,
+        "par_10t": 1.809,
+        "attendu": 1.386,
+        "ecart_log10": 0.116
+       },
+       {
+        "id": "chacal-dore",
+        "nom": "Chacal doré",
+        "masse_kg": 11,
+        "effectif": 239389,
+        "proies_t": 221976,
+        "par_10t": 10.784,
+        "attendu": 7.185,
+        "ecart_log10": 0.176
+       },
+       {
+        "id": "phoque-gris",
+        "nom": "Phoque gris",
+        "masse_kg": 197.57,
+        "effectif": 147178,
+        "proies_t": 2683497,
+        "par_10t": 0.548,
+        "attendu": 0.346,
+        "ecart_log10": 0.2
+       },
+       {
+        "id": "orque",
+        "nom": "Orque",
+        "masse_kg": 4300,
+        "effectif": 481,
+        "proies_t": 191771,
+        "par_10t": 0.025,
+        "attendu": 0.014,
+        "ecart_log10": 0.265
+       },
+       {
+        "id": "renard-polaire",
+        "nom": "Renard polaire",
+        "masse_kg": 3.6,
+        "effectif": 13754,
+        "proies_t": 3124,
+        "par_10t": 44.025,
+        "attendu": 23.215,
+        "ecart_log10": 0.278
+       },
+       {
+        "id": "herisson",
+        "nom": "Hérisson d'Europe",
+        "masse_kg": 0.778,
+        "effectif": 9995456,
+        "proies_t": 289901,
+        "par_10t": 344.789,
+        "attendu": 115.971,
+        "ecart_log10": 0.473
+       },
+       {
+        "id": "dauphin-commun",
+        "nom": "Dauphin commun",
+        "masse_kg": 77.818,
+        "effectif": 524589,
+        "proies_t": 1231168,
+        "par_10t": 4.261,
+        "attendu": 0.921,
+        "ecart_log10": 0.665
+       }
+      ],
+      "depart": [
+       {
+        "id": "vison-amerique",
+        "nom": "Vison d'Amérique",
+        "masse_kg": 0.9,
+        "effectif": 27644,
+        "proies_t": 1217756,
+        "par_10t": 0.227,
+        "attendu": 99.523,
+        "ecart_log10": -2.642
+       },
+       {
+        "id": "loutre",
+        "nom": "Loutre d'Europe",
+        "masse_kg": 7.809,
+        "effectif": 62749,
+        "proies_t": 3597891,
+        "par_10t": 0.174,
+        "attendu": 10.296,
+        "ecart_log10": -1.771
+       },
+       {
+        "id": "loup",
+        "nom": "Loup gris",
+        "masse_kg": 29.191,
+        "effectif": 31053,
+        "proies_t": 2872601,
+        "par_10t": 0.108,
+        "attendu": 2.578,
+        "ecart_log10": -1.378,
+        "tenu_par_les_hommes": true
+       },
+       {
+        "id": "lynx-boreal",
+        "nom": "Lynx boréal",
+        "masse_kg": 21.15,
+        "effectif": 11926,
+        "proies_t": 204920,
+        "par_10t": 0.582,
+        "attendu": 3.617,
+        "ecart_log10": -0.793,
+        "tenu_par_les_hommes": true
+       },
+       {
+        "id": "putois",
+        "nom": "Putois d'Europe",
+        "masse_kg": 0.809,
+        "effectif": 1008375,
+        "proies_t": 445675,
+        "par_10t": 22.626,
+        "attendu": 111.309,
+        "ecart_log10": -0.692
+       },
+       {
+        "id": "genette",
+        "nom": "Genette commune",
+        "masse_kg": 1.867,
+        "effectif": 86323,
+        "proies_t": 29546,
+        "par_10t": 29.217,
+        "attendu": 46.257,
+        "ecart_log10": -0.2
+       },
+       {
+        "id": "grand-dauphin",
+        "nom": "Grand dauphin",
+        "masse_kg": 230,
+        "effectif": 25380,
+        "proies_t": 1103489,
+        "par_10t": 0.23,
+        "attendu": 0.295,
+        "ecart_log10": -0.108
+       },
+       {
+        "id": "lynx-pardelle",
+        "nom": "Lynx pardelle",
+        "masse_kg": 10.225,
+        "effectif": 1788,
+        "proies_t": 2774,
+        "par_10t": 6.446,
+        "attendu": 7.758,
+        "ecart_log10": -0.08,
+        "tenu_par_les_hommes": true
+       },
+       {
+        "id": "chat-forestier",
+        "nom": "Chat forestier",
+        "masse_kg": 5.037,
+        "effectif": 105244,
+        "proies_t": 77512,
+        "par_10t": 13.578,
+        "attendu": 16.315,
+        "ecart_log10": -0.08
+       },
+       {
+        "id": "renard-polaire",
+        "nom": "Renard polaire",
+        "masse_kg": 3.6,
+        "effectif": 3113,
+        "proies_t": 1535,
+        "par_10t": 20.279,
+        "attendu": 23.215,
+        "ecart_log10": -0.059
+       },
+       {
+        "id": "orque",
+        "nom": "Orque",
+        "masse_kg": 4300,
+        "effectif": 382,
+        "proies_t": 207051,
+        "par_10t": 0.018,
+        "attendu": 0.014,
+        "ecart_log10": 0.131
+       },
+       {
+        "id": "marsouin",
+        "nom": "Marsouin commun",
+        "masse_kg": 52.731,
+        "effectif": 576474,
+        "proies_t": 2734777,
+        "par_10t": 2.108,
+        "attendu": 1.386,
+        "ecart_log10": 0.182
+       },
+       {
+        "id": "chacal-dore",
+        "nom": "Chacal doré",
+        "masse_kg": 11,
+        "effectif": 229898,
+        "proies_t": 171713,
+        "par_10t": 13.388,
+        "attendu": 7.185,
+        "ecart_log10": 0.27
+       },
+       {
+        "id": "herisson",
+        "nom": "Hérisson d'Europe",
+        "masse_kg": 0.778,
+        "effectif": 8677859,
+        "proies_t": 374158,
+        "par_10t": 231.93,
+        "attendu": 115.971,
+        "ecart_log10": 0.301
+       },
+       {
+        "id": "phoque-moine",
+        "nom": "Phoque moine de Méditerranée",
+        "masse_kg": 284.941,
+        "effectif": 117,
+        "proies_t": 2315,
+        "par_10t": 0.506,
+        "attendu": 0.236,
+        "ecart_log10": 0.331
+       },
+       {
+        "id": "phoque-veau-marin",
+        "nom": "Phoque veau-marin",
+        "masse_kg": 94.283,
+        "effectif": 254657,
+        "proies_t": 1002846,
+        "par_10t": 2.539,
+        "attendu": 0.753,
+        "ecart_log10": 0.528
+       },
+       {
+        "id": "phoque-gris",
+        "nom": "Phoque gris",
+        "masse_kg": 197.57,
+        "effectif": 152359,
+        "proies_t": 955125,
+        "par_10t": 1.595,
+        "attendu": 0.346,
+        "ecart_log10": 0.663
+       },
+       {
+        "id": "dauphin-commun",
+        "nom": "Dauphin commun",
+        "masse_kg": 77.818,
+        "effectif": 535812,
+        "proies_t": 1156349,
+        "par_10t": 4.634,
+        "attendu": 0.921,
+        "ecart_log10": 0.702
+       }
+      ]
+     },
+     "source": "Carbone & Gittleman 2002, Science 295 : 89,1 × M^−1,05 carnivores par 10 000 kg de proies. Les grands carnivores d'Europe sont tenus sous la loi par les hommes : ils sont dits à part (grands_carnivores), et doivent remonter vers elle dans un monde sans joueurs",
+     "nature": "guide"
+    },
+    {
+     "id": "grands-carnivores",
+     "nom": "Les grands carnivores remontent (sans joueurs, rien ne les tient bas)",
+     "valeur": 0.8,
+     "valeur_dite": "loup +10.2 %/an, lynx-boreal +16.9 %/an, lynx-pardelle +9.5 %/an, ours-brun +5.0 %/an, glouton -5.9 %/an",
+     "cible": "chacun croît d'au moins 2 % par an",
+     "etat": "limite",
+     "detail": {
+      "grands": [
+       {
+        "id": "loup",
+        "par_an": 1.102,
+        "loi": {
+         "id": "loup",
+         "depart": 0.042,
+         "fin": 0.038
+        }
+       },
+       {
+        "id": "lynx-boreal",
+        "par_an": 1.169,
+        "loi": {
+         "id": "lynx-boreal",
+         "depart": 0.161,
+         "fin": 0.243
+        }
+       },
+       {
+        "id": "lynx-pardelle",
+        "par_an": 1.095,
+        "loi": {
+         "id": "lynx-pardelle",
+         "depart": 0.832,
+         "fin": 0.615
+        }
+       },
+       {
+        "id": "ours-brun",
+        "par_an": 1.05,
+        "loi": null
+       },
+       {
+        "id": "glouton",
+        "par_an": 0.941,
+        "loi": null
+       }
+      ]
+     },
+     "source": "le loup remonte de 5 à 10 % par an en Europe, là où on le laisse (LCIE)",
+     "nature": "guide"
+    },
+    {
+     "id": "chasse",
+     "nom": "Les hommes : la chasse",
+     "valeur": 0.53,
+     "valeur_dite": "sanglier 64 %, chevreuil 53 %, cerf-elaphe 22 %, daim 14 %, cerf-sika 26 %, elan 29 %, mouflon 89 %, chamois 62 %",
+     "cible": "le monde prend au moins la moitié de ce que disent les tableaux de chasse (en médiane sur les espèces chassées)",
+     "etat": "ok",
+     "detail": {
+      "especes": [
+       {
+        "id": "sanglier",
+        "reel": 3283351,
+        "monde": 2111655,
+        "part": 0.64
+       },
+       {
+        "id": "chevreuil",
+        "reel": 3621463,
+        "monde": 1923504,
+        "part": 0.53
+       },
+       {
+        "id": "cerf-elaphe",
+        "reel": 932303,
+        "monde": 207891,
+        "part": 0.22
+       },
+       {
+        "id": "daim",
+        "reel": 493668,
+        "monde": 67484,
+        "part": 0.14
+       },
+       {
+        "id": "cerf-sika",
+        "reel": 50614,
+        "monde": 13018,
+        "part": 0.26
+       },
+       {
+        "id": "elan",
+        "reel": 126854,
+        "monde": 36201,
+        "part": 0.29
+       },
+       {
+        "id": "mouflon",
+        "reel": 50982,
+        "monde": 45230,
+        "part": 0.89
+       },
+       {
+        "id": "chamois",
+        "reel": 61003,
+        "monde": 38080,
+        "part": 0.62
+       }
+      ]
+     },
+     "source": "FACE (2025), Ungulate Harvest Report : les tableaux de chasse de 34 pays (docs/56)",
+     "nature": "reglage"
+    },
+    {
+     "id": "rendement",
+     "nom": "Garde-fou : le rendement des chasseurs",
+     "garde_fou": true,
+     "valeur": {
+      "chaud": 0.0046,
+      "froid": 0.0513
+     },
+     "valeur_dite": "à sang chaud 0.5 %, à sang froid 5.1 % de ce qu'ils mangent devient des petits",
+     "cible": "de 0.5 à 5 % (sang chaud), de 5 à 40 % (sang froid)",
+     "etat": "limite",
+     "source": "Humphreys 1979 (J. Anim. Ecol. 48) : une bête à sang chaud fait de sa chair 1 à 3 % de ce qu'elle assimile, une à sang froid de 10 à 40 % ; le reste part en chaleur (Lindeman 1942). Plus serait créer de la chair de rien",
+     "nature": "reglage"
+    },
+    {
+     "id": "diversite",
+     "nom": "Garde-fou : la diversité des lieux",
+     "garde_fou": true,
+     "valeur": 0.939,
+     "valeur_dite": "Shannon 1.282 (au départ 1.366) : ×0.94",
+     "cible": "au moins ×0.9",
+     "etat": "ok",
+     "source": "un monde sans joueurs, au même climat, ne s'appauvrit pas en silence : l'entropie de Shannon des parts de biomasse de chaque lieu garde au moins 90 % de ce qu'elle était",
+     "nature": "garde-fou"
+    },
+    {
+     "id": "damuth",
+     "nom": "Garde-fou : la loi de Damuth",
+     "garde_fou": true,
+     "valeur": -0.687,
+     "valeur_dite": "pente -0.687 (au départ -0.697, 69 espèces)",
+     "cible": "-0.75 ± 0.15",
+     "etat": "ok",
+     "detail": {
+      "depart": {
+       "pente": -0.697,
+       "especes": 69
+      },
+      "fin": {
+       "pente": -0.687,
+       "especes": 69
+      }
+     },
+     "source": "Damuth 1981 : la densité des mammifères ∝ masse^−0,75 (l'assemblage l'a posée : le moteur ne doit pas la défaire)",
+     "nature": "garde-fou"
+    },
+    {
+     "id": "calage-adresse",
+     "nom": "Le calage : les chasseurs à la borne de leur adresse",
+     "valeur": 46,
+     "valeur_dite": "46 sur 84 (45 à ×50, 1 à ×0.02)",
+     "cible": "aucun chasseur à une borne (×0.02 ou ×50) ; au plus 5 ≈",
+     "etat": "echec",
+     "detail": {
+      "haut": [
+       "hermine",
+       "belette",
+       "vison-amerique",
+       "taupe",
+       "pipistrelle",
+       "grand-murin",
+       "noctule",
+       "grand-rhinolophe",
+       "oreillard-roux",
+       "dauphin-commun",
+       "buse-variable",
+       "autour",
+       "milan-royal",
+       "vautour-fauve",
+       "goeland-argente",
+       "sterne-pierregarin",
+       "macareux",
+       "guillemot",
+       "fou-bassan",
+       "martinet-noir",
+       "vipere-peliade",
+       "vipere-aspic",
+       "lezard-vert",
+       "lezard-vivipare",
+       "grenouille-rieuse",
+       "crapaud-commun",
+       "truite",
+       "saumon-atlantique",
+       "brochet",
+       "anguille",
+       "perche",
+       "sandre",
+       "ombre",
+       "cabillaud",
+       "eglefin",
+       "maquereau",
+       "bar",
+       "plie",
+       "aiguillat",
+       "carabes",
+       "araignees",
+       "coccinelles",
+       "libellules",
+       "meduses",
+       "musaraignes"
+      ],
+      "bas": [
+       "renard-polaire"
+      ]
+     },
+     "source": "une adresse à sa borne est un mécanisme qui manque (docs/53, le cinquième rapport)",
+     "nature": "calage"
+    },
+    {
+     "id": "calage-chasse",
+     "nom": "Le calage : les taux de chasse bornés",
+     "valeur": 0.524,
+     "valeur_dite": "66 sur 126",
+     "cible": "aucun taux borné ; au plus 10 % ≈",
+     "etat": "echec",
+     "detail": {
+      "bornes": [
+       {
+        "espece": "sanglier",
+        "pays": "AT",
+        "prelevement": 47821,
+        "effectif": 94649,
+        "taux": 0.505,
+        "borne": 0.423
+       },
+       {
+        "espece": "sanglier",
+        "pays": "HR",
+        "prelevement": 48051,
+        "effectif": 53780,
+        "taux": 0.893,
+        "borne": 0.423
+       },
+       {
+        "espece": "sanglier",
+        "pays": "CZ",
+        "prelevement": 258253,
+        "effectif": 160213,
+        "taux": 1.612,
+        "borne": 0.423
+       },
+       {
+        "espece": "sanglier",
+        "pays": "FR",
+        "prelevement": 863124,
+        "effectif": 1013565,
+        "taux": 0.852,
+        "borne": 0.423
+       },
+       {
+        "espece": "sanglier",
+        "pays": "DE",
+        "prelevement": 550551,
+        "effectif": 630008,
+        "taux": 0.874,
+        "borne": 0.423
+       },
+       {
+        "espece": "sanglier",
+        "pays": "GR",
+        "prelevement": 100371,
+        "effectif": 116621,
+        "taux": 0.861,
+        "borne": 0.423
+       },
+       {
+        "espece": "sanglier",
+        "pays": "HU",
+        "prelevement": 121005,
+        "effectif": 281726,
+        "taux": 0.43,
+        "borne": 0.423
+       },
+       {
+        "espece": "sanglier",
+        "pays": "IT",
+        "prelevement": 300000,
+        "effectif": 426582,
+        "taux": 0.703,
+        "borne": 0.423
+       },
+       {
+        "espece": "sanglier",
+        "pays": "ES",
+        "prelevement": 450150,
+        "effectif": 942268,
+        "taux": 0.478,
+        "borne": 0.423
+       },
+       {
+        "espece": "chevreuil",
+        "pays": "AT",
+        "prelevement": 294361,
+        "effectif": 207143,
+        "taux": 1.421,
+        "borne": 0.175
+       },
+       {
+        "espece": "chevreuil",
+        "pays": "CZ",
+        "prelevement": 124897,
+        "effectif": 344215,
+        "taux": 0.363,
+        "borne": 0.175
+       },
+       {
+        "espece": "chevreuil",
+        "pays": "DK",
+        "prelevement": 68380,
+        "effectif": 174147,
+        "taux": 0.393,
+        "borne": 0.175
+       },
+       {
+        "espece": "chevreuil",
+        "pays": "FR",
+        "prelevement": 606339,
+        "effectif": 2136911,
+        "taux": 0.284,
+        "borne": 0.175
+       },
+       {
+        "espece": "chevreuil",
+        "pays": "DE",
+        "prelevement": 1328380,
+        "effectif": 1354901,
+        "taux": 0.98,
+        "borne": 0.175
+       },
+       {
+        "espece": "chevreuil",
+        "pays": "HU",
+        "prelevement": 106047,
+        "effectif": 577541,
+        "taux": 0.184,
+        "borne": 0.175
+       },
+       {
+        "espece": "chevreuil",
+        "pays": "NL",
+        "prelevement": 20756,
+        "effectif": 79070,
+        "taux": 0.263,
+        "borne": 0.175
+       },
+       {
+        "espece": "chevreuil",
+        "pays": "GB",
+        "prelevement": 229500,
+        "effectif": 893364,
+        "taux": 0.257,
+        "borne": 0.175
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "AT",
+        "prelevement": 58793,
+        "effectif": 102864,
+        "taux": 0.572,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "BE",
+        "prelevement": 4944,
+        "effectif": 32680,
+        "taux": 0.151,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "BG",
+        "prelevement": 1977,
+        "effectif": 3973,
+        "taux": 0.498,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "HR",
+        "prelevement": 5428,
+        "effectif": 20045,
+        "taux": 0.271,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "CZ",
+        "prelevement": 35799,
+        "effectif": 57661,
+        "taux": 0.621,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "DK",
+        "prelevement": 10969,
+        "effectif": 28747,
+        "taux": 0.382,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "EE",
+        "prelevement": 3645,
+        "effectif": 16750,
+        "taux": 0.218,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "FR",
+        "prelevement": 87802,
+        "effectif": 399646,
+        "taux": 0.22,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "DE",
+        "prelevement": 75951,
+        "effectif": 225555,
+        "taux": 0.337,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "HU",
+        "prelevement": 88501,
+        "effectif": 95726,
+        "taux": 0.925,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "IE",
+        "prelevement": 7306,
+        "effectif": 53517,
+        "taux": 0.137,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "LV",
+        "prelevement": 24900,
+        "effectif": 35036,
+        "taux": 0.711,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "LT",
+        "prelevement": 17056,
+        "effectif": 68516,
+        "taux": 0.249,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "NL",
+        "prelevement": 1081,
+        "effectif": 13025,
+        "taux": 0.083,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "NO",
+        "prelevement": 54216,
+        "effectif": 124489,
+        "taux": 0.436,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "PL",
+        "prelevement": 107062,
+        "effectif": 205781,
+        "taux": 0.52,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "SK",
+        "prelevement": 58518,
+        "effectif": 61210,
+        "taux": 0.956,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "ES",
+        "prelevement": 131219,
+        "effectif": 225097,
+        "taux": 0.583,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "GB",
+        "prelevement": 114750,
+        "effectif": 148800,
+        "taux": 0.771,
+        "borne": 0.083
+       },
+       {
+        "espece": "daim",
+        "pays": "HR",
+        "prelevement": 1197,
+        "effectif": 9816,
+        "taux": 0.122,
+        "borne": 0.092
+       },
+       {
+        "espece": "daim",
+        "pays": "CZ",
+        "prelevement": 45335,
+        "effectif": 29022,
+        "taux": 1.562,
+        "borne": 0.092
+       },
+       {
+        "espece": "daim",
+        "pays": "DK",
+        "prelevement": 12433,
+        "effectif": 15249,
+        "taux": 0.815,
+        "borne": 0.092
+       },
+       {
+        "espece": "daim",
+        "pays": "DE",
+        "prelevement": 66243,
+        "effectif": 114214,
+        "taux": 0.58,
+        "borne": 0.092
+       }
+      ]
+     },
+     "source": "l'assemblage pose trop peu de bêtes pour ce que la chasse prend (docs/56)",
+     "nature": "calage"
+    }
+   ]
+  },
+  {
+   "graine": 15839,
+   "comptes": {
+    "ok": 7,
+    "limite": 3,
+    "echec": 2
+   },
+   "tests": [
+    {
+     "id": "stabilite",
+     "nom": "La stabilité",
+     "valeur": 0.99,
+     "cible": "≥ 0.9 des espèces à moins d'un facteur 2 de leur année d'avant",
+     "etat": "ok",
+     "detail": {
+      "especes": 201,
+      "extinctions": [],
+      "plus_loin": [
+       {
+        "id": "abeilles-bourdons",
+        "nom": "Abeilles et bourdons",
+        "rapport": 2.162
+       },
+       {
+        "id": "ombre",
+        "nom": "Ombre commun",
+        "rapport": 0.466
+       },
+       {
+        "id": "truite",
+        "nom": "Truite commune",
+        "rapport": 0.502
+       },
+       {
+        "id": "carabes",
+        "nom": "Carabes et coléoptères prédateurs du sol",
+        "rapport": 0.519
+       },
+       {
+        "id": "scolytes",
+        "nom": "Scolytes",
+        "rapport": 1.913
+       },
+       {
+        "id": "colvert",
+        "nom": "Canard colvert",
+        "rapport": 1.872
+       },
+       {
+        "id": "sarcelle",
+        "nom": "Sarcelle d'hiver",
+        "rapport": 1.78
+       },
+       {
+        "id": "foulque",
+        "nom": "Foulque macroule",
+        "rapport": 1.748
+       },
+       {
+        "id": "araignees",
+        "nom": "Araignées",
+        "rapport": 0.594
+       },
+       {
+        "id": "loir",
+        "nom": "Loir gris",
+        "rapport": 0.605
+       },
+       {
+        "id": "fuligule-morillon",
+        "nom": "Fuligule morillon",
+        "rapport": 1.611
+       },
+       {
+        "id": "campagnol-roussatre",
+        "nom": "Campagnol roussâtre",
+        "rapport": 0.626
+       }
+      ]
+     },
+     "source": "un monde sans joueurs, au même climat, garde ses espèces : chacune à moins d'un facteur 2 de sa première année",
+     "nature": "garde-fou"
+    },
+    {
+     "id": "hors",
+     "nom": "Aucune espèce ne fond ni ne s'emballe",
+     "valeur": 2,
+     "valeur_dite": "2 : abeilles-bourdons ×2.162, ombre ×0.466",
+     "cible": "aucune espèce sous ×0.5 ni au-dessus de ×2 de son année d'avant",
+     "etat": "limite",
+     "detail": {
+      "hors": [
+       {
+        "id": "abeilles-bourdons",
+        "nom": "Abeilles et bourdons",
+        "rapport": 2.162
+       },
+       {
+        "id": "ombre",
+        "nom": "Ombre commun",
+        "rapport": 0.466
+       }
+      ]
+     },
+     "source": "un monde sans joueurs, au même climat, garde ses espèces : chacune à moins d'un facteur 2 de sa première année",
+     "nature": "garde-fou"
+    },
+    {
+     "id": "cigogne-depart",
+     "nom": "Les cigognes : le départ",
+     "valeur": 237,
+     "valeur_dite": "25/08",
+     "cible": "du 03/08 au 12/09",
+     "etat": "ok",
+     "detail": {
+      "jours": [
+       237,
+       239,
+       240
+      ]
+     },
+     "source": "les cigognes blanches quittent l’Europe de début août à début septembre",
+     "nature": "guide"
+    },
+    {
+     "id": "cigogne-retour",
+     "nom": "Les cigognes : le retour",
+     "valeur": 67,
+     "valeur_dite": "08/03",
+     "cible": "du 14/02 au 10/04",
+     "etat": "ok",
+     "detail": {
+      "jours": [
+       67,
+       68,
+       69
+      ]
+     },
+     "source": "elles reviennent de mi-février à début avril",
+     "nature": "validation"
+    },
+    {
+     "id": "carnivores",
+     "nom": "Les prédateurs : combien de carnivores vivent de dix tonnes de proies",
+     "valeur": 1.56,
+     "valeur_dite": "écart médian ×1.6 (au départ ×2.0)",
+     "cible": "à moins d'un facteur 3 de la loi (hors loup, ours, lynx, glouton)",
+     "etat": "ok",
+     "detail": {
+      "grands_carnivores": [
+       {
+        "id": "loup",
+        "depart": 0.042,
+        "fin": 0.038
+       },
+       {
+        "id": "lynx-boreal",
+        "depart": 0.161,
+        "fin": 0.229
+       },
+       {
+        "id": "lynx-pardelle",
+        "depart": 0.832,
+        "fin": 0.551
+       }
+      ],
+      "fin": [
+       {
+        "id": "vison-amerique",
+        "nom": "Vison d'Amérique",
+        "masse_kg": 0.9,
+        "effectif": 7500,
+        "proies_t": 384258,
+        "par_10t": 0.195,
+        "attendu": 99.523,
+        "ecart_log10": -2.708
+       },
+       {
+        "id": "loutre",
+        "nom": "Loutre d'Europe",
+        "masse_kg": 7.809,
+        "effectif": 70793,
+        "proies_t": 1830931,
+        "par_10t": 0.387,
+        "attendu": 10.296,
+        "ecart_log10": -1.425
+       },
+       {
+        "id": "loup",
+        "nom": "Loup gris",
+        "masse_kg": 29.191,
+        "effectif": 41563,
+        "proies_t": 4230435,
+        "par_10t": 0.098,
+        "attendu": 2.578,
+        "ecart_log10": -1.419,
+        "tenu_par_les_hommes": true
+       },
+       {
+        "id": "lynx-boreal",
+        "nom": "Lynx boréal",
+        "masse_kg": 21.15,
+        "effectif": 18947,
+        "proies_t": 229007,
+        "par_10t": 0.827,
+        "attendu": 3.617,
+        "ecart_log10": -0.641,
+        "tenu_par_les_hommes": true
+       },
+       {
+        "id": "putois",
+        "nom": "Putois d'Europe",
+        "masse_kg": 0.809,
+        "effectif": 1423621,
+        "proies_t": 344888,
+        "par_10t": 41.278,
+        "attendu": 111.309,
+        "ecart_log10": -0.431
+       },
+       {
+        "id": "lynx-pardelle",
+        "nom": "Lynx pardelle",
+        "masse_kg": 10.225,
+        "effectif": 2335,
+        "proies_t": 5465,
+        "par_10t": 4.273,
+        "attendu": 7.758,
+        "ecart_log10": -0.259,
+        "tenu_par_les_hommes": true
+       },
+       {
+        "id": "grand-dauphin",
+        "nom": "Grand dauphin",
+        "masse_kg": 230,
+        "effectif": 25642,
+        "proies_t": 1250871,
+        "par_10t": 0.205,
+        "attendu": 0.295,
+        "ecart_log10": -0.158
+       },
+       {
+        "id": "chat-forestier",
+        "nom": "Chat forestier",
+        "masse_kg": 5.037,
+        "effectif": 130499,
+        "proies_t": 87389,
+        "par_10t": 14.933,
+        "attendu": 16.315,
+        "ecart_log10": -0.038
+       },
+       {
+        "id": "genette",
+        "nom": "Genette commune",
+        "masse_kg": 1.867,
+        "effectif": 104106,
+        "proies_t": 24163,
+        "par_10t": 43.085,
+        "attendu": 46.257,
+        "ecart_log10": -0.031
+       },
+       {
+        "id": "phoque-veau-marin",
+        "nom": "Phoque veau-marin",
+        "masse_kg": 94.283,
+        "effectif": 231582,
+        "proies_t": 2769150,
+        "par_10t": 0.836,
+        "attendu": 0.753,
+        "ecart_log10": 0.046
+       },
+       {
+        "id": "marsouin",
+        "nom": "Marsouin commun",
+        "masse_kg": 52.731,
+        "effectif": 559019,
+        "proies_t": 3095255,
+        "par_10t": 1.806,
+        "attendu": 1.386,
+        "ecart_log10": 0.115
+       },
+       {
+        "id": "chacal-dore",
+        "nom": "Chacal doré",
+        "masse_kg": 11,
+        "effectif": 239464,
+        "proies_t": 254631,
+        "par_10t": 9.404,
+        "attendu": 7.185,
+        "ecart_log10": 0.117
+       },
+       {
+        "id": "phoque-moine",
+        "nom": "Phoque moine de Méditerranée",
+        "masse_kg": 284.941,
+        "effectif": 106,
+        "proies_t": 3370,
+        "par_10t": 0.313,
+        "attendu": 0.236,
+        "ecart_log10": 0.124
+       },
+       {
+        "id": "phoque-gris",
+        "nom": "Phoque gris",
+        "masse_kg": 197.57,
+        "effectif": 145737,
+        "proies_t": 2690306,
+        "par_10t": 0.542,
+        "attendu": 0.346,
+        "ecart_log10": 0.194
+       },
+       {
+        "id": "renard-polaire",
+        "nom": "Renard polaire",
+        "masse_kg": 3.6,
+        "effectif": 13504,
+        "proies_t": 3147,
+        "par_10t": 42.916,
+        "attendu": 23.215,
+        "ecart_log10": 0.267
+       },
+       {
+        "id": "orque",
+        "nom": "Orque",
+        "masse_kg": 4300,
+        "effectif": 484,
+        "proies_t": 191556,
+        "par_10t": 0.025,
+        "attendu": 0.014,
+        "ecart_log10": 0.268
+       },
+       {
+        "id": "herisson",
+        "nom": "Hérisson d'Europe",
+        "masse_kg": 0.778,
+        "effectif": 10003802,
+        "proies_t": 322658,
+        "par_10t": 310.044,
+        "attendu": 115.971,
+        "ecart_log10": 0.427
+       },
+       {
+        "id": "dauphin-commun",
+        "nom": "Dauphin commun",
+        "masse_kg": 77.818,
+        "effectif": 524883,
+        "proies_t": 1457067,
+        "par_10t": 3.602,
+        "attendu": 0.921,
+        "ecart_log10": 0.592
+       }
+      ],
+      "depart": [
+       {
+        "id": "vison-amerique",
+        "nom": "Vison d'Amérique",
+        "masse_kg": 0.9,
+        "effectif": 27644,
+        "proies_t": 1217756,
+        "par_10t": 0.227,
+        "attendu": 99.523,
+        "ecart_log10": -2.642
+       },
+       {
+        "id": "loutre",
+        "nom": "Loutre d'Europe",
+        "masse_kg": 7.809,
+        "effectif": 62749,
+        "proies_t": 3597891,
+        "par_10t": 0.174,
+        "attendu": 10.296,
+        "ecart_log10": -1.771
+       },
+       {
+        "id": "loup",
+        "nom": "Loup gris",
+        "masse_kg": 29.191,
+        "effectif": 31053,
+        "proies_t": 2872601,
+        "par_10t": 0.108,
+        "attendu": 2.578,
+        "ecart_log10": -1.378,
+        "tenu_par_les_hommes": true
+       },
+       {
+        "id": "lynx-boreal",
+        "nom": "Lynx boréal",
+        "masse_kg": 21.15,
+        "effectif": 11926,
+        "proies_t": 204920,
+        "par_10t": 0.582,
+        "attendu": 3.617,
+        "ecart_log10": -0.793,
+        "tenu_par_les_hommes": true
+       },
+       {
+        "id": "putois",
+        "nom": "Putois d'Europe",
+        "masse_kg": 0.809,
+        "effectif": 1008375,
+        "proies_t": 445675,
+        "par_10t": 22.626,
+        "attendu": 111.309,
+        "ecart_log10": -0.692
+       },
+       {
+        "id": "genette",
+        "nom": "Genette commune",
+        "masse_kg": 1.867,
+        "effectif": 86323,
+        "proies_t": 29546,
+        "par_10t": 29.217,
+        "attendu": 46.257,
+        "ecart_log10": -0.2
+       },
+       {
+        "id": "grand-dauphin",
+        "nom": "Grand dauphin",
+        "masse_kg": 230,
+        "effectif": 25380,
+        "proies_t": 1103489,
+        "par_10t": 0.23,
+        "attendu": 0.295,
+        "ecart_log10": -0.108
+       },
+       {
+        "id": "lynx-pardelle",
+        "nom": "Lynx pardelle",
+        "masse_kg": 10.225,
+        "effectif": 1788,
+        "proies_t": 2774,
+        "par_10t": 6.446,
+        "attendu": 7.758,
+        "ecart_log10": -0.08,
+        "tenu_par_les_hommes": true
+       },
+       {
+        "id": "chat-forestier",
+        "nom": "Chat forestier",
+        "masse_kg": 5.037,
+        "effectif": 105244,
+        "proies_t": 77512,
+        "par_10t": 13.578,
+        "attendu": 16.315,
+        "ecart_log10": -0.08
+       },
+       {
+        "id": "renard-polaire",
+        "nom": "Renard polaire",
+        "masse_kg": 3.6,
+        "effectif": 3113,
+        "proies_t": 1535,
+        "par_10t": 20.279,
+        "attendu": 23.215,
+        "ecart_log10": -0.059
+       },
+       {
+        "id": "orque",
+        "nom": "Orque",
+        "masse_kg": 4300,
+        "effectif": 382,
+        "proies_t": 207051,
+        "par_10t": 0.018,
+        "attendu": 0.014,
+        "ecart_log10": 0.131
+       },
+       {
+        "id": "marsouin",
+        "nom": "Marsouin commun",
+        "masse_kg": 52.731,
+        "effectif": 576474,
+        "proies_t": 2734777,
+        "par_10t": 2.108,
+        "attendu": 1.386,
+        "ecart_log10": 0.182
+       },
+       {
+        "id": "chacal-dore",
+        "nom": "Chacal doré",
+        "masse_kg": 11,
+        "effectif": 229898,
+        "proies_t": 171713,
+        "par_10t": 13.388,
+        "attendu": 7.185,
+        "ecart_log10": 0.27
+       },
+       {
+        "id": "herisson",
+        "nom": "Hérisson d'Europe",
+        "masse_kg": 0.778,
+        "effectif": 8677859,
+        "proies_t": 374158,
+        "par_10t": 231.93,
+        "attendu": 115.971,
+        "ecart_log10": 0.301
+       },
+       {
+        "id": "phoque-moine",
+        "nom": "Phoque moine de Méditerranée",
+        "masse_kg": 284.941,
+        "effectif": 117,
+        "proies_t": 2315,
+        "par_10t": 0.506,
+        "attendu": 0.236,
+        "ecart_log10": 0.331
+       },
+       {
+        "id": "phoque-veau-marin",
+        "nom": "Phoque veau-marin",
+        "masse_kg": 94.283,
+        "effectif": 254657,
+        "proies_t": 1002846,
+        "par_10t": 2.539,
+        "attendu": 0.753,
+        "ecart_log10": 0.528
+       },
+       {
+        "id": "phoque-gris",
+        "nom": "Phoque gris",
+        "masse_kg": 197.57,
+        "effectif": 152359,
+        "proies_t": 955125,
+        "par_10t": 1.595,
+        "attendu": 0.346,
+        "ecart_log10": 0.663
+       },
+       {
+        "id": "dauphin-commun",
+        "nom": "Dauphin commun",
+        "masse_kg": 77.818,
+        "effectif": 535812,
+        "proies_t": 1156349,
+        "par_10t": 4.634,
+        "attendu": 0.921,
+        "ecart_log10": 0.702
+       }
+      ]
+     },
+     "source": "Carbone & Gittleman 2002, Science 295 : 89,1 × M^−1,05 carnivores par 10 000 kg de proies. Les grands carnivores d'Europe sont tenus sous la loi par les hommes : ils sont dits à part (grands_carnivores), et doivent remonter vers elle dans un monde sans joueurs",
+     "nature": "guide"
+    },
+    {
+     "id": "grands-carnivores",
+     "nom": "Les grands carnivores remontent (sans joueurs, rien ne les tient bas)",
+     "valeur": 0.8,
+     "valeur_dite": "loup +10.2 %/an, lynx-boreal +16.9 %/an, lynx-pardelle +9.3 %/an, ours-brun +4.9 %/an, glouton -5.8 %/an",
+     "cible": "chacun croît d'au moins 2 % par an",
+     "etat": "limite",
+     "detail": {
+      "grands": [
+       {
+        "id": "loup",
+        "par_an": 1.102,
+        "loi": {
+         "id": "loup",
+         "depart": 0.042,
+         "fin": 0.038
+        }
+       },
+       {
+        "id": "lynx-boreal",
+        "par_an": 1.169,
+        "loi": {
+         "id": "lynx-boreal",
+         "depart": 0.161,
+         "fin": 0.229
+        }
+       },
+       {
+        "id": "lynx-pardelle",
+        "par_an": 1.093,
+        "loi": {
+         "id": "lynx-pardelle",
+         "depart": 0.832,
+         "fin": 0.551
+        }
+       },
+       {
+        "id": "ours-brun",
+        "par_an": 1.049,
+        "loi": null
+       },
+       {
+        "id": "glouton",
+        "par_an": 0.942,
+        "loi": null
+       }
+      ]
+     },
+     "source": "le loup remonte de 5 à 10 % par an en Europe, là où on le laisse (LCIE)",
+     "nature": "guide"
+    },
+    {
+     "id": "chasse",
+     "nom": "Les hommes : la chasse",
+     "valeur": 0.53,
+     "valeur_dite": "sanglier 64 %, chevreuil 53 %, cerf-elaphe 22 %, daim 14 %, cerf-sika 26 %, elan 29 %, mouflon 89 %, chamois 62 %",
+     "cible": "le monde prend au moins la moitié de ce que disent les tableaux de chasse (en médiane sur les espèces chassées)",
+     "etat": "ok",
+     "detail": {
+      "especes": [
+       {
+        "id": "sanglier",
+        "reel": 3283351,
+        "monde": 2100889,
+        "part": 0.64
+       },
+       {
+        "id": "chevreuil",
+        "reel": 3621463,
+        "monde": 1923362,
+        "part": 0.53
+       },
+       {
+        "id": "cerf-elaphe",
+        "reel": 932303,
+        "monde": 207972,
+        "part": 0.22
+       },
+       {
+        "id": "daim",
+        "reel": 493668,
+        "monde": 67485,
+        "part": 0.14
+       },
+       {
+        "id": "cerf-sika",
+        "reel": 50614,
+        "monde": 13005,
+        "part": 0.26
+       },
+       {
+        "id": "elan",
+        "reel": 126854,
+        "monde": 36240,
+        "part": 0.29
+       },
+       {
+        "id": "mouflon",
+        "reel": 50982,
+        "monde": 45389,
+        "part": 0.89
+       },
+       {
+        "id": "chamois",
+        "reel": 61003,
+        "monde": 38020,
+        "part": 0.62
+       }
+      ]
+     },
+     "source": "FACE (2025), Ungulate Harvest Report : les tableaux de chasse de 34 pays (docs/56)",
+     "nature": "reglage"
+    },
+    {
+     "id": "rendement",
+     "nom": "Garde-fou : le rendement des chasseurs",
+     "garde_fou": true,
+     "valeur": {
+      "chaud": 0.0046,
+      "froid": 0.0512
+     },
+     "valeur_dite": "à sang chaud 0.5 %, à sang froid 5.1 % de ce qu'ils mangent devient des petits",
+     "cible": "de 0.5 à 5 % (sang chaud), de 5 à 40 % (sang froid)",
+     "etat": "limite",
+     "source": "Humphreys 1979 (J. Anim. Ecol. 48) : une bête à sang chaud fait de sa chair 1 à 3 % de ce qu'elle assimile, une à sang froid de 10 à 40 % ; le reste part en chaleur (Lindeman 1942). Plus serait créer de la chair de rien",
+     "nature": "reglage"
+    },
+    {
+     "id": "diversite",
+     "nom": "Garde-fou : la diversité des lieux",
+     "garde_fou": true,
+     "valeur": 0.935,
+     "valeur_dite": "Shannon 1.277 (au départ 1.366) : ×0.94",
+     "cible": "au moins ×0.9",
+     "etat": "ok",
+     "source": "un monde sans joueurs, au même climat, ne s'appauvrit pas en silence : l'entropie de Shannon des parts de biomasse de chaque lieu garde au moins 90 % de ce qu'elle était",
+     "nature": "garde-fou"
+    },
+    {
+     "id": "damuth",
+     "nom": "Garde-fou : la loi de Damuth",
+     "garde_fou": true,
+     "valeur": -0.69,
+     "valeur_dite": "pente -0.69 (au départ -0.697, 69 espèces)",
+     "cible": "-0.75 ± 0.15",
+     "etat": "ok",
+     "detail": {
+      "depart": {
+       "pente": -0.697,
+       "especes": 69
+      },
+      "fin": {
+       "pente": -0.69,
+       "especes": 69
+      }
+     },
+     "source": "Damuth 1981 : la densité des mammifères ∝ masse^−0,75 (l'assemblage l'a posée : le moteur ne doit pas la défaire)",
+     "nature": "garde-fou"
+    },
+    {
+     "id": "calage-adresse",
+     "nom": "Le calage : les chasseurs à la borne de leur adresse",
+     "valeur": 46,
+     "valeur_dite": "46 sur 84 (45 à ×50, 1 à ×0.02)",
+     "cible": "aucun chasseur à une borne (×0.02 ou ×50) ; au plus 5 ≈",
+     "etat": "echec",
+     "detail": {
+      "haut": [
+       "hermine",
+       "belette",
+       "vison-amerique",
+       "taupe",
+       "pipistrelle",
+       "grand-murin",
+       "noctule",
+       "grand-rhinolophe",
+       "oreillard-roux",
+       "dauphin-commun",
+       "buse-variable",
+       "autour",
+       "milan-royal",
+       "vautour-fauve",
+       "goeland-argente",
+       "sterne-pierregarin",
+       "macareux",
+       "guillemot",
+       "fou-bassan",
+       "martinet-noir",
+       "vipere-peliade",
+       "vipere-aspic",
+       "lezard-vert",
+       "lezard-vivipare",
+       "grenouille-rieuse",
+       "crapaud-commun",
+       "truite",
+       "saumon-atlantique",
+       "brochet",
+       "anguille",
+       "perche",
+       "sandre",
+       "ombre",
+       "cabillaud",
+       "eglefin",
+       "maquereau",
+       "bar",
+       "plie",
+       "aiguillat",
+       "carabes",
+       "araignees",
+       "coccinelles",
+       "libellules",
+       "meduses",
+       "musaraignes"
+      ],
+      "bas": [
+       "renard-polaire"
+      ]
+     },
+     "source": "une adresse à sa borne est un mécanisme qui manque (docs/53, le cinquième rapport)",
+     "nature": "calage"
+    },
+    {
+     "id": "calage-chasse",
+     "nom": "Le calage : les taux de chasse bornés",
+     "valeur": 0.524,
+     "valeur_dite": "66 sur 126",
+     "cible": "aucun taux borné ; au plus 10 % ≈",
+     "etat": "echec",
+     "detail": {
+      "bornes": [
+       {
+        "espece": "sanglier",
+        "pays": "AT",
+        "prelevement": 47821,
+        "effectif": 94649,
+        "taux": 0.505,
+        "borne": 0.423
+       },
+       {
+        "espece": "sanglier",
+        "pays": "HR",
+        "prelevement": 48051,
+        "effectif": 53780,
+        "taux": 0.893,
+        "borne": 0.423
+       },
+       {
+        "espece": "sanglier",
+        "pays": "CZ",
+        "prelevement": 258253,
+        "effectif": 160213,
+        "taux": 1.612,
+        "borne": 0.423
+       },
+       {
+        "espece": "sanglier",
+        "pays": "FR",
+        "prelevement": 863124,
+        "effectif": 1013565,
+        "taux": 0.852,
+        "borne": 0.423
+       },
+       {
+        "espece": "sanglier",
+        "pays": "DE",
+        "prelevement": 550551,
+        "effectif": 630008,
+        "taux": 0.874,
+        "borne": 0.423
+       },
+       {
+        "espece": "sanglier",
+        "pays": "GR",
+        "prelevement": 100371,
+        "effectif": 116621,
+        "taux": 0.861,
+        "borne": 0.423
+       },
+       {
+        "espece": "sanglier",
+        "pays": "HU",
+        "prelevement": 121005,
+        "effectif": 281726,
+        "taux": 0.43,
+        "borne": 0.423
+       },
+       {
+        "espece": "sanglier",
+        "pays": "IT",
+        "prelevement": 300000,
+        "effectif": 426582,
+        "taux": 0.703,
+        "borne": 0.423
+       },
+       {
+        "espece": "sanglier",
+        "pays": "ES",
+        "prelevement": 450150,
+        "effectif": 942268,
+        "taux": 0.478,
+        "borne": 0.423
+       },
+       {
+        "espece": "chevreuil",
+        "pays": "AT",
+        "prelevement": 294361,
+        "effectif": 207143,
+        "taux": 1.421,
+        "borne": 0.175
+       },
+       {
+        "espece": "chevreuil",
+        "pays": "CZ",
+        "prelevement": 124897,
+        "effectif": 344215,
+        "taux": 0.363,
+        "borne": 0.175
+       },
+       {
+        "espece": "chevreuil",
+        "pays": "DK",
+        "prelevement": 68380,
+        "effectif": 174147,
+        "taux": 0.393,
+        "borne": 0.175
+       },
+       {
+        "espece": "chevreuil",
+        "pays": "FR",
+        "prelevement": 606339,
+        "effectif": 2136911,
+        "taux": 0.284,
+        "borne": 0.175
+       },
+       {
+        "espece": "chevreuil",
+        "pays": "DE",
+        "prelevement": 1328380,
+        "effectif": 1354901,
+        "taux": 0.98,
+        "borne": 0.175
+       },
+       {
+        "espece": "chevreuil",
+        "pays": "HU",
+        "prelevement": 106047,
+        "effectif": 577541,
+        "taux": 0.184,
+        "borne": 0.175
+       },
+       {
+        "espece": "chevreuil",
+        "pays": "NL",
+        "prelevement": 20756,
+        "effectif": 79070,
+        "taux": 0.263,
+        "borne": 0.175
+       },
+       {
+        "espece": "chevreuil",
+        "pays": "GB",
+        "prelevement": 229500,
+        "effectif": 893364,
+        "taux": 0.257,
+        "borne": 0.175
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "AT",
+        "prelevement": 58793,
+        "effectif": 102864,
+        "taux": 0.572,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "BE",
+        "prelevement": 4944,
+        "effectif": 32680,
+        "taux": 0.151,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "BG",
+        "prelevement": 1977,
+        "effectif": 3973,
+        "taux": 0.498,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "HR",
+        "prelevement": 5428,
+        "effectif": 20045,
+        "taux": 0.271,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "CZ",
+        "prelevement": 35799,
+        "effectif": 57661,
+        "taux": 0.621,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "DK",
+        "prelevement": 10969,
+        "effectif": 28747,
+        "taux": 0.382,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "EE",
+        "prelevement": 3645,
+        "effectif": 16750,
+        "taux": 0.218,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "FR",
+        "prelevement": 87802,
+        "effectif": 399646,
+        "taux": 0.22,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "DE",
+        "prelevement": 75951,
+        "effectif": 225555,
+        "taux": 0.337,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "HU",
+        "prelevement": 88501,
+        "effectif": 95726,
+        "taux": 0.925,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "IE",
+        "prelevement": 7306,
+        "effectif": 53517,
+        "taux": 0.137,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "LV",
+        "prelevement": 24900,
+        "effectif": 35036,
+        "taux": 0.711,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "LT",
+        "prelevement": 17056,
+        "effectif": 68516,
+        "taux": 0.249,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "NL",
+        "prelevement": 1081,
+        "effectif": 13025,
+        "taux": 0.083,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "NO",
+        "prelevement": 54216,
+        "effectif": 124489,
+        "taux": 0.436,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "PL",
+        "prelevement": 107062,
+        "effectif": 205781,
+        "taux": 0.52,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "SK",
+        "prelevement": 58518,
+        "effectif": 61210,
+        "taux": 0.956,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "ES",
+        "prelevement": 131219,
+        "effectif": 225097,
+        "taux": 0.583,
+        "borne": 0.083
+       },
+       {
+        "espece": "cerf-elaphe",
+        "pays": "GB",
+        "prelevement": 114750,
+        "effectif": 148800,
+        "taux": 0.771,
+        "borne": 0.083
+       },
+       {
+        "espece": "daim",
+        "pays": "HR",
+        "prelevement": 1197,
+        "effectif": 9816,
+        "taux": 0.122,
+        "borne": 0.092
+       },
+       {
+        "espece": "daim",
+        "pays": "CZ",
+        "prelevement": 45335,
+        "effectif": 29022,
+        "taux": 1.562,
+        "borne": 0.092
+       },
+       {
+        "espece": "daim",
+        "pays": "DK",
+        "prelevement": 12433,
+        "effectif": 15249,
+        "taux": 0.815,
+        "borne": 0.092
+       },
+       {
+        "espece": "daim",
+        "pays": "DE",
+        "prelevement": 66243,
+        "effectif": 114214,
+        "taux": 0.58,
+        "borne": 0.092
+       }
+      ]
+     },
+     "source": "l'assemblage pose trop peu de bêtes pour ce que la chasse prend (docs/56)",
+     "nature": "calage"
+    }
+   ]
+  }
+ ]
+}
