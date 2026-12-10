@@ -5,7 +5,8 @@
 // sans changer une ligne. C'est la part générale du traducteur de Lisière (scripts/orvane_v2.gd), remontée en Node.
 // Ce que la vue ne fait pas : inventer. Ce que la V2 mesure (la masse, la vitesse, les sens, ce que la bête mange, où elle vit, combien
 // elles sont, ce qu'elles ont appris des joueurs) vient de son instantané ; ce qu'elle ne dit pas (la longévité, la maturité, la portée,
-// la niche, le dessin) vient de la lignée de la v1 dont la bête descend (donnees/v1-lignees.json), mis à l'échelle de sa masse.
+// la niche, la tête, le museau, les cornes) vient de la lignée de la v1 dont la bête descend (donnees/v1-lignees.json), mis à l'échelle
+// de sa masse. Le dessin, lui, suit son corps de la V2 (corpsDe, plus bas) : ses membres, ses nageoires, sa carapace, sa robe.
 //   LES LIEUX : chaque habitat de la V2 devient le biome de la v1 du même nom (HABITAT_BIOME pour ceux qui n'en ont pas) ; ses axes,
 //     sa capacité et son nom sont ceux de ce biome dans la v1 (donnees/v1-biomes.json). Chaque zone de la V2 est une parcelle : z<i>
 //     sur la terre, m<j> en mer, z<i>~eau pour les eaux douces de la zone i.
@@ -106,15 +107,62 @@ function locomotionDe(f, l) {
   if ((a.accroche_N || 0) >= (a.poids_N || 1)) L.push('grimpe');
   if ((c.enfoui || 0) > 0.02) L.push('fouissage');
   const ap = a.appendices || []; if (!ap.length) { L.length = 0; L.push('reptation'); }
+  if (nageoiresDe(f)) return ['nage'];   // (le 10 décembre 2026) des membres palmés, dans l'eau : des nageoires ; elle nage, et se dessine en poisson
   if (l.eaux && ((l.eaux.douces || []).some(x => x > 0) || (l.eaux.mers || []).some(x => x > 0))) L.push('nage');
   return L;
 }
-// le corps dessiné : celui de la lignée de la v1 dont elle descend (le bestiaire la dessine comme avant) ; sinon, d'après son graphe
+// LE CORPS DESSINÉ (le 10 décembre 2026) : celui que la V2 a fait évoluer, lu sur son graphe anatomique ; de la lignée de la v1 dont
+// elle descend, il ne garde que ce que la V2 ne dit pas (la tête, le museau, le cou, la queue, les cornes, la crête, les antennes, le motif), pour
+// qu'une bête reste reconnaissable. Jusque-là, le dessin était celui de la fondatrice de la v1, tel quel : une lignée qui avait gagné
+// des nageoires, perdu ses pattes ou pris une carapace était dessinée comme son ancêtre (102 lignées sur 241 n'avaient pas le nombre
+// de membres de leur dessin). Le même calcul que celui de Lisière (scripts/orvane_v2.gd, corps).
+//   - LES MEMBRES font la forme : aucun, un serpent ; deux, un bipède ; quatre, un quadrupède ; six ou plus, un hexapode (jusqu'à huit
+//     pattes, ce que le dessin sait faire). Dans l'eau, des membres palmés (une membrane d'au moins 0,5) sont des nageoires : la bête
+//     nage (sa locomotion), et se dessine en poisson, ses nageoires sur les flancs (et sur le dos, avec six membres ou plus). Sur
+//     terre, des membres palmés qui servent en l'air (au moins 10 % du temps en l'air) portent des ailes de peau ;
+//   - LES LONGUEURS font les proportions : la longueur du corps rapportée à sa masse (un corps allongé, ou trapu), la longueur des
+//     membres rapportée au corps (la hauteur des pattes) ; la queue reste celle de la v1 (sans v1 : d'après les segments) ;
+//   - LES TISSUS : une carapace (au moins 0,2) se voit sur le dos, segmentée sur un corps de quatre segments ou plus ; sinon, des
+//     plaques dures (au moins 0,3) en rangée le long du dos. Les oreilles sont celles de la V2 ;
+//   - LA COULEUR : celle de son régime (un brouteur, un chasseur, un mangeur d'insectes), tirée par son pigment (un contraste sous 1 :
+//     un camouflage, plus terne et plus vert ; au-dessus, une couleur vive, plus chaude) ; une toxine (au moins 0,05) ou une couleur
+//     vive se voient en bandes, un camouflage en taches ; sinon, le motif de la v1.
+const EAUX_V2 = new Set(['lac', 'riviere', 'torrent', 'delta', 'banquise', 'mer-froide', 'recif', 'plateau', 'large']);
+const membraneDe = f => Math.max(0, ...((((f.anatomie || {}).graphe || {}).adulte || {}).noeuds || []).filter(x => x.type === 'membre').map(x => (x.tissus || {}).membrane || 0));
+const nageoiresDe = f => EAUX_V2.has(f.habitat) && membraneDe(f) >= 0.5;
+const ROBES = { brouteur: [158, 128, 92], chasseur: [96, 86, 78], rampeur: [128, 114, 94] };
+const COSMETIQUE = { cou: 0.3, tete: 0.4, museau: 0.4, queue: null, cornes: 0, crete: 0, antennes: 0, motif: 'uni' };
 function corpsDe(l, f) {
-  if (l.v1 && l.v1.corps) return { ...l.v1.corps, organes: [] };
-  const a = f.anatomie || {}, n = (a.appendices || []).length;
-  return { forme: n <= 1 ? 'serpent' : n <= 3 ? 'bipede' : n <= 5 ? 'quadrupede' : 'hexapode', pattes: n <= 1 ? 0 : n <= 3 ? 2 : n <= 5 ? 4 : 6, long: 0.5, haut: n <= 1 ? 0 : 0.5,
-    cou: 0.3, tete: 0.4, museau: 0.45, oreilles: r(clamp(a.oreilles || 0.3, 0.05, 1), 2), queue: 0.3, cornes: 0, crete: 0, ailes: 0, carapace: r(a.carapace || 0, 2), antennes: 0, motif: 'uni', organes: [] };
+  const a = f.anatomie || {}, g = ((a.graphe || {}).adulte) || {}, noeuds = g.noeuds || [];
+  const M = noeuds.filter(x => x.type === 'membre'), S = noeuds.filter(x => x.type === 'segment'), n = M.length;
+  const v1 = (l.v1 && l.v1.corps) || null, base = { ...COSMETIQUE, ...(v1 ? Object.fromEntries(Object.keys(COSMETIQUE).filter(k => v1[k] != null).map(k => [k, v1[k]])) : {}) };
+  const regime = regimeDe(f); if (!v1) base.museau = regime === 'carnivore' ? 0.55 : 0.4;
+  const membrane = membraneDe(f), dansEau = EAUX_V2.has(f.habitat);
+  const air = (f.comportement || {}).air || 0, nageoires = nageoiresDe(f), ailes = !dansEau && membrane >= 0.5 && air >= 0.1;
+  // la forme, et les pattes (des nageoires ne sont pas des pattes ; des ailes de peau, tendues entre les membres, n'en retirent pas)
+  const pattesDe = k => k <= 1 ? 0 : k <= 3 ? 2 : k <= 5 ? 4 : Math.min(8, Math.round(k / 2) * 2);
+  const pattes = nageoires ? 0 : pattesDe(n), forme = pattes === 0 ? 'serpent' : pattes === 2 ? 'bipede' : pattes === 4 ? 'quadrupede' : 'hexapode';
+  // les proportions
+  const L = Math.max(g.longueur_m || 0.1, 0.001), masse = Math.max(a.masse_kg || 1, 0.001), lm = n ? M.reduce((s, x) => s + (x.longueur_m || 0), 0) / n : 0;
+  const long = clamp((L / Math.cbrt(masse / 1000) - 1) / 2, 0.25, 0.95), haut = pattes === 0 ? 0 : clamp(lm / L * 1.1, 0.2, 0.9);
+  const segments = g.segments || S.length || 2, queue = base.queue ?? clamp(0.3 + 0.1 * (segments - 2), 0.1, 0.7);
+  // les organes : ceux de la V2 (nageoires, ailes, carapace, plaques), et les ornements de la v1 (cornes, crête, antennes)
+  const organes = [], carapace = a.carapace || 0, plaque = Math.max(0, ...noeuds.map(x => (x.tissus || {}).plaque || 0));
+  if (nageoires) { organes.push({ type: 'nageoires', place: 'flancs', nombre: 2, taille: r(clamp(0.3 + 0.5 * membrane * Math.min(1, lm / (L / Math.max(1, segments)) || 1), 0.2, 1), 2), forme: membrane >= 0.8 ? 'voiles' : 'courtes' });
+    if (n >= 6) organes.push({ type: 'nageoires', place: 'dos', nombre: 1, taille: r(clamp(0.2 + 0.4 * membrane, 0.2, 1), 2), forme: 'courtes' }); }
+  if (ailes) organes.push({ type: 'ailes', place: 'flancs', nombre: 2, taille: r(clamp(0.3 + air, 0.3, 1), 2), forme: 'membranes' });
+  if (carapace >= 0.2) organes.push({ type: 'carapace', place: 'dos', nombre: 1, taille: r(carapace, 2), forme: segments >= 4 ? 'segmentee' : 'bombee' });
+  else if (plaque >= 0.3) organes.push({ type: 'plaques', place: 'dos', nombre: clamp(segments * 2, 3, 9), taille: r(plaque, 2), forme: 'triangles' });
+  for (const o of ['cornes', 'crete', 'antennes']) if ((base[o] || 0) >= 0.2) organes.push({ type: o, taille: r(base[o], 2) });
+  // la couleur, et le motif
+  const famille = regime === 'carnivore' ? 'chasseur' : (f.regime || {}).insectes >= 0.5 ? 'rampeur' : 'brouteur', contraste = a.contraste ?? 1;
+  const vers = contraste < 1 ? [104, 114, 82] : [196, 118, 58], t = clamp(Math.abs(contraste - 1) * 2.5, 0, 0.8);
+  const robe = ROBES[famille].map((v, i) => Math.round(v + (vers[i] - v) * t));
+  const motif = (a.toxine || 0) >= 0.05 || contraste > 1.05 ? 'bandes' : contraste < 0.95 ? 'taches' : base.motif;
+  return { forme, pattes, long: r(long, 2), haut: r(haut, 2), cou: base.cou, tete: base.tete, museau: base.museau,
+    oreilles: r(clamp(a.oreilles ?? 0.3, 0.05, 1), 2), queue: r(queue, 2), cornes: base.cornes, crete: base.crete, ailes: ailes ? r(clamp(0.3 + air, 0.3, 1), 2) : 0,
+    carapace: r(carapace >= 0.2 ? carapace : 0, 2), antennes: base.antennes, motif, organes,
+    couleurs: { robe, sombre: robe.map(v => Math.round(v * 0.62)), ventre: robe.map((v, i) => Math.min(255, Math.round(v * [1.32, 1.3, 1.28][i]))), oeil: [36, 30, 26] } };
 }
 function taxon(l, L, o) {
   const f = (l.fiches || [])[0]; if (!f) return null;
