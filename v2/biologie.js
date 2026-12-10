@@ -168,6 +168,26 @@ function corpsDuGraphe(gr, G, L) {
     muscleTot: muscle, accrocheTot: accroche, membraneTot: membrane, longueurMoy: mem.length ? long / mem.length : 0 };
 }
 
+// (le lot P, P1) UN CHASSEUR TIRE PEU DES PLANTES. Sans la règle, la digestion des plantes descend en droite ligne avec la part
+// végétale du génome (0,15 + 0,6 × vegetal) : un chasseur pur en tire encore 0,15, un chasseur de la V2 (vegetal sous un tiers)
+// le tiers de ce qu'en tire un brouteur, assez pour vivre de feuilles quand la chair manque (le lot N, § 4 et § 8). Sur la Terre,
+// un chat ne vit pas d'herbe : un carnivore n'a ni la panse ni les dents ni les enzymes des fibres. Avec la règle
+// (lois.digestion_chasseur = { seuil, plancher, puissance }), sous la part végétale « seuil », ce qu'une bête tire des plantes est
+// multiplié par ((vegetal − plancher) / (seuil − plancher))^puissance, nul sous le plancher ; au-dessus du seuil, rien ne change
+// (les omnivores de la v1, à 70 % végétaux, non plus). Sans la clé (le défaut), le corps est le même au bit près. La part végétale
+// se relit sur la digestion de la chair (0,2 + 0,7 × (1 − vegetal)), ce qui permet d'appliquer la règle à un corps déjà fait.
+const vegetalDe = dig => Math.max(0, Math.min(1, 1 - (dig.chair - 0.2) / 0.7));
+function facteurChasseur(vegetal, P) {
+  if (!P) return 1;
+  const seuil = P.seuil ?? 0.5, plancher = P.plancher ?? 0.1, puissance = P.puissance ?? 2;
+  return Math.max(0, Math.min(1, (vegetal - plancher) / (seuil - plancher))) ** puissance;
+}
+function digestionChasseur(dig, L) {
+  const P = L && L.digestion_chasseur;
+  if (!P) return dig;
+  return { plantes: dig.plantes * facteurChasseur(vegetalDe(dig), P), chair: dig.chair };
+}
+
 // LE DÉVELOPPEMENT : un génome devient un corps, sous les lois du monde, à un âge (1 : adulte, 0 : jeune)
 function developper(G, L, stade = 1, opt = {}) {
   if (G.appendices) return developperPlat(G, L, stade);
@@ -200,7 +220,7 @@ function developper(G, L, stade = 1, opt = {}) {
     met: K.met, fecondite: G.fecondite, sexe: g('sexe'), detox: g('detox'), neurones: nn,
     toxine: K.toxine, contraste: K.contraste, pigment: K.pigment, panse: K.panse, reserve: K.reserve,
     // une panse digère mieux les plantes (les fibres y fermentent)
-    digestion: { plantes: Math.min(0.95, (0.15 + 0.6 * G.vegetal) * (1 + 0.6 * K.panse)), chair: 0.2 + 0.7 * (1 - G.vegetal) },
+    digestion: digestionChasseur({ plantes: Math.min(0.95, (0.15 + 0.6 * G.vegetal) * (1 + 0.6 * K.panse)), chair: 0.2 + 0.7 * (1 - G.vegetal) }, L),
     plan: { segments: gr.segments, membres: K.membres, porteurs: K.porteurs, fourches: K.fourches, longueur_m: gr.longueur_m }
   };
 }
@@ -518,7 +538,7 @@ function developperPlat(G, L, stade = 1) {
     tenir: porteurs >= 1 ? Math.min(F, A + 0.25 * F) : 0,
     plasticite: { eta: 0.1 * g('apprentissage'), sigma: 0.6 * g('exploration'), imitation: g('imitation'), appetit: g('appetit'), douleur: g('douleur'), paresse: g('paresse') },
     entretien, met, fecondite: G.fecondite, sexe: g('sexe'),
-    digestion: { plantes: 0.15 + 0.6 * G.vegetal, chair: 0.2 + 0.7 * (1 - G.vegetal) },
+    digestion: digestionChasseur({ plantes: 0.15 + 0.6 * G.vegetal, chair: 0.2 + 0.7 * (1 - G.vegetal) }, L),
     plan: { segments: 1, membres: n, porteurs, fourches: 0, longueur_m: null }
   };
 }
@@ -544,6 +564,7 @@ function profilPlat(G) {
 }
 
 const API = { CERVEAU, ENTREES, SORTIES, i1, i2, neurones, poidsActifs, ajouterNeurone, effacerNeurone, milieu, plasticite, MAX_APPENDICES, MAX_REGULATEURS, MAX_SEGMENTS, EFFETS, ORGANES, DEV, APPRENDRE0, GENES_APPRENDRE, copie, cerveauInstinct, ancetres, ancetresEau,
-  corpsSimple, aLaMasse, reglerMembres, reglerSens, exprimer, programme, graphe, developper, structures, muter, recombiner, profil, metamorphose, distance, anatomie };
+  corpsSimple, aLaMasse, reglerMembres, reglerSens, exprimer, programme, graphe, developper, structures, muter, recombiner, profil, metamorphose, distance, anatomie,
+  vegetalDe, facteurChasseur, digestionChasseur };
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else racine.V2Biologie = API;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
