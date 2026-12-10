@@ -306,5 +306,61 @@
  {
   "fichier": "resultats/quete/graine-3.json",
   "octets": 2126831
+ },
+ {
+  "fichier": "resultats/lot-n/ablations/communaute-40-graine-2.json",
+  "octets": 12165473
+ },
+ {
+  "fichier": "resultats/lot-n/ablations/communaute-40-graine-3.json",
+  "octets": 10763588
+ },
+ {
+  "fichier": "resultats/lot-n/ablations/fidelite-entiere-graine-1.json",
+  "octets": 14803125
+ },
+ {
+  "fichier": "resultats/lot-n/ablations/fidelite-entiere-graine-2.json",
+  "octets": 13870303
+ },
+ {
+  "fichier": "resultats/lot-n/ablations/fidelite-entiere-graine-3.json",
+  "octets": 14486925
+ },
+ {
+  "fichier": "resultats/lot-n/ablations/sans-chasse-graine-1.json",
+  "octets": 14316041
+ },
+ {
+  "fichier": "resultats/lot-n/ablations/sans-chasse-graine-2.json",
+  "octets": 14463403
+ },
+ {
+  "fichier": "resultats/lot-n/ablations/sans-chasse-graine-3.json",
+  "octets": 13066688
+ },
+ {
+  "fichier": "resultats/lot-n/ablations/sans-gestes-graine-1.json",
+  "octets": 14925501
+ },
+ {
+  "fichier": "resultats/lot-n/ablations/sans-gestes-graine-2.json",
+  "octets": 15186473
+ },
+ {
+  "fichier": "resultats/lot-n/ablations/sans-gestes-graine-3.json",
+  "octets": 13227275
+ },
+ {
+  "fichier": "resultats/lot-n/graine-1.json",
+  "octets": 21192452
+ },
+ {
+  "fichier": "resultats/lot-n/graine-2.json",
+  "octets": 21297933
+ },
+ {
+  "fichier": "resultats/lot-n/graine-3.json",
+  "octets": 20721194
  }
 ]
