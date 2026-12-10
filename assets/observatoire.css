@@ -226,3 +226,28 @@ tr.rabote td { background: #f6f1e4; }
 .planche-atlas .notes-couleur{list-style:none;display:flex;flex-wrap:wrap;gap:4px 18px;padding:0;margin:8px 0 0;font:11px/1.6 var(--sans);color:#6d5c3f}
 .planche-atlas .notes-couleur span{display:inline-block;width:11px;height:11px;border-radius:50%;border:1px solid rgba(43,35,27,.35);vertical-align:-1px;margin-right:6px}
 @media(max-width:650px){.planche-atlas .variantes{grid-template-columns:repeat(2,minmax(0,1fr))}.planche-atlas{padding:10px 10px 10px}.planche-atlas ol{columns:1}.planche-atlas .renvoi{r:3.6px}.planche-atlas .renvoi-n{font-size:4.8px}.planche-atlas .echelle-t{font-size:4.6px}}
+/* (monde/v2.js) l'onglet « La V2 » : la carte, ses couches, sa légende et la case lue ; dans la fiche, ce que la V2 sait d'une lignée */
+.v2-carte-corps{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:start;margin-top:16px}
+@media(max-width:760px){.v2-carte-corps{grid-template-columns:minmax(0,1fr)}.v2-carte-corps>div:first-child{max-width:300px;margin-inline:auto;width:100%}}
+.v2-svg{display:block;width:100%;height:auto;cursor:pointer;border:1px solid var(--ligne);background:var(--surface)}
+.v2-svg rect[data-z]{stroke:rgba(35,60,49,.18);stroke-width:.6}
+.v2-svg rect[data-z]:hover{opacity:.78}
+.v2-svg .v2-choisie{fill:none;stroke:var(--texte);stroke-width:2.4;pointer-events:none}
+.v2-legende{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:10px;font-size:12px;color:var(--sourd)}
+.v2-legende i{display:inline-block;width:10px;height:10px;border:1px solid rgba(35,60,49,.25);margin-right:5px;vertical-align:-1px}
+.v2-legende small{font-size:10px;opacity:.8}
+.v2-degrade{width:100%;height:9px;border:1px solid var(--ligne)}
+.v2-bornes{display:flex;justify-content:space-between;width:100%;gap:8px}
+.v2-zone h3{margin:0 0 10px}
+.v2-zone h4{margin:14px 0 4px;font-size:13px}
+.v2-zone dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 14px;margin:0;font-size:13px}
+.v2-zone dt{color:var(--sourd)}.v2-zone dd{margin:0}
+.v2-zone ol{margin:0;padding-left:20px;font-size:13px}
+.v2-zone .v2-lien,.v2-cap .v2-lien,table .v2-lien{padding:0;text-align:left}
+.v2-cap{border-top:1px solid var(--ligne);padding:12px 0}
+.v2-cap p{margin:4px 0}
+.v2-preuve{color:var(--sourd)}
+.v2-rep{border-top:1px solid var(--ligne);margin-top:14px;padding-top:4px}
+.v2-preuves{margin:0;padding-left:18px;font-size:13px}
+.v2-preuves li{margin:3px 0}
+.v2-lien,.atlas-panel .v2-lien{margin:0;padding:0;font:inherit;text-align:left;vertical-align:baseline;text-underline-offset:3px}
