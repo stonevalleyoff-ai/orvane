@@ -1181,6 +1181,25 @@ titre('5 sexies. Les chasseurs et la mémoire, repris (le lot N : N1, N2)');
     `le joueur écrit ne choisit que des lignées qui apprennent : son ${role || '—'} (la lignée ${cible}) ne l'est plus quand elle n'apprend plus (${avec ? 'la lignée ' + avec.lignee : 'aucun'}) ; sans la règle, il l'est encore`);
 }
 
+titre('5 septies. Un chasseur tire peu des plantes (le lot P : P1)');
+{
+  // la règle, sur quatre génomes de la même bête : un brouteur pur, un omnivore de la v1 (70 % végétal), un chasseur à 30 %, un chasseur pur
+  const LP = P.lois({ digestion_chasseur: {} }), anc = B.ancetres(C.alea(5)), G0 = B.aLaMasse(anc[0].genome, 2), f2 = x => x.toFixed(2).replace('.', ',');
+  const dig = (v, Lx) => B.developper({ ...G0, vegetal: v }, Lx).digestion;
+  const sans = [1, 0.7, 0.3, 0].map(v => dig(v, L)), avec = [1, 0.7, 0.3, 0].map(v => dig(v, LP));
+  ok(avec[0].plantes === sans[0].plantes && avec[1].plantes === sans[1].plantes && Math.abs(avec[2].plantes - 0.25 * sans[2].plantes) < 1e-12 && avec[3].plantes === 0
+    && avec.every((d, i) => d.chair === sans[i].chair),
+    `ce qu'une bête tire des plantes, avec la règle : un brouteur pur ${f2(avec[0].plantes)} et un omnivore de la v1 ${f2(avec[1].plantes)}, comme sans elle ; un chasseur à 30 % végétal ${f2(avec[2].plantes)} (le quart de ${f2(sans[2].plantes)}) ; un chasseur pur 0 (${f2(sans[3].plantes)} sans la règle) ; la chair, la même`);
+  // sans la clé, la digestion est celle d'avant, la même, au bit près
+  ok(B.digestionChasseur(sans[3], L) === sans[3] && B.facteurChasseur(0, null) === 1,
+    'sans la clé, la règle ne touche à rien (la même digestion, le même objet)');
+  // un monde né avec la règle : ses chasseurs purs ne tirent rien des plantes, ses brouteurs tirent ce qu'ils tiraient
+  const Mp = W.creerMonde({ graine: 3, lois: { digestion_chasseur: {} } }); W.cycle(Mp); W.cycle(Mp);
+  const vs = Mp.variantes.filter(v => !v.morte && v.D && v.D.digestion), purs = vs.filter(v => B.vegetalDe(v.D.digestion) <= 0.1), autres = vs.filter(v => B.vegetalDe(v.D.digestion) >= 0.5);
+  ok(purs.length > 0 && purs.every(v => v.D.digestion.plantes === 0) && autres.length > 0 && autres.every(v => v.D.digestion.plantes > 0),
+    `un monde né avec la règle : ses ${purs.length} représentants à moins de 10 % végétaux ne tirent rien des plantes ; ses ${autres.length} représentants à plus de moitié végétaux en tirent`);
+}
+
 titre('4 bis. Plusieurs cœurs');
 {
   // l'arène sur plusieurs cœurs (parallele.js) rend le même monde, au bit près, qu'un seul cœur

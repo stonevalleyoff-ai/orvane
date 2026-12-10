@@ -1,8 +1,8 @@
 {
  "protocole": "Le protocole des étalons d'Orvane V2 (le prototype)",
- "version": 14,
- "date": "2026-11-30",
- "empreinte": "ba97dea24f30811890b9db1e6d639832c6645b34e6a4b7ebf51cd16b6db6fb27",
+ "version": 15,
+ "date": "2026-12-10",
+ "empreinte": "ded2bd070f7ad34d673409882b55edd5c5affd3f152a1e8a55239083c53c6ab5",
  "lire": "LISEZ-MOI.md (« Le protocole ») ; protocole.js ; le protocole de la v1 (stonevalleyoff-ai/orvane, etalon/protocole.json), dont celui-ci reprend les données, les cibles et les tolérances",
  "principes": [
   "Les cibles et les tolérances sont fixées avant de lancer un étalon, et l'étalon n'en a pas d'autres. Les changer, c'est écrire une nouvelle version du protocole, datée, avec sa raison (node orvane-v2/protocole.js --nouvelle-version \"la raison\").",
@@ -1637,6 +1637,203 @@
     "erreurs": 2
    },
    "note": "Lot N (N2). Comme lisiere-j, avec la mesure 'decouvert' : une partie de Lisière qui chasse au feu la même lignée (une lignée qui apprend) dix nuits, ses messages au contrat 1.5, lus par le tampon du monde de la graine 1 au cycle 2 000, un cycle par nuit ; son troupeau passe moins de temps près du joueur, à découvert, que les témoins (l'écart dépasse deux fois son erreur), l'instantané le publie, et Lisière le lit. ✓ ou ✗."
+  },
+  "chasseurs-p": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "P"
+   },
+   "nature": "validation",
+   "seuils": {
+    "lignees_min": 30,
+    "part_min": 0.01,
+    "part_max": 0.12
+   },
+   "note": "Lot P. Comme chasseurs-n : au cycle 2 000, les lignées de chasseurs vivantes (la part végétale de leur représentant le plus nombreux sous 0,33) et leur biomasse en part de celle des autres bêtes. ✓ au moins 30 lignées et une part entre 0,01 et 0,12 dans les trois séries ; ≈ dans deux ; ✗ sinon."
+  },
+  "chair-p": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "P"
+   },
+   "nature": "validation",
+   "seuils": {
+    "lignees_min": 10,
+    "proies_min": 0.5,
+    "betes_min": 100
+   },
+   "note": "Lot P (P1). Comme chair-n : au cycle 2 000, les lignées de terre (plus de bêtes sur la terre que dans l'eau) d'au moins 100 bêtes dont ce qu'elles ont mangé (la fiche du compilateur : regime.proies) est au moins pour moitié de la chair. ✓ au moins 10 dans les trois séries ; ≈ dans deux ; ✗ sinon. Au lot N : 0, 0 et 0 ; à P0, en 200 cycles sur les mondes du lot N, de 3 à 7 lignées de terre vivent de chair, certaines de moins de 100 bêtes."
+  },
+  "nuits-p": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "P"
+   },
+   "nature": "validation",
+   "seuils": {
+    "part_min": 0.8
+   },
+   "note": "Lot P (P1). Comme nuits-n : ce que Lisière peut jouer, selon ses propres règles (parite.js, lisiere) : au cycle 2 000, la part des habitats de terre jouables (des proies le jour, un chasseur la nuit). ✓ au moins 80 % dans les trois séries ; ≈ dans deux ; ✗ sinon. Au lot N : 0 sur 17, 0 sur 14, 0 sur 16."
+  },
+  "nuits-solides-p": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "P"
+   },
+   "nature": "validation",
+   "seuils": {
+    "betes_min": 100,
+    "masse_min": 1,
+    "part_min": 0.6,
+    "lignees_min": 3
+   },
+   "note": "Lot P (P1). Des nuits qui ne tiennent pas à une lignée au bord du seuil (le lot N, § 4 et § 6) : au cycle 2 000, dans chaque habitat de terre, le chasseur (régime carnivore de sa fiche, au moins 1 kg) le plus nombreux de l'habitat ; ✓ si, dans les trois séries, il compte au moins 100 bêtes dans au moins 60 % des habitats, et si au moins 3 lignées différentes sont ce chasseur-là quelque part ; ≈ dans deux ; ✗ sinon."
+  },
+  "tenue-p": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "P"
+   },
+   "nature": "validation",
+   "seuils": {
+    "depuis": 1500,
+    "part_min": 0.5
+   },
+   "note": "Lot P (P1). Les chasseurs tiennent : la biomasse des bêtes qui vivent de proies (l'historique : regimes.proies), au cycle 2 000, vaut au moins la moitié de sa moyenne des cycles 1 500 à 1 999. ✓ dans les trois séries ; ≈ dans deux ; ✗ sinon. (À P0, la règle mise au cycle 2 000 fait perdre de 57 à 98 % de leurs bêtes à sept lignées de chasseurs sur treize en 25 cycles.)"
+  },
+  "fondateurs-p": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "P"
+   },
+   "nature": "validation",
+   "seuils": {
+    "fondateurs_min": 150
+   },
+   "note": "Lot P. Comme fondateurs-n : au cycle 2 000, les lignées de la v1 (300 fondatrices) qui ont encore une descendance vivante. ✓ au moins 150 dans les trois séries ; ≈ dans deux ; ✗ sinon."
+  },
+  "monde-p": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "P"
+   },
+   "nature": "garde-fou",
+   "seuils": {
+    "lignees_min": 100,
+    "shannon_min": 3,
+    "lignees_presque": 50,
+    "shannon_presque": 2
+   },
+   "note": "Lot P. Comme monde-n : au cycle 2 000, au moins 100 lignées animales vivantes et un indice de Shannon d'au moins 3 dans les trois séries (✓) ; au moins 50 et 2 (≈) ; ✗ sinon."
+  },
+  "peur-p": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "P"
+   },
+   "nature": "validation",
+   "seuils": {
+    "cycle": 700,
+    "erreurs": 2
+   },
+   "note": "Lot P. Comme peur-n (la mémoire du lot N doit tenir sous la règle) : au cycle 700, les jeunes du troupeau que le joueur écrit chasse au feu (cycles 500 à 700) passent moins de temps près du joueur, à découvert, que les témoins ; l'écart dépasse deux fois son erreur. ✓ dans les trois séries ; ≈ dans deux ; ✗ sinon."
+  },
+  "tradition-p": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "P"
+   },
+   "nature": "validation",
+   "seuils": {
+    "cycle": 700,
+    "erreurs": 2
+   },
+   "note": "Lot P. Comme tradition-n : au cycle 700, des jeunes qui n'ont jamais vu de joueur, grandis dans la tradition du troupeau chassé, passent moins de temps près du joueur, à découvert, que les témoins ; l'écart dépasse deux fois son erreur. ✓ dans les trois séries ; ≈ dans deux ; ✗ sinon."
+  },
+  "oubli-p": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "P"
+   },
+   "nature": "validation",
+   "seuils": {
+    "depuis": 700,
+    "cycle": 1000,
+    "demi_vie_max": 50
+   },
+   "note": "Lot P. Comme oubli-n : ne comptent que les séries où l'écart était net au cycle 700 ; dans chacune, au cycle 1 000, cet écart est retombé de moitié au moins (ou le troupeau n'est plus suivi), et la demi-vie de ce que le troupeau craint de plus que sa population est d'au plus 50 cycles. ✓ si au moins deux séries comptent et toutes tiennent ; ≈ s'il en manque une ; ✗ sinon."
+  },
+  "lieu-p": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "P"
+   },
+   "nature": "garde-fou",
+   "seuils": {},
+   "note": "Lot P. Comme lieu-n : les seuls troupeaux que le monde suit sont ceux du joueur écrit. ✓ dans les trois séries ; ≈ dans deux ; ✗ sinon."
+  },
+  "cout-p": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "P"
+   },
+   "nature": "garde-fou",
+   "seuils": {
+    "s_max": 27,
+    "memoire_max_mo": 2000,
+    "cycles": 50,
+    "troupeaux": 50
+   },
+   "note": "Lot P. La règle ne coûte rien de plus : le coût mesuré seul (couti.js --troupeaux 50), 50 cycles repris de l'état du cycle 2 000 de chaque série ; un cycle coûte en moyenne moins de 27 s (le lot N : de 22,4 à 24,7 s, plus 10 %), et le processus tient sous 2 000 Mo. ✓ ou ✗. (La cible absolue du service, 10 s, reste celle de cout-n, qui n'est pas tenue ; elle ne dépend pas de ce lot.)"
+  },
+  "en-ligne-p": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "P"
+   },
+   "nature": "guide",
+   "seuils": {
+    "etat": "P0, la graine 3, règle mise au cycle 2 000",
+    "debut": 2200,
+    "fin": 3000,
+    "part_min": 0.8,
+    "tenue_min": 0.5
+   },
+   "note": "Lot P. Le monde en ligne, si on y mettait la règle : l'essai de P0 sur la graine 3 du lot N (le monde mis en ligne le 10 décembre ; la règle mise au cycle 2 000), prolongé du cycle 2 200 au cycle 3 000. Au cycle 3 000 : au moins 80 % des habitats de terre jouables pour Lisière, et la biomasse des bêtes qui vivent de proies (regimes.proies) au moins la moitié de celle du cycle 2 200. Un guide pour décider de la mise en ligne, pas une validation."
+  },
+  "douce-p": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "P"
+   },
+   "nature": "guide",
+   "seuils": {
+    "lois": {
+     "digestion_chasseur": {
+      "plancher": -0.25,
+      "puissance": 1
+     }
+    },
+    "debut": 2000,
+    "fin": 2600,
+    "part_min": 0.8,
+    "tenue_min": 0.5
+   },
+   "note": "Lot P. Une règle plus douce sur le même monde : la graine 3 du lot N au cycle 2 000, avec digestion_chasseur { plancher : −0,25, puissance : 1 } (un chasseur pur tire des plantes le tiers de ce qu'il en tirait sans la règle, au lieu de rien), jusqu'au cycle 2 600. Au cycle 2 600 : au moins 80 % des habitats de terre jouables, et la biomasse des bêtes qui vivent de proies au moins la moitié de celle du cycle 2 000. Un guide : dit si une règle moins dure suffit, avec un choc moindre."
   }
  },
  "reserves": [
@@ -1749,6 +1946,12 @@
    "date": "2026-11-30",
    "empreinte": "ba97dea24f30811890b9db1e6d639832c6645b34e6a4b7ebf51cd16b6db6fb27",
    "pourquoi": "le lot N, les chasseurs et la mémoire repris : douze critères (chasseurs-n, chair-n, nuits-n, fondateurs-n, monde-n, peur-n, tradition-n, attrait-n, oubli-n, lieu-n, cout-n, lisiere-n), écrits avant les séries du monde du lot N"
+  },
+  {
+   "version": 15,
+   "date": "2026-12-10",
+   "empreinte": "ded2bd070f7ad34d673409882b55edd5c5affd3f152a1e8a55239083c53c6ab5",
+   "pourquoi": "le lot P, un chasseur tire peu des plantes : quatorze critères (chasseurs-p, chair-p, nuits-p, nuits-solides-p, tenue-p, fondateurs-p, monde-p, peur-p, tradition-p, oubli-p, lieu-p, cout-p ; deux guides pour le monde en ligne : en-ligne-p, douce-p), écrits avant les séries du monde du lot P (lancer.js --lot-p) et après P0 (resultats/lot-p0.md)"
   }
  ]
 }

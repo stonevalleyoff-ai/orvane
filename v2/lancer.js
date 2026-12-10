@@ -18,7 +18,10 @@ const SORTIE = arg('--sortie', null), NOTES = arg('--notes', null), ETAT = arg('
 const COEURS = +arg('--coeurs', require('os').cpus().length);
 // le lot G : les lois du monde et les règles de l'écologie (les ablations : --lois '{"carte":"petite"}', --eco '{"barrieres":false}') ;
 // des points de reprise (--garder x.v2 --tous-garder 250 : l'état entier, reprise.js) ; reprendre un monde gardé (--reprendre x.v2)
-const LOIS = arg('--lois') ? JSON.parse(arg('--lois')) : undefined, ECO = arg('--eco') ? JSON.parse(arg('--eco')) : null;
+// (le lot P) --lot-p : le monde du lot N, né sous la règle des chasseurs (lois.digestion_chasseur : un chasseur tire peu des plantes,
+// biologie.js) ; --lois s'y ajoute (une ablation de la règle : --lois '{"digestion_chasseur":{"puissance":1}}')
+const LOT_P = a.includes('--lot-p');
+const LOIS = arg('--lois') || LOT_P ? { ...(LOT_P ? { digestion_chasseur: {} } : {}), ...(arg('--lois') ? JSON.parse(arg('--lois')) : {}) } : undefined, ECO = arg('--eco') ? JSON.parse(arg('--eco')) : null;
 const GARDER = arg('--garder', null), TOUS_GARDER = +arg('--tous-garder', 250), REPRENDRE = arg('--reprendre', null);
 if (ECO) Object.assign(E.REGLES, ECO);
 const Rp = require('./reprise.js');
@@ -28,7 +31,7 @@ const t0 = Date.now();
 // (le lot I) --lot-i : le monde du lot I (W.LOT_I : les fondateurs de la v1, l'ordonnanceur, les corrections d'I4 ; ses règles de
 // l'écologie et de la flore sont gardées dans le monde, et remises quand on le reprend)
 // (une ablation de l'écologie, --eco, s'ajoute à ce que le monde garde, et y reste quand on le reprend)
-const LOT = a.includes('--lot-n') ? { ...W.LOT_N } : a.includes('--lot-j') ? { ...W.LOT_J } : a.includes('--lot-i') ? { ...W.LOT_I } : {};   // (le lot N) --lot-n : W.LOT_N   // (le lot J) --lot-j : W.LOT_J, et le joueur écrit
+const LOT = a.includes('--lot-n') || LOT_P ? { ...W.LOT_N } : a.includes('--lot-j') ? { ...W.LOT_J } : a.includes('--lot-i') ? { ...W.LOT_I } : {};   // (le lot N) --lot-n : W.LOT_N   // (le lot J) --lot-j : W.LOT_J, et le joueur écrit
 if (LOT.eco && ECO) LOT.eco = { ...LOT.eco, ...ECO };
 // (le lot I) --regles '{"communaute":6}' : les règles du monde d'une ablation, par-dessus le préréglage
 if (arg('--regles')) Object.assign(LOT, JSON.parse(arg('--regles')));
