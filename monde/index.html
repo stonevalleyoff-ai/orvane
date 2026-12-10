@@ -22,7 +22,7 @@
 <header class="atlas-masthead"><div class="atlas-wrap"><a class="atlas-brand" href="../" aria-label="Orvane, accueil"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 35V19M20 26C8 27 4 18 5 7c11 0 17 6 15 19ZM20 21C19 11 26 5 35 5c1 10-4 17-15 16Z" stroke="currentColor" stroke-width="1.5"/><path d="m11 14 9 12M28 12l-8 9" stroke="currentColor" stroke-width="1.3"/></svg><span>orvane<small>MOTEUR DU VIVANT</small></span></a><div class="atlas-links"><a href="../">Le projet</a><a href="https://github.com/stonevalleyoff-ai/orvane/blob/main/BRANCHER-UN-JEU.md">Documentation <span aria-hidden="true">↗</span></a><a class="atlas-connect" href="../inscription/">Brancher un jeu <span aria-hidden="true">→</span></a></div></div></header>
 <section class="atlas-cover" aria-labelledby="atlasTitre"><img class="atlas-cover-image" src="../assets/vallee.webp" srcset="../assets/vallee-900.webp 900w, ../assets/vallee.webp 1536w" sizes="100vw" width="1536" height="1024" alt="" fetchpriority="high"><div class="atlas-wrap"><div class="atlas-cover-copy"><p class="atlas-kicker">ORVANE / ATLAS DU VIVANT</p><h1 id="atlasTitre">L’Observatoire<span class="atlas-title-dot">.</span></h1><p id="atlasDescription">Explorer les espèces. Lire les équilibres. Voir le monde évoluer.</p></div><div class="atlas-cover-note"><span id="atlasMode">LECTURE DU MONDE</span><small>Illustration d’univers</small></div></div></section>
 <div class="tete"><div class="atlas-toolbar"><div class="ligne1"><label class="monde"><span class="world-label">MONDE OBSERVÉ</span><span class="select-wrap"><span class="world-symbol" aria-hidden="true">◎</span><select id="choixMonde" aria-label="Monde affiché"></select></span></label><div class="cycle-wrap"><span class="cycle-label">DERNIER ÉTAT</span><span class="cycle" id="etatCycle" role="status" aria-live="polite"></span></div></div>
-<nav id="nav" aria-label="Vues de l’Observatoire"><button data-v="vue"><span class="nav-symbol" aria-hidden="true">◉</span>Vue d’ensemble</button><button data-v="especes"><span class="nav-symbol" aria-hidden="true">❧</span>Espèces</button><button data-v="lignees"><span class="nav-symbol" aria-hidden="true">⑂</span>Lignées</button><button data-v="chaine"><span class="nav-symbol" aria-hidden="true">⌘</span>Chaîne alimentaire</button><button data-v="journal"><span class="nav-symbol" aria-hidden="true">≡</span>Journal</button><button data-v="bilans"><span class="nav-symbol" aria-hidden="true">⚖</span>Bilans</button><button data-v="sante"><span class="nav-symbol" aria-hidden="true">∿</span>Santé</button><button data-v="simuler"><span class="nav-symbol" aria-hidden="true">▷</span>Simuler</button></nav></div></div>
+<nav id="nav" aria-label="Vues de l’Observatoire"><button data-v="vue"><span class="nav-symbol" aria-hidden="true">◉</span>Vue d’ensemble</button><button data-v="v2" hidden><span class="nav-symbol" aria-hidden="true">Ⅱ</span>La V2</button><button data-v="especes"><span class="nav-symbol" aria-hidden="true">❧</span>Espèces</button><button data-v="lignees"><span class="nav-symbol" aria-hidden="true">⑂</span>Lignées</button><button data-v="chaine"><span class="nav-symbol" aria-hidden="true">⌘</span>Chaîne alimentaire</button><button data-v="journal"><span class="nav-symbol" aria-hidden="true">≡</span>Journal</button><button data-v="bilans"><span class="nav-symbol" aria-hidden="true">⚖</span>Bilans</button><button data-v="sante"><span class="nav-symbol" aria-hidden="true">∿</span>Santé</button><button data-v="simuler"><span class="nav-symbol" aria-hidden="true">▷</span>Simuler</button></nav></div></div>
 <div id="bandeau" role="status" aria-live="polite"></div>
 <main id="contenu"><p class="vide">Chargement du monde…</p></main>
 <footer class="atlas-footer"><div class="atlas-wrap"><a href="../">← Retour à Orvane</a><p>Le vivant se construit, cycle après cycle.</p><a href="../inscription/">Brancher votre jeu ↗</a></div></footer>
@@ -75,6 +75,7 @@
 <script src="../moteur/chronique.js"></script>
 <script src="bilans.js"></script>
 <script src="sante.js"></script>
+<script src="v2.js"></script>
 <script>
 'use strict';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -182,9 +183,10 @@ function entete() {
   const I = inst(); if (!I) return; const s = I.cycle.saison, local = E.H.length - E.publies;
   document.body.dataset.vue = E.vue;
   $('#atlasMode').textContent = local > 0 ? 'SIMULATION LOCALE · +' + local + ' CYCLE' + (local > 1 ? 'S' : '') : E.source?.publie ? 'MONDE PUBLIÉ · DONNÉES OBSERVÉES' : 'EXPÉRIENCE LOCALE';
-  const descriptions = { vue: 'Explorer les espèces. Lire les équilibres. Voir le monde évoluer.', especes: 'Le registre du vivant : silhouettes, populations et héritages.', lignees: 'Les histoires se séparent. Les parentés restent.', chaine: 'Chaque espèce trouve sa place dans le réseau du vivant.', journal: 'La mémoire du monde, d’un cycle au suivant.', bilans: 'Ce que chaque jeu prend au monde et lui rend, saison après saison.', sante: 'Le bilan de chaque semaine : la santé du moteur et du monde.', simuler: 'Explorez les possibles dans une expérience locale.' };
+  const descriptions = { vue: 'Explorer les espèces. Lire les équilibres. Voir le monde évoluer.', especes: 'Le registre du vivant : silhouettes, populations et héritages.', lignees: 'Les histoires se séparent. Les parentés restent.', chaine: 'Chaque espèce trouve sa place dans le réseau du vivant.', journal: 'La mémoire du monde, d’un cycle au suivant.', bilans: 'Ce que chaque jeu prend au monde et lui rend, saison après saison.', sante: 'Le bilan de chaque semaine : la santé du moteur et du monde.', v2: 'Ce que publie le nouveau moteur : la carte, les lignées, les capacités prouvées, la mémoire des joueurs.', simuler: 'Explorez les possibles dans une expérience locale.' };
   $('#atlasDescription').textContent = descriptions[E.vue] || descriptions.vue;
   $('#etatCycle').innerHTML = `cycle <b>${I.cycle.n}</b>${s ? ` · ${s.nom}` : ''}${local > 0 ? `<br><span class="ambre">+${local} simulé${local > 1 ? 's' : ''}</span>` : ''}`;
+  const bV2 = $('#nav [data-v="v2"]'); if (bV2) bV2.hidden = !(typeof estV2 === 'function' && estV2());   // (monde/v2.js) l'onglet d'un monde de la V2
   $$('#nav button').forEach(b => { if (b.dataset.v === E.vue) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
 }
 $$('#nav button').forEach(b => b.onclick = () => { E.vue = b.dataset.v; rendre(); scrollTo(0, 0); });
@@ -193,7 +195,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-esp]
 
 function rendre() {
   if (!E.H.length) return; entete(); adresse();
-  const V = { vue: vueEnsemble, especes: vueEspeces, lignees: vueLignees, chaine: vueChaine, journal: vueJournal, simuler: vueSimuler, sante: typeof vueSante === 'function' ? vueSante : null, bilans: typeof vueBilans === 'function' ? vueBilans : null }[E.vue] || vueEnsemble;   // (docs/51) la santé : monde/sante.js ; (docs/4) les bilans : monde/bilans.js
+  const V = { vue: vueEnsemble, especes: vueEspeces, lignees: vueLignees, chaine: vueChaine, journal: vueJournal, simuler: vueSimuler, sante: typeof vueSante === 'function' ? vueSante : null, bilans: typeof vueBilans === 'function' ? vueBilans : null, v2: typeof vueV2 === 'function' ? vueV2 : null }[E.vue] || vueEnsemble;   // (docs/51) la santé : monde/sante.js ; (docs/4) les bilans : monde/bilans.js
   V();
 }
 addEventListener('resize', (() => { let t, w0 = innerWidth; return () => { clearTimeout(t); t = setTimeout(() => { if (innerWidth === w0) return; w0 = innerWidth; if (E.vue !== 'simuler') rendre(); }, 150); }; })());
@@ -425,6 +427,7 @@ function fiche() {
       ['Longévité', fx(p.longevite) + ' cycles'], ...(p.modules ? [['Rôle', { regulateur: 'régulatrice', foreuse: 'foreuse', recycleur: 'recycleuse', capteur: 'capteuse' }[p.role] || p.role || '—'],   // (docs/16) une machine : ses modules
         ['Modules', Object.entries(p.modules).filter(([, v]) => v >= .05).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${fx(v, 2)}`).join(', ')]]
         : [['Maturité', fx(p.maturite) + ' cycles'], ['Portée', p.portee != null ? fx(p.portee) : '—']]), ['Sociabilité', fx(p.sociabilite)], ['Tempérament', fx(p.temperament)]].map(([k, v]) => `<div><dt>${k}</dt><dd>${ESC(v)}</dd></div>`).join('')}</dl>`;
+  if (typeof ficheV2 === 'function') h += ficheV2(t);   // (monde/v2.js) ce que la V2 sait de sa lignée
   // les populations
   h += `<h2>Où elle vit</h2><div class="defile"><table><tr><th>biome</th><th class="n">bêtes</th><th class="n">sur le cycle</th><th class="n">morts dues aux joueurs</th><th class="n">aux prédateurs</th><th class="n">satiété</th><th>épidémie</th></tr>
     ${t.populations.slice().sort((a, b) => b.effectif - a.effectif).map(q => `<tr><td>${ESC(nomBiome(q.biome))}${q.parcelles ? ` <span class="sourd">· ${Object.values(q.parcelles).filter(n => n >= 1).length}/${(inst().parcelles || []).filter(x => x.type === q.biome).length || '?'} parcelles</span>` : ''}</td><td class="n">${nb(q.effectif)}</td><td class="n">${tend(q.tendance)}</td><td class="n">${pct(q.pression)}</td><td class="n">${pct(q.predation)}</td><td class="n ${q.satiete != null && q.satiete < .4 ? 'declin' : ''}">${pct(q.satiete)}</td><td class="${q.maladie ? 'declin' : 'sourd'}">${q.maladie ? `${pct(q.maladie.part || 0)} des morts, encore ${q.maladie.reste} cycles` : '—'}</td></tr>`).join('')}</table></div>
@@ -640,6 +643,7 @@ function blocChronique() {
 
 // === SIMULER : le moteur tourne ici, le monde publié reste intact ===
 function vueSimuler() {
+  if (typeof estV2 === 'function' && estV2()) { $('#contenu').innerHTML = simulerV2(); return; }   // (monde/v2.js) la v1 ne fait pas avancer un monde de la V2
   const local = E.H.length - E.publies, K = E.comptes || 10;
   $('#contenu').innerHTML = `<section class="simulation-panel"><p class="atlas-kicker">LABORATOIRE / EXPÉRIENCE LOCALE</p><h2>Simuler la suite</h2>
     <p class="note">Le moteur d'Orvane tourne dans votre navigateur, à partir du monde affiché. Rien n'est envoyé ni publié : le monde en ligne continue d'avancer d'un cycle chaque nuit, de son côté.</p>
