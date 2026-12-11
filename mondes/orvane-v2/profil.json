@@ -10,6 +10,11 @@
   "rattrapage": 3,
   "amorce": "mondes/orvane-v2/amorce.v2.gz",
   "historique": 30,
-  "pressions": { "comme": "orvane" }
+  "pressions": {
+   "comme": "orvane"
+  },
+  "lois": {
+   "digestion_chasseur": {}
+  }
  }
 }

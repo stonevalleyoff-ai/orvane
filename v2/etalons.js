@@ -1198,6 +1198,20 @@ titre('5 septies. Un chasseur tire peu des plantes (le lot P : P1)');
   const vs = Mp.variantes.filter(v => !v.morte && v.D && v.D.digestion), purs = vs.filter(v => B.vegetalDe(v.D.digestion) <= 0.1), autres = vs.filter(v => B.vegetalDe(v.D.digestion) >= 0.5);
   ok(purs.length > 0 && purs.every(v => v.D.digestion.plantes === 0) && autres.length > 0 && autres.every(v => v.D.digestion.plantes > 0),
     `un monde né avec la règle : ses ${purs.length} représentants à moins de 10 % végétaux ne tirent rien des plantes ; ses ${autres.length} représentants à plus de moitié végétaux en tirent`);
+  // la règle mise à un monde en cours (changerlois.js, ce que fait le service quand le profil porte monde.lois), puis ôtée
+  const Cl = require('./changerlois.js'), Rp = require('./reprise.js'), Mo = W.creerMonde({ graine: 3 }); W.cycle(Mo); W.cycle(Mo);
+  const To = Rp.garder(Mo), Ma = Rp.reprendre(To), Mb = Rp.reprendre(To);
+  const corpsDe = M => new Map(M.variantes.filter(v => !v.morte && v.D && v.D.digestion).map(v => [v.id, v.D]));
+  const c0 = corpsDe(Ma), d0 = new Map([...c0].map(([k, D]) => [k, D.digestion]));
+  const r1 = Cl.appliquer(Mb, { digestion_chasseur: {} }), c1 = corpsDe(Mb), r2 = Cl.appliquer(Mb, { digestion_chasseur: {} });
+  const ids = [...c0.keys()], vg = k => B.vegetalDe(d0.get(k)), chasse = ids.filter(k => vg(k) <= 0.1), broute = ids.filter(k => vg(k) >= 0.5);
+  ok(r1 && Mb.L.digestion_chasseur && chasse.length > 0 && chasse.every(k => c1.get(k).digestion.plantes === 0) && broute.length > 0 && broute.every(k => c1.get(k).digestion === d0.get(k)) && r2 === null,
+    `la règle mise à un monde en cours : ses ${chasse.length} représentants à moins de 10 % végétaux ne tirent plus rien des plantes, ses ${broute.length} à plus de moitié végétaux gardent leur digestion (le même objet) ; les mêmes lois une seconde fois ne changent rien`);
+  const r3 = Cl.appliquer(Mb, { digestion_chasseur: null }), c3 = corpsDe(Mb);
+  const ecart = Math.max(...ids.map(k => Math.abs(c3.get(k).digestion.plantes - d0.get(k).plantes)));
+  const { M: Mc, change } = Cl.changer(Rp.reprendre(To), { digestion_chasseur: {} }); W.cycle(Mc);
+  ok(r3 && Mb.L.digestion_chasseur === undefined && ecart < 1e-12 && change && Mc.cycle === Mo.cycle + 1 && Mc.L.digestion_chasseur && Cl.verifier({ digestion_chasseur: { seuil: 0.5 } }).length === 0 && Cl.verifier({ autre: {} }).length === 1,
+    `ôtée (null), chaque représentant retrouve ce qu'il tirait des plantes (au plus ${ecart.toExponential(1)} d'écart) ; mise par changer(), le monde repris joue son cycle ; le profil ne connaît que les lois qu'il sait changer`);
 }
 
 titre('4 bis. Plusieurs cœurs');

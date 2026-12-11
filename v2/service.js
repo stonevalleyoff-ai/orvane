@@ -2,8 +2,10 @@
 // La journée d'un monde V2, comme hebergement/cycle.js fait celle d'un monde de la v1, dans la même action (.github/workflows/cycle.yml)
 // et le même dossier (mondes/<id>/) :
 //  1. LE PROFIL (profil.json) : { monde: { id, moteur: 'v2', nom, heure, cycle: '24h', cycles_par_jour, rattrapage, amorce,
-//     nocturne, pressions: { comme: 'orvane' } } }. Les lots se lisent dans le Supabase du monde nommé par « comme » (son URL, sa clé
-//     publique, le nom de son secret : rien n'est recopié), pour l'identifiant de ce monde-ci ;
+//     nocturne, pressions: { comme: 'orvane' }, lois } }. Les lots se lisent dans le Supabase du monde nommé par « comme » (son URL, sa
+//     clé publique, le nom de son secret : rien n'est recopié), pour l'identifiant de ce monde-ci. (Le lot P) monde.lois change des lois
+//     du monde en cours (changerlois.js) : le premier jour où elles diffèrent de celles de l'état, elles le changent, lui et ses corps, et
+//     le journal le note ; l'état les garde ensuite. Une clé à null ôte la loi (ainsi : { "digestion_chasseur": null }) ;
 //  2. L'HEURE (--auto) : les jours dus depuis le dernier (hebergement/rythme.js, ancré à monde.heure), monde.rattrapage au plus ;
 //     chaque jour joue monde.cycles_par_jour cycles de la V2 (un mois chacun). Pas encore l'heure : rien ne bouge, rien n'est lu ;
 //  3. L'ÉTAT : etat.v2.gz (l'état entier, reprise.js, compressé) ; au premier jour, l'amorce (un monde gardé : monde.amorce, ou --amorce).
@@ -24,14 +26,14 @@
 'use strict';
 const fs = require('fs'), path = require('path'), zlib = require('zlib'), crypto = require('crypto');
 const W = require('./monde.js'), X = require('./compilateur.js'), Rp = require('./reprise.js'), Tp = require('./tampon.js'), JE = require('./joueurecrit.js');
-const V = require('./vuev1.js'), Lv = require('./lotsv1.js');
+const V = require('./vuev1.js'), Lv = require('./lotsv1.js'), Cl = require('./changerlois.js');
 
 const a = process.argv.slice(2), arg = (k, d) => { const i = a.indexOf(k); return i >= 0 && a[i + 1] != null ? a[i + 1] : d; };
 
 // LE PROFIL D'UN MONDE DE LA V2 (ce que vérifie l'action des vérifications, à la place du schéma de profil de la v1) :
 //   node v2/service.js --verifier-profil mondes/<id>/profil.json
 const CHAMPS = { id: 'texte', moteur: 'v2', nom: 'texte', heure: 'heure', cycle: 'texte', cycles_par_jour: 'entier', rattrapage: 'entier', amorce: 'texte',
-  nocturne: 'booleen', historique: 'entier', ne: 'texte', pressions: 'objet' };
+  nocturne: 'booleen', historique: 'entier', ne: 'texte', pressions: 'objet', lois: 'objet' };
 function verifierProfil(p, fichier) {
   const E = [], m = p && p.monde, dossier = path.dirname(path.resolve(fichier)), racine = path.resolve(dossier, '..', '..');
   if (!m || typeof m !== 'object') return ['il manque « monde »'];
@@ -46,6 +48,7 @@ function verifierProfil(p, fichier) {
   if (m.cycles_par_jour % 12 === 0) E.push(`monde.cycles_par_jour : ${m.cycles_par_jour} est un multiple de 12 (chaque jour publierait la même saison)`);
   if (m.rattrapage != null && !(m.rattrapage >= 0 && m.rattrapage <= 10)) E.push('monde.rattrapage : de 0 à 10');
   if (m.amorce && !fs.existsSync(path.join(racine, m.amorce))) E.push(`monde.amorce : ${m.amorce} n'existe pas`);
+  if (m.lois != null) E.push(...Cl.verifier(m.lois));
   const Pp = m.pressions;
   if (Pp) { const autres = Object.keys(Pp).filter(k => !['comme', 'url', 'cle', 'fonction', 'secret'].includes(k)); if (autres.length) E.push(`monde.pressions : champ inconnu « ${autres[0]} »`);
     if (Pp.comme != null) { if (Pp.url || Pp.cle) E.push('monde.pressions : « comme » ou bien « url » et « cle », pas les deux (rien n\'est recopié)');
@@ -133,7 +136,12 @@ async function jeuxEnLigne(profil) {
   const premier = !existe('etat.v2.gz');
   const lireEtat = p => { const b = fs.readFileSync(p); return (p.endsWith('.gz') ? zlib.gunzipSync(b) : b).toString('utf8'); };
   const texte0 = premier ? (() => { const am = arg('--amorce') || (P0.amorce && path.join(V1, P0.amorce)); if (!am || !fs.existsSync(am)) throw new Error('pas d\'état (etat.v2.gz) ni d\'amorce'); console.log(`amorce : ${am}`); return lireEtat(am); })() : lireEtat(f('etat.v2.gz'));
-  const M = Rp.reprendre(texte0), avant = empreinteMonde(M);
+  let M = Rp.reprendre(texte0);
+  const avant = empreinteMonde(M);
+  // (le lot P) les lois du profil : si elles diffèrent de celles de l'état, elles changent le monde et ses corps, une fois (changerlois.js)
+  let lois = null;
+  if (P0.lois) { const r = Cl.changer(M, P0.lois); if (r.change) { M = r.M; lois = r.change;
+    console.log(`${id} : lois changées : ${JSON.stringify(lois.avant)} → ${JSON.stringify(lois.apres)} (${lois.corps} corps refaits, dont ${lois.moins} qui tirent moins des plantes)`); } }
   M.regles.joueur_ecrit = false;   // (le joueur écrit des séries ne joue pas en ligne : ce sont les jeux)
   M.regles.joueur = true; M.regles.peur = true;
   const ne = (tete && tete.monde && tete.monde.ne) || P0.ne || new Date(MAINTENANT).toISOString();
@@ -190,7 +198,7 @@ async function jeuxEnLigne(profil) {
   const historique = [...lire('historique.json', []).filter(h => h && h.cycle && h.cycle.n < P.cycle.n), alleger(P)].slice(-(P0.historique || 365));
   octets += ecrire('historique.json', historique);
   const journal = lire('journal.json', []);
-  journal.push({ date, de: n0, a: M.cycle, jours, cycles: M.cycle - n0, avant, apres, lots: lus.lots.length, messages: tr.messages.length, ecartes, pressions: ag.pressions, vecu: ag.vecu, duree_ms: Date.now() - t0, duree_cycles_ms: tCycles, cycles_ms: parCycle, coeurs: COEURS, memoire_mo: Math.round(process.resourceUsage().maxRSS / 1024) });
+  journal.push({ date, de: n0, a: M.cycle, jours, cycles: M.cycle - n0, avant, apres, ...(lois ? { lois: { avant: lois.avant, apres: lois.apres, corps: lois.corps, moins: lois.moins, plus: lois.plus } } : {}), lots: lus.lots.length, messages: tr.messages.length, ecartes, pressions: ag.pressions, vecu: ag.vecu, duree_ms: Date.now() - t0, duree_cycles_ms: tCycles, cycles_ms: parCycle, coeurs: COEURS, memoire_mo: Math.round(process.resourceUsage().maxRSS / 1024) });
   ecrire('journal.json', journal.slice(-400), true);
   ecrire('etat.json', { orvane: P.orvane, moteur: 'v2', monde: { id, ne }, cycle: { n: M.cycle, date } }, true);   // en dernier : la reprise de la v1 le lit
   const vivants = P.taxons.length, bio = Math.round((Date.now() - t0) / 1000);

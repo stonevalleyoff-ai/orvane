@@ -11,7 +11,7 @@ Ce rapport contient :
 - la mémoire (§ 6) ;
 - ce que le lot P ne dit pas, et ce qu'il faudrait faire (§ 7).
 
-Rien de tout cela ne touche le monde en ligne : le code du lot P est sur la branche du lot, et `orvane-v2` tourne avec le code de `main`.
+Les séries et les guides n'ont pas touché le monde en ligne. Après ce rapport, avec l'accord demandé, la règle stricte y a été mise : depuis son jour du 12 décembre 2026, `mondes/orvane-v2/profil.json` porte `monde.lois.digestion_chasseur`, que le service applique une fois à l'état et à ses corps (`changerlois.js`).
 
 **En bref.**
 
@@ -162,4 +162,4 @@ La règle ne touche pas la mémoire, et elle tient comme au lot N.
 **Ce qu'il faudrait faire.**
 - **Des chasseurs qui prennent assez de proies pour être nombreux** : mesurer, comme N0 l'avait fait, ce qu'un chasseur de terre prend dans l'arène et ce qu'il lui faudrait, maintenant qu'il ne vit que de chair, et corriger la capture ou les rencontres en conséquence.
 - **Les nageurs des côtes** : décider si une lignée des récifs qui vit aussi sur les côtes, comme Sonouan, peut être le chasseur des nuits de Lisière, ou si seul un marcheur le peut. C'est une décision de jeu, pas de simulation.
-- **Le monde en ligne** : la règle stricte, la règle douce, ou rien jusqu'à la fin de l'essai de trente jours. Changer une loi du monde pendant l'essai du lot L est une décision à prendre à part.
+- **Le monde en ligne** : la règle stricte, la règle douce, ou rien jusqu'à la fin de l'essai de trente jours. C'est la règle stricte qui a été choisie, le 11 décembre 2026, pendant l'essai du lot L : il faudra suivre le choc des chasseurs au fil des jours publiés.
