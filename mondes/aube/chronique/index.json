@@ -1,0 +1,686 @@
+{
+ "souches": [],
+ "orvane": "0.1",
+ "monde": {
+  "id": "aube",
+  "ne": "2026-11-20T10:58:20.087Z"
+ },
+ "depuis": 30,
+ "hybrides": [
+  "firtis×nousil",
+  "mevi×pheneva",
+  "belanphe×belanphe.toundra",
+  "janou×janou.mangrove",
+  "renou×renou.mer-froide",
+  "phemutor×phemutor.taiga",
+  "losoka×losoka.foret",
+  "viorgra×viorgra.foret",
+  "renou.mer-froide×renou.toundra",
+  "firneou×firneou.toundra~4"
+ ],
+ "records": {
+  "lourd": {
+   "id": "roren",
+   "nom": "Roren chapardeur de jungle",
+   "masse_kg": 80.12,
+   "n": 30
+  },
+  "leger": {
+   "id": "vays",
+   "nom": "Vays brouteur de marais",
+   "masse_kg": 0.009,
+   "n": 30
+  }
+ },
+ "compte": {
+  "eveil": 21,
+  "savoir": 46,
+  "naissance": 64,
+  "catastrophe": 2,
+  "hybridation": 1,
+  "conception": 1,
+  "invention": 1
+ },
+ "annees": [
+  {
+   "an": 0,
+   "de": 31,
+   "a": 53,
+   "entrees": 136
+  }
+ ],
+ "derniers": [
+  {
+   "n": 42,
+   "date": "2026-12-01T03:05:21.998Z",
+   "type": "savoir",
+   "importance": 1,
+   "titre": "Un savoir",
+   "texte": "chez Nemumu brouteur de lac, à Prairie 1, une bête invente : laver sa nourriture · parcelle Prairie 1",
+   "taxon": "nemumu",
+   "biome": "prairie"
+  },
+  {
+   "n": 42,
+   "date": "2026-12-01T03:05:21.998Z",
+   "type": "naissance",
+   "importance": 3,
+   "titre": "Une lignée naît",
+   "texte": "Oueth conifère (Taïga 3) : lignée de plantes issue de flore-taiga-geant : Oueth conifère (Taïga 3) (une autre forme, conifère, elle est « géante »), 44,636 m · parcelle Taïga 3",
+   "taxon": "flore-taiga-geant-conifere",
+   "biome": "taiga",
+   "famille": "vegetale"
+  },
+  {
+   "n": 42,
+   "date": "2026-12-01T03:05:21.998Z",
+   "type": "naissance",
+   "importance": 3,
+   "titre": "Une lignée naît",
+   "texte": "Aldé roncier (Taïga 2) : lignée de plantes issue de flore-taiga-baies-2 : Aldé roncier (Taïga 2) (une autre forme, roncier), 1,165 m · parcelle Taïga 2",
+   "taxon": "flore-taiga-baies-2-ronce",
+   "biome": "taiga",
+   "famille": "vegetale"
+  },
+  {
+   "n": 42,
+   "date": "2026-12-01T03:05:21.998Z",
+   "type": "naissance",
+   "importance": 3,
+   "titre": "Une lignée naît",
+   "texte": "Miul plante à bulbe (Prairie 4) : lignée de plantes issue de flore-prairie-cereale : Miul plante à bulbe (Prairie 4) (une autre forme, plante à bulbe), 0,256 m · parcelle Prairie 4",
+   "taxon": "flore-prairie-cereale-bulbe",
+   "biome": "prairie",
+   "famille": "vegetale"
+  },
+  {
+   "n": 42,
+   "date": "2026-12-01T03:05:21.998Z",
+   "type": "naissance",
+   "importance": 2,
+   "titre": "Une lignée naît",
+   "texte": "Caleth mousse (Taïga 1) : lignée de plantes issue de flore-taiga-fougere-mousse : Caleth mousse (Taïga 1), 0,062 m · parcelle Taïga 1",
+   "taxon": "flore-taiga-fougere-mousse-v",
+   "biome": "taiga",
+   "famille": "vegetale"
+  },
+  {
+   "n": 43,
+   "date": "2026-12-02T03:05:24.969Z",
+   "type": "invention",
+   "importance": 2,
+   "titre": "Le monde invente",
+   "texte": "le monde invente « glandes à musc âcres » chez Kata mangeur d'herbe de mangrove : l'odeur qui repousse ses prédateurs, au danger · parcelle Mangrove 4",
+   "taxon": "kata",
+   "biome": "mangrove"
+  },
+  {
+   "n": 43,
+   "date": "2026-12-02T03:05:24.969Z",
+   "type": "naissance",
+   "importance": 3,
+   "titre": "Une lignée naît",
+   "texte": "Nisa lentille d'eau (Côte 1) : lignée de plantes issue de flore-cote-algue : Nisa lentille d'eau (Côte 1) (une autre forme, lentille d'eau), 0,011 m · parcelle Côte 1",
+   "taxon": "flore-cote-algue-lentille",
+   "biome": "cote",
+   "famille": "vegetale"
+  },
+  {
+   "n": 43,
+   "date": "2026-12-02T03:05:24.969Z",
+   "type": "naissance",
+   "importance": 3,
+   "titre": "Une lignée naît",
+   "texte": "Gramor papyrus (Mangrove 2) : lignée de plantes issue de flore-mangrove-bambou : Gramor papyrus (Mangrove 2) (une autre forme, papyrus, elle est « aime le feu »), 3,055 m · parcelle Mangrove 2",
+   "taxon": "flore-mangrove-bambou-papyrus",
+   "biome": "mangrove",
+   "famille": "vegetale"
+  },
+  {
+   "n": 44,
+   "date": "2026-12-03T03:05:22.702Z",
+   "type": "savoir",
+   "importance": 1,
+   "titre": "Un savoir",
+   "texte": "chez Jaso glaneur de prairie, à Forêt 2, une bête invente : un cri pour chaque prédateur · parcelle Forêt 2",
+   "taxon": "jaso",
+   "biome": "foret"
+  },
+  {
+   "n": 44,
+   "date": "2026-12-03T03:05:22.702Z",
+   "type": "naissance",
+   "importance": 2,
+   "titre": "Une lignée naît",
+   "texte": "Feni arbre géant (Forêt 1) : lignée de plantes issue de flore-foret-geant : Feni arbre géant (Forêt 1) (elle est « graines abondantes »), 56,494 m · parcelle Forêt 1",
+   "taxon": "flore-foret-geant-v",
+   "biome": "foret",
+   "famille": "vegetale"
+  },
+  {
+   "n": 45,
+   "date": "2026-12-04T03:05:22.282Z",
+   "type": "savoir",
+   "importance": 1,
+   "titre": "Un savoir",
+   "texte": "chez Katis fureteur de prairie, à Sommets 3, une bête invente : un cri pour chaque prédateur · parcelle Sommets 3",
+   "taxon": "katis",
+   "biome": "sommets"
+  },
+  {
+   "n": 45,
+   "date": "2026-12-04T03:05:22.282Z",
+   "type": "naissance",
+   "importance": 2,
+   "titre": "Une lignée naît",
+   "texte": "Mimi lichen en croûte (Banquise 4) : lignée de plantes issue de flore-banquise-lichen-croute : Mimi lichen en croûte (Banquise 4), 0,004 m · parcelle Banquise 4",
+   "taxon": "flore-banquise-lichen-croute-v",
+   "biome": "banquise",
+   "famille": "vegetale"
+  },
+  {
+   "n": 45,
+   "date": "2026-12-04T03:05:22.282Z",
+   "type": "naissance",
+   "importance": 3,
+   "titre": "Une lignée naît",
+   "texte": "Feli fleur des prés (Savane 1) : lignée de plantes issue de flore-savane-cereale : Feli fleur des prés (Savane 1) (une autre forme, fleur des prés, elle est « pousse vite »), 0,284 m · parcelle Savane 1",
+   "taxon": "flore-savane-cereale-fleur",
+   "biome": "savane",
+   "famille": "vegetale"
+  },
+  {
+   "n": 46,
+   "date": "2026-12-05T03:05:25.051Z",
+   "type": "catastrophe",
+   "importance": 2,
+   "titre": "Catastrophe",
+   "texte": "Mangrove : crue : les eaux montent, après les pluies ; capacité −20 % · parcelle Mangrove 1",
+   "biome": "mangrove"
+  },
+  {
+   "n": 46,
+   "date": "2026-12-05T03:05:25.051Z",
+   "type": "savoir",
+   "importance": 1,
+   "titre": "Un savoir",
+   "texte": "chez Silvator glaneur de forêt, à Marais 2, une bête invente : un cri pour chaque prédateur · parcelle Marais 2",
+   "taxon": "silvator",
+   "biome": "marais"
+  },
+  {
+   "n": 46,
+   "date": "2026-12-05T03:05:25.051Z",
+   "type": "naissance",
+   "importance": 3,
+   "titre": "Une lignée naît",
+   "texte": "Ulro champignon géant (Grotte 4) : lignée de plantes issue de flore-grotte-champignon-lumineux-2 : Ulro champignon géant (Grotte 4) (une autre forme, champignon géant), 2,354 m · parcelle Grotte 4",
+   "taxon": "flore-grotte-champignon-lumineux-2-champignon-geant",
+   "biome": "grotte",
+   "famille": "vegetale"
+  },
+  {
+   "n": 47,
+   "date": "2026-12-06T03:05:27.383Z",
+   "type": "savoir",
+   "importance": 1,
+   "titre": "Un savoir",
+   "texte": "chez Dunbelou fouisseur de prairie, à Forêt 1, une bête invente : chasser ensemble · parcelle Forêt 1",
+   "taxon": "dunbelou",
+   "biome": "foret"
+  },
+  {
+   "n": 47,
+   "date": "2026-12-06T03:05:27.383Z",
+   "type": "savoir",
+   "importance": 1,
+   "titre": "Un savoir",
+   "texte": "chez Oumé chapardeur de savane, à Maquis 3, une bête invente : un cri pour chaque prédateur · parcelle Maquis 3",
+   "taxon": "oume",
+   "biome": "maquis"
+  },
+  {
+   "n": 47,
+   "date": "2026-12-06T03:05:27.383Z",
+   "type": "naissance",
+   "importance": 2,
+   "titre": "Une lignée naît",
+   "texte": "Ousa lichen (Sommets 3) : lignée de plantes issue de flore-sommets-lichen : Ousa lichen (Sommets 3) (elle est « pousse vite »), 0,019 m · parcelle Sommets 3",
+   "taxon": "flore-sommets-lichen-v",
+   "biome": "sommets",
+   "famille": "vegetale"
+  },
+  {
+   "n": 47,
+   "date": "2026-12-06T03:05:27.383Z",
+   "type": "naissance",
+   "importance": 3,
+   "titre": "Une lignée naît",
+   "texte": "Lunegra mousse (Forêt 2) : lignée de plantes issue de flore-foret-fougere : Lunegra mousse (Forêt 2) (une autre forme, mousse), 0,043 m · parcelle Forêt 2",
+   "taxon": "flore-foret-fougere-mousse",
+   "biome": "foret",
+   "famille": "vegetale"
+  },
+  {
+   "n": 47,
+   "date": "2026-12-06T03:05:27.383Z",
+   "type": "naissance",
+   "importance": 3,
+   "titre": "Une lignée naît",
+   "texte": "Mial arbre émergent (Mangrove 4) : lignée de plantes issue de flore-mangrove-fougere-arbre : Mial arbre émergent (Mangrove 4) (une autre forme, arbre émergent, elle est « géante »), 86,897 m · parcelle Mangrove 4",
+   "taxon": "flore-mangrove-fougere-arbre-emergent",
+   "biome": "mangrove",
+   "famille": "vegetale"
+  },
+  {
+   "n": 47,
+   "date": "2026-12-06T03:05:27.383Z",
+   "type": "naissance",
+   "importance": 2,
+   "titre": "Une lignée naît",
+   "texte": "Taon bambou (Mangrove 3) : lignée de plantes issue de flore-mangrove-bambou : Taon bambou (Mangrove 3) (elle est « géante »), 17,062 m · parcelle Mangrove 3",
+   "taxon": "flore-mangrove-bambou-v",
+   "biome": "mangrove",
+   "famille": "vegetale"
+  },
+  {
+   "n": 47,
+   "date": "2026-12-06T03:05:27.383Z",
+   "type": "naissance",
+   "importance": 2,
+   "titre": "Une lignée naît",
+   "texte": "Yslune plancton (Mer froide 2) : lignée de plantes issue de flore-mer-froide-plancton-2 : Yslune plancton (Mer froide 2), 0,008 m · parcelle Mer froide 2",
+   "taxon": "flore-mer-froide-plancton-2-v-2",
+   "biome": "mer-froide",
+   "famille": "vegetale"
+  },
+  {
+   "n": 48,
+   "date": "2026-12-07T03:05:24.096Z",
+   "type": "savoir",
+   "importance": 1,
+   "titre": "Un savoir",
+   "texte": "chez Belanphé fouisseur de toundra, à Banquise 1, une bête invente : cacher des réserves pour l'hiver · parcelle Banquise 1",
+   "taxon": "belanphe",
+   "biome": "banquise"
+  },
+  {
+   "n": 48,
+   "date": "2026-12-07T03:05:24.096Z",
+   "type": "savoir",
+   "importance": 1,
+   "titre": "Un savoir",
+   "texte": "chez Nousil chapardeur de désert, à Désert 4, une bête invente : un cri pour chaque prédateur · parcelle Désert 4",
+   "taxon": "nousil",
+   "biome": "desert"
+  },
+  {
+   "n": 48,
+   "date": "2026-12-07T03:05:24.096Z",
+   "type": "savoir",
+   "importance": 1,
+   "titre": "Un savoir",
+   "texte": "chez Phémutor chapardeur de récif (Taïga), à Montagne 2, une bête invente : un cri pour chaque prédateur · parcelle Montagne 2",
+   "taxon": "phemutor.taiga",
+   "biome": "montagne"
+  },
+  {
+   "n": 48,
+   "date": "2026-12-07T03:05:24.096Z",
+   "type": "naissance",
+   "importance": 3,
+   "titre": "Une lignée naît",
+   "texte": "Feta plante à bulbe (Steppe 2) : lignée de plantes issue de flore-steppe-fleur : Feta plante à bulbe (Steppe 2) (une autre forme, plante à bulbe), 0,289 m · parcelle Steppe 2",
+   "taxon": "flore-steppe-fleur-bulbe",
+   "biome": "steppe",
+   "famille": "vegetale"
+  },
+  {
+   "n": 48,
+   "date": "2026-12-07T03:05:24.096Z",
+   "type": "naissance",
+   "importance": 3,
+   "titre": "Une lignée naît",
+   "texte": "Mini plante à bulbe (Maquis 4) : lignée de plantes issue de flore-maquis-mousse : Mini plante à bulbe (Maquis 4) (une autre forme, plante à bulbe), 0,299 m · parcelle Maquis 4",
+   "taxon": "flore-maquis-mousse-bulbe",
+   "biome": "maquis",
+   "famille": "vegetale"
+  },
+  {
+   "n": 49,
+   "date": "2026-12-08T03:05:21.880Z",
+   "type": "savoir",
+   "importance": 1,
+   "titre": "Un savoir",
+   "texte": "chez Kavane chapardeur de forêt, à Marais 2, une bête invente : tisser des nids (un outil : brindilles) · parcelle Marais 2",
+   "taxon": "kavane",
+   "biome": "marais"
+  },
+  {
+   "n": 49,
+   "date": "2026-12-08T03:05:21.880Z",
+   "type": "savoir",
+   "importance": 1,
+   "titre": "Un savoir",
+   "texte": "chez Kavane chapardeur de forêt, à Marais 3, une bête invente : un cri pour chaque prédateur · parcelle Marais 3",
+   "taxon": "kavane",
+   "biome": "marais"
+  },
+  {
+   "n": 49,
+   "date": "2026-12-08T03:05:21.880Z",
+   "type": "savoir",
+   "importance": 1,
+   "titre": "Un savoir",
+   "texte": "chez Nemune glaneur de forêt, à Montagne 4, une bête invente : un cri pour chaque prédateur · parcelle Montagne 4",
+   "taxon": "nemune",
+   "biome": "montagne"
+  },
+  {
+   "n": 50,
+   "date": "2026-12-09T03:05:25.752Z",
+   "type": "savoir",
+   "importance": 1,
+   "titre": "Un savoir",
+   "texte": "chez Firneou chapardeur de prairie, à Steppe 4, une bête invente : un cri pour chaque prédateur · parcelle Steppe 4",
+   "taxon": "firneou",
+   "biome": "steppe"
+  },
+  {
+   "n": 50,
+   "date": "2026-12-09T03:05:25.752Z",
+   "type": "savoir",
+   "importance": 1,
+   "titre": "Un savoir",
+   "texte": "chez Firneou chapardeur de prairie, à Maquis 3, une bête invente : un cri pour chaque prédateur · parcelle Maquis 3",
+   "taxon": "firneou",
+   "biome": "maquis"
+  },
+  {
+   "n": 50,
+   "date": "2026-12-09T03:05:25.752Z",
+   "type": "savoir",
+   "importance": 1,
+   "titre": "Un savoir",
+   "texte": "chez Phémutor chapardeur de récif, à Mangrove 3, une bête invente : un cri pour chaque prédateur · parcelle Mangrove 3",
+   "taxon": "phemutor",
+   "biome": "mangrove"
+  },
+  {
+   "n": 50,
+   "date": "2026-12-09T03:05:25.752Z",
+   "type": "savoir",
+   "importance": 1,
+   "titre": "Un savoir",
+   "texte": "chez Muelren picoreur de steppe, à Steppe 1, une bête invente : un cri pour chaque prédateur · parcelle Steppe 1",
+   "taxon": "muelren",
+   "biome": "steppe"
+  },
+  {
+   "n": 50,
+   "date": "2026-12-09T03:05:25.752Z",
+   "type": "naissance",
+   "importance": 2,
+   "titre": "Une lignée naît",
+   "texte": "Alro arbre (Prairie 4) : lignée de plantes issue de flore-prairie-arbre : Alro arbre (Prairie 4), 12,672 m · parcelle Prairie 4",
+   "taxon": "flore-prairie-arbre-v",
+   "biome": "prairie",
+   "famille": "vegetale"
+  },
+  {
+   "n": 50,
+   "date": "2026-12-09T03:05:25.752Z",
+   "type": "naissance",
+   "importance": 2,
+   "titre": "Une lignée naît",
+   "texte": "Ysdé fleur des prés (Steppe 3) : lignée de plantes issue de flore-steppe-fleur : Ysdé fleur des prés (Steppe 3) (elle est « aime le feu »), 0,437 m · parcelle Steppe 3",
+   "taxon": "flore-steppe-fleur-v",
+   "biome": "steppe",
+   "famille": "vegetale"
+  },
+  {
+   "n": 50,
+   "date": "2026-12-09T03:05:25.752Z",
+   "type": "naissance",
+   "importance": 2,
+   "titre": "Une lignée naît",
+   "texte": "Déal bruyère (Montagne 3) : lignée de plantes issue de flore-montagne-bruyere : Déal bruyère (Montagne 3) (elle est « aime le feu »), 0,981 m · parcelle Montagne 3",
+   "taxon": "flore-montagne-bruyere-v",
+   "biome": "montagne",
+   "famille": "vegetale"
+  },
+  {
+   "n": 50,
+   "date": "2026-12-09T03:05:25.752Z",
+   "type": "naissance",
+   "importance": 2,
+   "titre": "Une lignée naît",
+   "texte": "Arlune haute herbe (Maquis 3) : lignée de plantes issue de flore-maquis-mousse-hautes-herbes : Arlune haute herbe (Maquis 3), 2,455 m · parcelle Maquis 3",
+   "taxon": "flore-maquis-mousse-hautes-herbes-v",
+   "biome": "maquis",
+   "famille": "vegetale"
+  },
+  {
+   "n": 51,
+   "date": "2026-12-10T03:05:27.239Z",
+   "type": "naissance",
+   "importance": 3,
+   "titre": "Une lignée naît",
+   "texte": "Jaso glaneur de prairie (Jungle 3) : lignée issue de jaso, plus petite, son corps devient tentaculaire, une forme que le monde n'avait jamais vue · parcelle Jungle 3",
+   "taxon": "jaso.jungle~3",
+   "biome": "jungle",
+   "famille": "animale"
+  },
+  {
+   "n": 51,
+   "date": "2026-12-10T03:05:27.239Z",
+   "type": "savoir",
+   "importance": 1,
+   "titre": "Un savoir",
+   "texte": "chez Ysan fouilleur de mer froide, à Abysses 1, une bête invente : laver sa nourriture · parcelle Abysses 1",
+   "taxon": "ysan",
+   "biome": "abysses"
+  },
+  {
+   "n": 51,
+   "date": "2026-12-10T03:05:27.239Z",
+   "type": "savoir",
+   "importance": 1,
+   "titre": "Un savoir",
+   "texte": "chez Ortor picoreur de prairie, à Désert froid 1, une bête invente : cacher des réserves pour l'hiver · parcelle Désert froid 1",
+   "taxon": "ortor",
+   "biome": "desert-froid"
+  },
+  {
+   "n": 51,
+   "date": "2026-12-10T03:05:27.239Z",
+   "type": "savoir",
+   "importance": 1,
+   "titre": "Un savoir",
+   "texte": "chez Katis fureteur de prairie, à Côte 2, une bête invente : un cri pour chaque prédateur · parcelle Côte 2",
+   "taxon": "katis",
+   "biome": "cote"
+  },
+  {
+   "n": 51,
+   "date": "2026-12-10T03:05:27.239Z",
+   "type": "naissance",
+   "importance": 2,
+   "titre": "Une lignée naît",
+   "texte": "Ondé fougère (Forêt 3) : lignée de plantes issue de flore-foret-fougere : Ondé fougère (Forêt 3), 0,575 m · parcelle Forêt 3",
+   "taxon": "flore-foret-fougere-v",
+   "biome": "foret",
+   "famille": "vegetale"
+  },
+  {
+   "n": 51,
+   "date": "2026-12-10T03:05:27.239Z",
+   "type": "naissance",
+   "importance": 2,
+   "titre": "Une lignée naît",
+   "texte": "Lunemor roncier (Montagne 1) : lignée de plantes issue de flore-montagne-ronce : Lunemor roncier (Montagne 1) (elle est « graines abondantes »), 1,927 m · parcelle Montagne 1",
+   "taxon": "flore-montagne-ronce-v",
+   "biome": "montagne",
+   "famille": "vegetale"
+  },
+  {
+   "n": 51,
+   "date": "2026-12-10T03:05:27.239Z",
+   "type": "naissance",
+   "importance": 3,
+   "titre": "Une lignée naît",
+   "texte": "Lion algue des glaces (Mer froide 3) : lignée de plantes issue de flore-mer-froide-plancton-2 : Lion algue des glaces (Mer froide 3) (une autre forme, algue des glaces, elle est « pousse vite »), 0,062 m · parcelle Mer froide 3",
+   "taxon": "flore-mer-froide-plancton-2-algue-glace",
+   "biome": "mer-froide",
+   "famille": "vegetale"
+  },
+  {
+   "n": 52,
+   "date": "2026-12-11T03:05:26.041Z",
+   "type": "naissance",
+   "importance": 2,
+   "titre": "Une lignée naît",
+   "texte": "Dunvamu chapardeur de lac (Savane 1) : lignée issue de dunvamu, plus grande · parcelle Savane 1",
+   "taxon": "dunvamu.savane~1",
+   "biome": "savane",
+   "famille": "animale"
+  },
+  {
+   "n": 52,
+   "date": "2026-12-11T03:05:26.041Z",
+   "type": "naissance",
+   "importance": 2,
+   "titre": "Une lignée naît",
+   "texte": "Muka fureteur de haute mer (Steppe 4) : lignée issue de muka, plus petite · parcelle Steppe 4",
+   "taxon": "muka.steppe~4",
+   "biome": "steppe",
+   "famille": "animale"
+  },
+  {
+   "n": 52,
+   "date": "2026-12-11T03:05:26.041Z",
+   "type": "savoir",
+   "importance": 1,
+   "titre": "Un savoir",
+   "texte": "chez Nemumu brouteur de lac, à Rivière 2, une bête invente : laver sa nourriture · parcelle Rivière 2",
+   "taxon": "nemumu",
+   "biome": "riviere"
+  },
+  {
+   "n": 52,
+   "date": "2026-12-11T03:05:26.041Z",
+   "type": "savoir",
+   "importance": 1,
+   "titre": "Un savoir",
+   "texte": "chez Phémutor chapardeur de récif, à Mangrove 4, une bête invente : un cri pour chaque prédateur · parcelle Mangrove 4",
+   "taxon": "phemutor",
+   "biome": "mangrove"
+  },
+  {
+   "n": 52,
+   "date": "2026-12-11T03:05:26.041Z",
+   "type": "savoir",
+   "importance": 1,
+   "titre": "Un savoir",
+   "texte": "chez Nemune glaneur de forêt, à Maquis 1, une bête invente : un cri pour chaque prédateur · parcelle Maquis 1",
+   "taxon": "nemune",
+   "biome": "maquis"
+  },
+  {
+   "n": 52,
+   "date": "2026-12-11T03:05:26.041Z",
+   "type": "savoir",
+   "importance": 1,
+   "titre": "Un savoir",
+   "texte": "chez Nelo fouisseur de jungle, à Mangrove 2, une bête invente : un cri pour chaque prédateur · parcelle Mangrove 2",
+   "taxon": "nelo",
+   "biome": "mangrove"
+  },
+  {
+   "n": 52,
+   "date": "2026-12-11T03:05:26.041Z",
+   "type": "naissance",
+   "importance": 3,
+   "titre": "Une lignée naît",
+   "texte": "Savin arbuste à baies (Montagne 2) : lignée de plantes issue de flore-montagne-bruyere : Savin arbuste à baies (Montagne 2) (une autre forme, arbuste à baies), 1,315 m · parcelle Montagne 2",
+   "taxon": "flore-montagne-bruyere-baies",
+   "biome": "montagne",
+   "famille": "vegetale"
+  },
+  {
+   "n": 52,
+   "date": "2026-12-11T03:05:26.041Z",
+   "type": "naissance",
+   "importance": 2,
+   "titre": "Une lignée naît",
+   "texte": "Niys plante en coussin (Sommets 2) : lignée de plantes issue de flore-sommets-coussin : Niys plante en coussin (Sommets 2), 0,045 m · parcelle Sommets 2",
+   "taxon": "flore-sommets-coussin-v",
+   "biome": "sommets",
+   "famille": "vegetale"
+  },
+  {
+   "n": 52,
+   "date": "2026-12-11T03:05:26.041Z",
+   "type": "naissance",
+   "importance": 2,
+   "titre": "Une lignée naît",
+   "texte": "Ysmi plante en coussin (Sommets 4) : lignée de plantes issue de flore-sommets-coussin : Ysmi plante en coussin (Sommets 4) (elle est « aime le feu »), 0,067 m · parcelle Sommets 4",
+   "taxon": "flore-sommets-coussin-v-2",
+   "biome": "sommets",
+   "famille": "vegetale"
+  },
+  {
+   "n": 52,
+   "date": "2026-12-11T03:05:26.041Z",
+   "type": "naissance",
+   "importance": 3,
+   "titre": "Une lignée naît",
+   "texte": "Oufe plancton (Lac 4) : lignée de plantes issue de flore-lac-lentille-2 : Oufe plancton (Lac 4) (une autre forme, plancton), 0,01 m · parcelle Lac 4",
+   "taxon": "flore-lac-lentille-2-plancton",
+   "biome": "lac",
+   "famille": "vegetale"
+  },
+  {
+   "n": 53,
+   "date": "2026-12-12T03:05:25.087Z",
+   "type": "naissance",
+   "importance": 3,
+   "titre": "Une lignée naît",
+   "texte": "Linnou chapardeur de prairie (Taïga 3) : lignée issue de linnou, plus grande, son corps devient segmenté à 24 pattes, une forme que le monde n'avait jamais vue, née de l'isolement (écart génétique 0.33) · parcelle Taïga 3",
+   "taxon": "linnou.taiga~3",
+   "biome": "taiga",
+   "famille": "animale"
+  },
+  {
+   "n": 53,
+   "date": "2026-12-12T03:05:25.087Z",
+   "type": "savoir",
+   "importance": 1,
+   "titre": "Un savoir",
+   "texte": "chez Linnou chapardeur de prairie, à Taïga 1, une bête invente : cacher des réserves pour l'hiver · parcelle Taïga 1",
+   "taxon": "linnou",
+   "biome": "taiga"
+  },
+  {
+   "n": 53,
+   "date": "2026-12-12T03:05:25.087Z",
+   "type": "savoir",
+   "importance": 1,
+   "titre": "Un savoir",
+   "texte": "chez Ménouki brouteur d'algues de récif, à Récif 4, une bête invente : laver sa nourriture · parcelle Récif 4",
+   "taxon": "menouki",
+   "biome": "recif"
+  },
+  {
+   "n": 53,
+   "date": "2026-12-12T03:05:25.087Z",
+   "type": "naissance",
+   "importance": 2,
+   "titre": "Une lignée naît",
+   "texte": "Tadé bruyère (Toundra 4) : lignée de plantes issue de flore-toundra-bruyere : Tadé bruyère (Toundra 4) (elle est « pousse vite »), 0,411 m · parcelle Toundra 4",
+   "taxon": "flore-toundra-bruyere-v-2",
+   "biome": "toundra",
+   "famille": "vegetale"
+  }
+ ]
+}

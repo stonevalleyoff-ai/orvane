@@ -1,0 +1,106 @@
+{
+ "type": "object",
+ "properties": {
+  "contrat": {
+   "type": "string",
+   "description": "la version du contrat que le jeu a lue",
+   "pattern": "^orvane-v2/\\d+\\.\\d+$"
+  },
+  "cycle": {
+   "type": "integer",
+   "description": "le cycle de l'instantané que le jeu a lu",
+   "minimum": 0
+  },
+  "jeu": {
+   "type": "string",
+   "description": "qui envoie (un nom, libre)"
+  },
+  "compte": {
+   "type": "string",
+   "description": "(la 1.5) le joueur, opaque (un condensé) : les plafonds de chaque compte (le tampon de la v1) ; sans lui, le jeu est son seul compte"
+  },
+  "id": {
+   "type": "string",
+   "description": "(la 1.5) l'identifiant du message, au hasard : un message renvoyé avec le même identifiant ne compte qu'une fois",
+   "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$"
+  },
+  "pressions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "type": {
+      "type": "string",
+      "description": "ce qui s'est passé : rencontre, prelevement, capture, liberation, nourrissage, blessure, effarouchement, pillage, attaque, joueur_tombe (la 1.0 à la 1.4 : prelevement seulement)",
+      "enum": [
+       "rencontre",
+       "prelevement",
+       "capture",
+       "liberation",
+       "nourrissage",
+       "blessure",
+       "effarouchement",
+       "pillage",
+       "attaque",
+       "joueur_tombe"
+      ]
+     },
+     "lignee": {
+      "type": "integer",
+      "description": "la lignée"
+     },
+     "zone": {
+      "type": "integer",
+      "description": "la zone",
+      "minimum": 0
+     },
+     "part": {
+      "type": "number",
+      "description": "(prelevement, capture) la part de ses bêtes que le jeu voudrait prendre",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "n": {
+      "type": "number",
+      "description": "(la 1.5) combien de fois, ou de bêtes, sur la période",
+      "minimum": 0,
+      "maximum": 10000
+     },
+     "moyen": {
+      "type": "string",
+      "description": "(la 1.5) comment, si le jeu le sait : de près, de loin, un piège, le feu, la lumière, le bruit",
+      "enum": [
+       "melee",
+       "distance",
+       "piege",
+       "feu",
+       "lumiere",
+       "bruit"
+      ]
+     },
+     "raison": {
+      "type": "string",
+      "description": "pourquoi (chasse, capture…), pour le journal"
+     }
+    },
+    "required": [
+     "type",
+     "lignee",
+     "zone"
+    ],
+    "description": "une pression (avec une part, ou un compte n)"
+   },
+   "description": "ce que les joueurs ont fait au monde"
+  }
+ },
+ "required": [
+  "contrat",
+  "cycle",
+  "jeu",
+  "pressions"
+ ],
+ "description": "LES PRESSIONS : ce que les jeux renvoient au monde",
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "orvane-v2/pressions/1.5",
+ "title": "Orvane V2 — les pressions (contrat orvane-v2/1.5)"
+}

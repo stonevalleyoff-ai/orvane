@@ -1,0 +1,14 @@
+{
+ "dernier_id": 0,
+ "dernier_jour": {
+  "lots": 0,
+  "messages": 0,
+  "ecartes": {},
+  "rejetes": {
+   "messages": 0,
+   "pressions": 0,
+   "raisons": {}
+  },
+  "doublons": 0
+ }
+}

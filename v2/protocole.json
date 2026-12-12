@@ -1,0 +1,1957 @@
+{
+ "protocole": "Le protocole des étalons d'Orvane V2 (le prototype)",
+ "version": 15,
+ "date": "2026-12-10",
+ "empreinte": "ded2bd070f7ad34d673409882b55edd5c5affd3f152a1e8a55239083c53c6ab5",
+ "lire": "LISEZ-MOI.md (« Le protocole ») ; protocole.js ; le protocole de la v1 (stonevalleyoff-ai/orvane, etalon/protocole.json), dont celui-ci reprend les données, les cibles et les tolérances",
+ "principes": [
+  "Les cibles et les tolérances sont fixées avant de lancer un étalon, et l'étalon n'en a pas d'autres. Les changer, c'est écrire une nouvelle version du protocole, datée, avec sa raison (node orvane-v2/protocole.js --nouvelle-version \"la raison\").",
+  "On ne change jamais une règle ou une constante du moteur pour retrouver une cible. On cherche la cause, on éprouve le mécanisme seul (ablations.js), puis on vérifie ses conséquences sur plusieurs mondes.",
+  "Une donnée qui a servi à régler le moteur ne le valide plus. Un test dont les échecs ont guidé une correction ne prouve plus rien seul : il le dit (sa nature, son historique). Les natures des tests de la v1 sont gardées : la V2 est conçue en connaissant leur histoire.",
+  "Un paramètre calé à sa borne est un échec du moteur, non un réglage : il est compté comme tel.",
+  "Chaque mécanisme a un interrupteur et une ablation. Un mécanisme sans ablation ne compte pas dans un résultat.",
+  "Les graines de conception servent à construire et à comprendre ; les graines de validation ne servent qu'à juger, une fois une version figée. Un résultat qui ne tient que sur les graines de conception n'est pas un résultat."
+ ],
+ "natures": {
+  "validation": "ni ses données ni ses échecs n'ont servi à régler le moteur : c'est lui qui le juge",
+  "guide": "ses échecs ont conduit à changer le moteur, ou sa mesure a été revue après un premier résultat : il ne prouve plus rien seul",
+  "reglage": "ses données ont servi à régler une constante ou un taux : il passe presque par construction",
+  "garde-fou": "une propriété que le monde ne doit pas perdre (sa stabilité, sa diversité, ce que l'assemblage a posé) ; pas une validation",
+  "calage": "ce que l'assemblage n'a pas su caler : un échec du moteur, compté comme tel"
+ },
+ "verdicts": "✓ dans la tolérance ; ≈ entre la tolérance et la limite (le double, sauf mention) ; ✗ au-delà.",
+ "graines": {
+  "conception": [
+   1,
+   2,
+   3
+  ],
+  "validation": [
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ]
+ },
+ "donnees": {
+  "lieux": {
+   "role": "entree",
+   "quoi": "le relief, le climat et la couverture des lieux de l'Europe et d'Isle Royale",
+   "source": "ETOPO 2022, CRU TS 1991–2020, ESA WorldCover (docs/52)"
+  },
+  "traits": {
+   "role": "entree",
+   "quoi": "la masse, le régime, la natalité, la longévité de chaque espèce",
+   "source": "EltonTraits, Amniote, PanTHERIA, AnAge (docs/52)"
+  },
+  "metabolisme-terrain": {
+   "role": "entree",
+   "quoi": "ce que brûle une bête en liberté : la ration des prédateurs (regles.besoin) et le métabolisme des oiseaux",
+   "source": "Nagy 2005, J. Exp. Biol. 208 (docs/58)"
+  },
+  "effectifs-europe": {
+   "role": "calage",
+   "quoi": "les effectifs comptés de chaque espèce, lieu par lieu",
+   "a_regle": "la place de chaque brouteur et l'adresse de chaque chasseur (le calage de l'assemblage)",
+   "source": "GBIF et les recensements nationaux (docs/52)"
+  },
+  "tableaux-chasse": {
+   "role": "calage",
+   "quoi": "le prélèvement de chaque ongulé, pays par pays, la dernière saison connue",
+   "a_regle": "le taux de chasse de chaque pays (outils/terre/hommes.js)",
+   "source": "FACE 2025, Ungulate Harvest Report (docs/56)"
+  },
+  "rendement-secondaire": {
+   "role": "reglage",
+   "quoi": "la part de ce qu'il mange qu'un chasseur fait devenir de la chair : 1 à 3 % à sang chaud, 10 à 40 % à sang froid",
+   "a_regle": "la conversion (0,06) des mondes réels",
+   "source": "Humphreys 1979, J. Anim. Ecol. 48 ; Lindeman 1942"
+  },
+  "front-loup-france": {
+   "role": "reglage",
+   "quoi": "la vitesse du front du loup en France, 20 à 30 km par an",
+   "a_regle": "la dispersion (la plus longue dispersion / 25, docs/52)",
+   "source": "Office français de la biodiversité"
+  },
+  "loups-france": {
+   "role": "validation",
+   "quoi": "les loups de France : le premier en 1992, une centaine vers 2008, environ 1 100 en 2023",
+   "source": "Office français de la biodiversité"
+  },
+  "loi-predateurs": {
+   "role": "validation",
+   "quoi": "89,1 × M^−1,05 carnivores par 10 000 kg de proies (25 espèces)",
+   "source": "Carbone et Gittleman 2002, Science 295"
+  },
+  "loi-damuth": {
+   "role": "validation",
+   "quoi": "la densité des mammifères suit leur masse^−0,75",
+   "source": "Damuth 1981"
+  },
+  "naissances-cervides": {
+   "role": "validation",
+   "quoi": "les chevrillards naissent de mi-mai à mi-juin, les faons du cerf de fin mai à juin",
+   "source": "Andersen et al. 1998, The European Roe Deer ; Clutton-Brock et al. 1982, Red Deer"
+  },
+  "cigognes": {
+   "role": "validation",
+   "quoi": "les cigognes blanches quittent l'Europe de début août à début septembre, et reviennent de mi-février à début avril",
+   "source": "les fenêtres de migration de la cigogne blanche"
+  },
+  "grands-carnivores": {
+   "role": "validation",
+   "quoi": "le loup remonte de 5 à 10 % par an en Europe, là où on le laisse",
+   "source": "Large Carnivore Initiative for Europe ; Commission européenne"
+  },
+  "chacal-premieres-observations": {
+   "role": "validation",
+   "quoi": "la première observation du chacal doré dans dix pays, de l'Italie (1984) à la France (2017)",
+   "source": "Arnold et al. 2012, Mammal Review 42 ; Trouwborst et al. 2015, Biodivers. Conserv. 24"
+  },
+  "isle-royale-comptages": {
+   "role": "validation",
+   "quoi": "les loups et les orignaux d'Isle Royale, comptés chaque hiver",
+   "source": "National Park Service ; Ecological Studies of Wolves on Isle Royale (Michigan Technological University)"
+  },
+  "isle-royale-predation": {
+   "role": "validation",
+   "quoi": "la part des orignaux que les loups tuent chaque année (6 à 13 %), et ce qu'un loup tue en hiver (0,7 orignal par mois, 1971–2011)",
+   "source": "Ecological Studies of Wolves on Isle Royale, Annual Report 2018-19"
+  }
+ },
+ "tests": {
+  "stabilite": {
+   "nature": "garde-fou",
+   "donnees": [
+    "effectifs-europe"
+   ],
+   "seuils": {
+    "part": 0.9,
+    "facteur": 2,
+    "marge_limite": 0.1
+   },
+   "note": "La première année est celle du calage : le test compare la dernière année à l'avant-dernière. Une extinction le fait échouer.",
+   "source_v1": true,
+   "v2": {
+    "applicable": true
+   },
+   "historique_v2": [
+    "V2, 25 novembre 2026 : en mettant au point le moteur des populations (populations.js), les espèces qui s'effondraient ou s'emballaient dans l'Europe ont guidé six corrections (la masse des petits selon l'effort de reproduction et la natalité de la v1, la mortalité des jeunes selon leur portée, la taille des proies et leurs refuges, la dormance, la torpeur, la place). Ce garde-fou a donc servi de guide : il ne prouve plus rien seul."
+   ]
+  },
+  "hors": {
+   "nature": "garde-fou",
+   "donnees": [
+    "effectifs-europe"
+   ],
+   "seuils": {
+    "limite_max": 5
+   },
+   "note": "Les espèces hors du facteur de la stabilité, d'une année à l'autre : aucune ✓, au plus cinq ≈.",
+   "source_v1": true,
+   "v2": {
+    "applicable": true
+   },
+   "historique_v2": [
+    "V2, 25 novembre 2026 : en mettant au point le moteur des populations (populations.js), les espèces qui s'effondraient ou s'emballaient dans l'Europe ont guidé six corrections (la masse des petits selon l'effort de reproduction et la natalité de la v1, la mortalité des jeunes selon leur portée, la taille des proies et leurs refuges, la dormance, la torpeur, la place). Ce garde-fou a donc servi de guide : il ne prouve plus rien seul."
+   ]
+  },
+  "naissances-chevreuil": {
+   "nature": "guide",
+   "donnees": [
+    "naissances-cervides"
+   ],
+   "seuils": {
+    "de": 130,
+    "a": 175,
+    "tolerance_jours": 15
+   },
+   "source_v1": true,
+   "v2": {
+    "applicable": true
+   },
+   "historique_v2": [
+    "V2, 25 novembre 2026 : la règle des naissances (au début de la saison favorable du régime) a été écrite avant le premier essai, et n'a pas été changée après lui (le 5 juillet, ≈).",
+    "V2, 25 novembre 2026 : le ≈ des graines de conception (le 5 juillet) a fait lire la saison des naissances sur la pousse des feuilles plutôt que sur leur stock (une décision prise avec le propriétaire du projet). Ce test a donc guidé une correction : il passe de validation à guide."
+   ]
+  },
+  "naissances-cerf-elaphe": {
+   "nature": "guide",
+   "donnees": [
+    "naissances-cervides"
+   ],
+   "seuils": {
+    "de": 140,
+    "a": 185,
+    "tolerance_jours": 15
+   },
+   "source_v1": true,
+   "v2": {
+    "applicable": true
+   },
+   "historique_v2": [
+    "V2, 25 novembre 2026 : le ≈ des graines de conception (le 5 juillet) a fait lire la saison des naissances sur la pousse des feuilles plutôt que sur leur stock (une décision prise avec le propriétaire du projet). Ce test a donc guidé une correction : il passe de validation à guide."
+   ]
+  },
+  "cigogne-depart": {
+   "nature": "guide",
+   "donnees": [
+    "cigognes"
+   ],
+   "seuils": {
+    "de": 215,
+    "a": 255,
+    "tolerance_jours": 15
+   },
+   "historique": [
+    "Le premier rapport : le 28 octobre, ✗. Les migrateurs partent depuis quand les jours raccourcissent : un seuil commun à tous les migrateurs, non réglé sur la cigogne, mais choisi après cet échec (docs/53)."
+   ],
+   "source_v1": true,
+   "v2": {
+    "applicable": true
+   }
+  },
+  "cigogne-retour": {
+   "nature": "validation",
+   "donnees": [
+    "cigognes"
+   ],
+   "seuils": {
+    "de": 45,
+    "a": 100,
+    "tolerance_jours": 15
+   },
+   "source_v1": true,
+   "v2": {
+    "applicable": true
+   }
+  },
+  "carnivores": {
+   "nature": "guide",
+   "donnees": [
+    "loi-predateurs"
+   ],
+   "seuils": {
+    "a": 89.1,
+    "b": -1.05,
+    "facteur": 3,
+    "facteur_limite": 9
+   },
+   "historique": [
+    "Le premier rapport : ×5,8. La mesure a été revue : les poissons comptent depuis parmi les proies (docs/53)."
+   ],
+   "note": "Le loup, l'ours, les lynx et le glouton, que les hommes tiennent sous la loi, sont à part.",
+   "source_v1": true,
+   "v2": {
+    "applicable": true
+   },
+   "historique_v2": [
+    "V2, 25 novembre 2026 : les territoires des chasseurs (un chasseur ne se reproduit plus quand il demande à ses proies ce que l'âge seul leur enlève) ont été ajoutés après l'écart ×9 à ×11 des graines de conception."
+   ]
+  },
+  "grands-carnivores": {
+   "nature": "guide",
+   "donnees": [
+    "grands-carnivores"
+   ],
+   "seuils": {
+    "croissance_par_an": 0.02
+   },
+   "historique": [
+    "Ajouté après le deuxième rapport, quand les grands carnivores s'éloignaient de la loi.",
+    "La domination entre chasseurs (regles.domination, 20 novembre 2026), pour le lynx pardelle.",
+    "Le recouvrement des quêtes (regles.recouvrement, 23 novembre 2026), pour le lynx pardelle et le glouton."
+   ],
+   "note": "Chacun doit croître d'au moins 2 % par an : tous ✓, au moins la moitié ≈.",
+   "source_v1": true,
+   "v2": {
+    "applicable": true
+   }
+  },
+  "chasse": {
+   "nature": "reglage",
+   "donnees": [
+    "tableaux-chasse"
+   ],
+   "seuils": {
+    "ok": 0.5,
+    "limite": 0.25
+   },
+   "note": "Les taux de chasse viennent des mêmes tableaux : le test dit ce que les bornes retiennent.",
+   "source_v1": true,
+   "v2": {
+    "applicable": false,
+    "pourquoi": "pas de chasse humaine dans l'Europe de la V2"
+   }
+  },
+  "rendement": {
+   "nature": "reglage",
+   "donnees": [
+    "rendement-secondaire"
+   ],
+   "seuils": {
+    "chaud": {
+     "de": 0.005,
+     "a": 0.05
+    },
+    "froid": {
+     "de": 0.05,
+     "a": 0.4
+    }
+   },
+   "note": "La conversion a été réglée pour que les chasseurs à sang chaud fassent naître de 1 à 3 % de ce qu'ils mangent. Limite : de la moitié au double.",
+   "source_v1": true,
+   "v2": {
+    "applicable": true
+   }
+  },
+  "diversite": {
+   "nature": "garde-fou",
+   "donnees": [],
+   "seuils": {
+    "min": 0.9
+   },
+   "note": "Limite : 2 × min − 1.",
+   "source_v1": true,
+   "v2": {
+    "applicable": true
+   }
+  },
+  "damuth": {
+   "nature": "garde-fou",
+   "donnees": [
+    "loi-damuth",
+    "effectifs-europe"
+   ],
+   "seuils": {
+    "pente": -0.75,
+    "tolerance": 0.15
+   },
+   "note": "L'assemblage l'a posée avec les effectifs comptés : le moteur ne doit pas la défaire.",
+   "source_v1": true,
+   "v2": {
+    "applicable": true
+   }
+  },
+  "calage-adresse": {
+   "nature": "calage",
+   "donnees": [
+    "effectifs-europe"
+   ],
+   "seuils": {
+    "bornes": [
+     0.02,
+     50
+    ],
+    "limite_max": 5
+   },
+   "note": "Les chasseurs dont l'assemblage a mis l'adresse à une borne (1/50 ou 50 fois celle du moteur) pour qu'ils tiennent : aucun ✓, au plus cinq ≈.",
+   "source_v1": true,
+   "v2": {
+    "applicable": false,
+    "pourquoi": "la V2 ne cale pas l'adresse de ses chasseurs"
+   }
+  },
+  "calage-chasse": {
+   "nature": "calage",
+   "donnees": [
+    "tableaux-chasse",
+    "effectifs-europe"
+   ],
+   "seuils": {
+    "limite_part": 0.1
+   },
+   "note": "Les taux de chasse que l'assemblage a dû borner, parce qu'il pose trop peu de bêtes pour ce que la chasse prend : aucun ✓, au plus un sur dix ≈.",
+   "source_v1": true,
+   "v2": {
+    "applicable": false,
+    "pourquoi": "pas de chasse humaine dans l'Europe de la V2"
+   }
+  },
+  "loup-arrivee": {
+   "nature": "reglage",
+   "donnees": [
+    "front-loup-france",
+    "loups-france"
+   ],
+   "seuils": {
+    "ok": 1995,
+    "limite": 2000
+   },
+   "note": "La dispersion a été réglée sur le front du loup en France (docs/53).",
+   "source_v1": true,
+   "v2": {
+    "applicable": false,
+    "pourquoi": "il faudrait l'histoire humaine du loup en France (son retour depuis l'Italie) : à venir"
+   }
+  },
+  "loup-cent": {
+   "nature": "reglage",
+   "donnees": [
+    "front-loup-france",
+    "loups-france"
+   ],
+   "seuils": {
+    "annee": 2008,
+    "ecart": 6,
+    "ecart_limite": 12
+   },
+   "source_v1": true,
+   "v2": {
+    "applicable": false,
+    "pourquoi": "idem"
+   }
+  },
+  "loup-2023": {
+   "nature": "reglage",
+   "donnees": [
+    "front-loup-france",
+    "loups-france"
+   ],
+   "seuils": {
+    "facteur": 3,
+    "facteur_limite": 9
+   },
+   "source_v1": true,
+   "v2": {
+    "applicable": false,
+    "pourquoi": "idem"
+   }
+  },
+  "chacal-vague": {
+   "nature": "validation",
+   "donnees": [
+    "chacal-premieres-observations"
+   ],
+   "seuils": {
+    "ecart_ans": 8,
+    "pays": 8,
+    "ecart_limite": 16,
+    "pays_limite": 5
+   },
+   "note": "Rien n'a été réglé sur le chacal.",
+   "source_v1": true,
+   "v2": {
+    "applicable": false,
+    "pourquoi": "il faudrait l'état de 1984 et quarante ans d'histoire : à venir"
+   }
+  },
+  "ir-orignaux": {
+   "nature": "guide",
+   "donnees": [
+    "isle-royale-comptages"
+   ],
+   "seuils": {
+    "facteur": 1.5,
+    "facteur_limite": 3
+   },
+   "historique": [
+    "La meute et sa plus grosse proie (regles.meute_proie, 24 novembre 2026).",
+    "La ration des prédateurs, d'après le métabolisme de terrain (24 novembre 2026)."
+   ],
+   "source_v1": true,
+   "v2": {
+    "applicable": true
+   },
+   "historique_v2": [
+    "V2, 25 novembre 2026 : des loups qui vivaient de lièvres ont fait ajouter la règle de Carbone et al. 1999 (au-dessus de 21,5 kg, un mammifère chasseur vit de proies d'au moins 45 % de sa masse), et les territoires des chasseurs ont été ajoutés en même temps."
+   ]
+  },
+  "ir-loups": {
+   "nature": "guide",
+   "donnees": [
+    "isle-royale-comptages"
+   ],
+   "seuils": {
+    "facteur": 2,
+    "facteur_limite": 4
+   },
+   "historique": [
+    "La meute et sa plus grosse proie (regles.meute_proie, 24 novembre 2026).",
+    "La ration des prédateurs, d'après le métabolisme de terrain (24 novembre 2026)."
+   ],
+   "source_v1": true,
+   "v2": {
+    "applicable": true
+   },
+   "historique_v2": [
+    "V2, 25 novembre 2026 : des loups qui vivaient de lièvres ont fait ajouter la règle de Carbone et al. 1999 (au-dessus de 21,5 kg, un mammifère chasseur vit de proies d'au moins 45 % de sa masse), et les territoires des chasseurs ont été ajoutés en même temps."
+   ]
+  },
+  "ir-predation": {
+   "nature": "guide",
+   "donnees": [
+    "isle-royale-predation"
+   ],
+   "seuils": {
+    "de": 0.06,
+    "a": 0.13
+   },
+   "note": "Limite : de la moitié au double.",
+   "historique": [
+    "La meute et sa plus grosse proie (regles.meute_proie, 24 novembre 2026).",
+    "La ration des prédateurs, d'après le métabolisme de terrain (24 novembre 2026)."
+   ],
+   "source_v1": true,
+   "v2": {
+    "applicable": true
+   },
+   "historique_v2": [
+    "V2, 25 novembre 2026 : des loups qui vivaient de lièvres ont fait ajouter la règle de Carbone et al. 1999 (au-dessus de 21,5 kg, un mammifère chasseur vit de proies d'au moins 45 % de sa masse), et les territoires des chasseurs ont été ajoutés en même temps."
+   ]
+  },
+  "ir-kill": {
+   "nature": "guide",
+   "donnees": [
+    "isle-royale-predation"
+   ],
+   "seuils": {
+    "cible": 0.7,
+    "facteur": 2,
+    "facteur_limite": 4
+   },
+   "historique": [
+    "Ajouté le 24 novembre 2026, après la meute ; il a conduit à la ration d'après le métabolisme de terrain."
+   ],
+   "source_v1": true,
+   "v2": {
+    "applicable": true
+   },
+   "historique_v2": [
+    "V2, 25 novembre 2026 : des loups qui vivaient de lièvres ont fait ajouter la règle de Carbone et al. 1999 (au-dessus de 21,5 kg, un mammifère chasseur vit de proies d'au moins 45 % de sa masse), et les territoires des chasseurs ont été ajoutés en même temps."
+   ]
+  },
+  "ir-fluctuations": {
+   "nature": "guide",
+   "donnees": [
+    "isle-royale-comptages"
+   ],
+   "seuils": {
+    "part": 0.5,
+    "part_limite": 0.25
+   },
+   "historique": [
+    "La meute et sa plus grosse proie (regles.meute_proie, 24 novembre 2026).",
+    "La ration des prédateurs, d'après le métabolisme de terrain (24 novembre 2026)."
+   ],
+   "source_v1": true,
+   "v2": {
+    "applicable": true
+   },
+   "historique_v2": [
+    "V2, 25 novembre 2026 : des loups qui vivaient de lièvres ont fait ajouter la règle de Carbone et al. 1999 (au-dessus de 21,5 kg, un mammifère chasseur vit de proies d'au moins 45 % de sa masse), et les territoires des chasseurs ont été ajoutés en même temps."
+   ]
+  },
+  "bilans-physiques": {
+   "nature": "garde-fou",
+   "donnees": [],
+   "seuils": {
+    "ecart_max": 1e-9
+   },
+   "v2": {
+    "applicable": true
+   },
+   "note": "Le monde V2 : l'énergie, l'eau et la matière de la carte se referment à chaque cycle (le pire écart relatif)."
+  },
+  "vie": {
+   "nature": "garde-fou",
+   "donnees": [],
+   "seuils": {},
+   "v2": {
+    "applicable": true
+   },
+   "note": "Le monde V2 complet garde de la vie dans chaque graine. Qu'un monde sans évolution s'éteigne est une mesure, pas un échec."
+  },
+  "determinisme": {
+   "nature": "garde-fou",
+   "donnees": [],
+   "seuils": {},
+   "v2": {
+    "applicable": true
+   },
+   "note": "La même graine, les mêmes lois et le même code rendent le même monde, au bit près, sur un cœur comme sur plusieurs."
+  },
+  "developpement-viable": {
+   "nature": "garde-fou",
+   "donnees": [],
+   "seuils": {
+    "part_min": 0.95
+   },
+   "v2": {
+    "applicable": true,
+    "lot": "C"
+   },
+   "note": "Lot C. Dans chaque série de 2 000 cycles, au moins 95 % des génomes nouveaux (mutés, ou recombinés puis mutés) développent un corps viable (une masse de 3 g à 150 kg). Les autres sont des naissances qui n'aboutissent pas."
+  },
+  "innovation-anatomique": {
+   "nature": "validation",
+   "donnees": [],
+   "seuils": {
+    "graines_min": 1
+   },
+   "v2": {
+    "applicable": true,
+    "lot": "C"
+   },
+   "note": "Lot C. Sur les trois séries de 2 000 cycles (graines 1 à 3, mode complet), au moins une lignée vivante au dernier cycle porte une structure absente du plan des ancêtres (un segment porteur de plus, des fourches, un membre seul), et le compilateur montre qu'elle sert : sans elle, la même bête adulte prend moins, au-delà de deux erreurs types et de 20 %, ou meurt plus souvent. ≈ : une structure nouvelle existe à la fin, mais rien ne montre qu'elle sert ; ✗ : aucune structure nouvelle."
+  },
+  "plans-anatomiques": {
+   "nature": "validation",
+   "donnees": [],
+   "seuils": {
+    "plans_min": 2,
+    "graines_min": 2
+   },
+   "v2": {
+    "applicable": true,
+    "lot": "C"
+   },
+   "note": "Lot C. Au dernier cycle, dans au moins deux des trois séries, les lignées vivantes ont au moins deux plans de corps différents (le nombre de segments, de membres, de fourches de l'adulte, et s'il a un membre seul). ≈ : dans une série seulement ; ✗ : dans aucune. Les ancêtres ont tous le même plan (deux segments, quatre membres)."
+  },
+  "maladies-hors": {
+   "nature": "validation",
+   "donnees": [
+    "effectifs-europe"
+   ],
+   "seuils": {
+    "graines_min": 8,
+    "graines_presque": 5
+   },
+   "v2": {
+    "applicable": true,
+    "lot": "D"
+   },
+   "note": "Lot D. L'Europe de la v1, cinq ans, sur les dix graines de validation (11 à 20), avec et sans maladies, tout le reste égal. Le nombre d'espèces hors du facteur de la stabilité (le test « hors ») est plus petit avec les maladies dans au moins 8 graines sur 10 : ✓ ; dans au moins 5 : ≈ ; sinon ✗. Ce que l'étalon Europe disait (lot B1) : sans maladies, les petits mammifères et les petits oiseaux montent bien au-dessus des comptages. Les constantes des maladies (populations.js, K.maladie : une infection de 30 jours pour un hôte de 1 kg, × m^1/4 ; une létalité de 0,25 rapportée à la guérison ; une immunité de 10 durées d'infection ; R0 = 2 à la densité de Damuth ; un plancher d'un malade sur un million) sont écrites avant ce test, et aucune n'est réglée sur lui."
+  },
+  "maladies-extinctions": {
+   "nature": "garde-fou",
+   "donnees": [
+    "effectifs-europe"
+   ],
+   "seuils": {
+    "en_plus_max": 1,
+    "graines_presque": 8
+   },
+   "v2": {
+    "applicable": true,
+    "lot": "D"
+   },
+   "note": "Lot D. Les maladies ne doivent pas éteindre des espèces : dans chaque graine de validation, l'Europe avec les maladies n'a pas plus d'une espèce éteinte de plus que sans : ✓ ; dans au moins 8 graines sur 10 : ≈ ; sinon ✗."
+  },
+  "matiere-bilan": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "D"
+   },
+   "nature": "garde-fou",
+   "seuils": {
+    "ecart_max": 1e-9
+   },
+   "note": "Lot D. Dans chacune des trois séries de 2 000 cycles (graines 1 à 3, mode complet), le bilan de la matière du moteur des populations se referme à chaque cycle : ce qu'il y a d'azote (les sols, les plantes, la litière, la charogne, les bêtes) est ce qu'il y avait, plus ce que l'air et la roche ont apporté, moins ce que l'eau a emporté, à un milliardième près. ✓ si toutes, ✗ sinon."
+  },
+  "defenses-plantes": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "D"
+   },
+   "nature": "validation",
+   "seuils": {
+    "rho_min": 0.3,
+    "defense_min": 0.1,
+    "graines_min": 2
+   },
+   "note": "Lot D. À la fin des trois séries, les plantes sont plus défendues là où l'on broute davantage : la corrélation de rang (Spearman) entre la part de la pousse broutée et la défense moyenne, sur les 40 zones, dépasse 0,3, et au moins une zone a une défense de 0,1 ou plus. ✓ dans au moins deux graines ; ≈ dans une ; ✗ sinon. Ce que les choix laissent prévoir (dit avant) : une défense ne paie que si plus d'un tiers environ de la pousse est brouté ; dans le monde V2, on en broute 0,1 à 0,3 % : ce test devrait échouer."
+  },
+  "organes-nouveaux": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "D"
+   },
+   "nature": "validation",
+   "seuils": {
+    "graines_min": 1
+   },
+   "note": "Lot D. Au dernier cycle d'au moins une des trois séries, une lignée vivante exprime un des tissus du lot D que les ancêtres n'ont pas (une glande, un pigment, une panse), et le compilateur montre qu'il sert : sans lui, la même bête adulte prend moins (au-delà de deux erreurs types et de 20 %), meurt plus souvent, ou son bilan d'énergie vaut 20 % de moins. ≈ : un tissu nouveau existe à la fin, rien ne montre qu'il sert ; ✗ : aucun. (La réserve, qui sert l'hiver dans le moteur, n'est pas éprouvée par l'arène et ne compte pas ici.)"
+  },
+  "aposematisme": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "D"
+   },
+   "nature": "validation",
+   "seuils": {
+    "toxine_min": 0.2,
+    "contraste_min": 1.1
+   },
+   "note": "Lot D. Parmi les lignées vivantes au dernier cycle des trois séries, celles qui sont toxiques (une toxine d'au moins 0,2) sont voyantes : leur contraste moyen dépasse 1,1 et celui des autres. ✓ ; ≈ : des lignées toxiques, mais pas voyantes ; ✗ : aucune lignée toxique."
+  },
+  "plasticite-sert": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "D"
+   },
+   "nature": "validation",
+   "seuils": {
+    "plasticite_min": 0.05,
+    "graines_min": 1
+   },
+   "note": "Lot D. Au dernier cycle d'au moins une des trois séries, une lignée vivante a un corps plastique (une plasticité d'au moins 0,05 : son corps change avec le milieu où il se développe) et le compilateur montre qu'il sert : avec le corps qu'elle ferait dans le milieu opposé, la même bête prend moins, meurt plus souvent, ou son bilan d'énergie vaut 20 % de moins. ≈ : un corps plastique, rien ne montre qu'il sert ; ✗ : aucun."
+  },
+  "cerveau-varie": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "D"
+   },
+   "nature": "guide",
+   "seuils": {
+    "ecart_min": 2,
+    "graines_min": 2
+   },
+   "note": "Lot D. Au dernier cycle, la variante dominante d'au moins une lignée vivante a au moins deux neurones de plus ou de moins que les dix des ancêtres, dans au moins deux des trois séries : ✓ ; dans une : ≈ ; sinon ✗. Un guide, pas une validation : la dérive seule peut le faire ; l'ablation « cerveau_fixe » dit si cela compte."
+  },
+  "quete-calage": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "Q"
+   },
+   "nature": "reglage",
+   "seuils": {
+    "grille": [
+     150,
+     200,
+     300,
+     450
+    ],
+    "graines": [
+     4,
+     5,
+     6
+    ],
+    "cycles": 300
+   },
+   "note": "Le correctif de la quête (après le lot D : la quête partagée entre les mets végétaux). La quête effective reste de 150 s par jour si, avec la quête partagée, les trois familles d'ancêtres (le rampeur, le brouteur, le chasseur) ont encore une lignée vivante au cycle 300 du monde complet, sur chacune des graines 4, 5 et 6 ; sinon, on retient la plus petite valeur de 200, 300 et 450 s qui le fait. C'est la règle d'origine (« calée pour que les ancêtres vivent »), écrite cette fois avant le calcul. Les graines 1, 2 et 3, celles des séries, n'y servent pas. Le monde maigre est la moitié de la valeur retenue. Un réglage : il passe presque par construction."
+  },
+  "quete-mord": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "Q"
+   },
+   "nature": "garde-fou",
+   "seuils": {
+    "points": [
+     200,
+     400,
+     600,
+     800,
+     1000
+    ]
+   },
+   "note": "Le correctif fait ce qu'il dit. Dans chacune des trois graines, en moyenne des cycles 200, 400, 600, 800 et 1 000, les bêtes reçoivent une part plus petite de ce qu'elles demandent avec la quête partagée (les séries) qu'avec la quête par mets (l'ablation « quete_par_mets »), à la même quête. ✓ dans les trois graines ; ≈ dans deux ; ✗ sinon."
+  },
+  "maigre-mord": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "Q"
+   },
+   "nature": "garde-fou",
+   "seuils": {
+    "points": [
+     200,
+     400,
+     600,
+     800,
+     1000
+    ]
+   },
+   "note": "Le monde maigre est plus maigre. Dans chacune des trois graines, en moyenne des cycles 200, 400, 600, 800 et 1 000, les bêtes reçoivent une part plus petite de ce qu'elles demandent dans l'ablation « monde_maigre » (la moitié de la quête retenue) que dans les séries. ✓ dans les trois graines ; ≈ dans deux ; ✗ sinon."
+  },
+  "jumelles-quete": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "Q"
+   },
+   "nature": "validation",
+   "seuils": {
+    "rapport_min": 1.2
+   },
+   "note": "La quête limite, dans le monde ordinaire. Deux jumelles au même corps et au même endroit (graine 5, la lignée 2, sa zone la plus peuplée, 1 000 bêtes chacune), dont l'une prend dans l'arène trois fois moins que l'autre, vivent une année d'écologie seule, avec la quête retenue. Avec la quête partagée, la meilleure finit l'année plus d'1,2 fois plus nombreuse que l'autre, et ce rapport dépasse celui de la quête par mets à la même valeur : ✓. ≈ : il le dépasse sans atteindre 1,2. ✗ : il ne le dépasse pas. C'est ce que B2 attendait d'un monde où la quête limite : que prendre mieux fasse vivre."
+  },
+  "maigre-ecart": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "Q"
+   },
+   "nature": "validation",
+   "seuils": {
+    "graines_min": 2
+   },
+   "note": "Dans un monde plus maigre, la sélection est plus forte, et les génomes s'écartent plus vite de leurs ancêtres. Au cycle 1 000, l'écart à l'ancêtre (la distance génétique de la variante dominante de chaque lignée vivante à l'ancêtre de sa famille, pesée par l'effectif) est plus grand dans l'ablation « monde_maigre » que dans la série, dans au moins deux graines sur trois : ✓ ; dans une : ≈ ; dans aucune : ✗. Avec le bruit d'une seule série (rapport du lot D, § 3), ce critère dit surtout s'il y a quelque chose à chercher."
+  },
+  "compilateur-neutre": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "E"
+   },
+   "nature": "garde-fou",
+   "seuils": {},
+   "note": "Lot E. Le compilateur ne revient pas dans la dynamique : les trois séries du lot E retombent, à chaque cycle et au kilogramme près, sur la biomasse des séries à quête partagée (resultats/quete/graine-*.json), qui avaient le compilateur d'avant. ✓ dans les trois graines ; ✗ sinon."
+  },
+  "hors-echantillon": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "E"
+   },
+   "nature": "validation",
+   "seuils": {
+    "part_min": 0.7,
+    "part_presque": 0.5
+   },
+   "note": "Lot E. Au dernier cycle des trois séries, parmi les prétentions des fiches (les capacités, les comportements, les structures et les tissus nouveaux qui servent, les dépendances et les stratégies nouvelles), au moins 70 % se répliquent hors échantillon (sur huit scénarios que la compilation ne voit pas, avec le même critère) : ✓ ; de 50 à 70 % : ≈ ; moins : ✗. Les seuils viennent de ce que donnaient les états du lot D (des mondes de mise au point), pas des séries jugées."
+  },
+  "signatures-inedites": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "E"
+   },
+   "nature": "validation",
+   "seuils": {
+    "series_min": 2
+   },
+   "note": "Lot E. Au dernier cycle, une fiche au moins a une dépendance nouvelle (que l'ancêtre de sa famille, éprouvé de même, n'a pas), que le catalogue ne nomme pas, qui sert ou qui protège, et qui se réplique hors échantillon, dans au moins deux des trois séries : ✓ ; dans une : ≈ ; dans aucune : ✗."
+  },
+  "arbres-fideles": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "E"
+   },
+   "nature": "validation",
+   "seuils": {
+    "rapport_min": 0.9,
+    "rapport_presque": 0.75
+   },
+   "note": "Lot E. Au dernier cycle des trois séries, l'arbre de décision (huit feuilles au plus), rejoué à la place du cerveau, rapporte en moyenne au moins 90 % de ce que rapporte la table entière (160 situations), rejouée de même : ✓ ; de 75 à 90 % : ≈ ; moins : ✗. Le réglage de l'arbre (chaque geste compte autant) a été choisi sur les états du lot D."
+  },
+  "strategies-nouvelles": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "E"
+   },
+   "nature": "validation",
+   "seuils": {
+    "series_min": 2
+   },
+   "note": "Lot E. Au dernier cycle, une fiche au moins a une stratégie nouvelle (un enchaînement de deux ou trois actes qui finit là où la bête prend, au moins deux fois plus souvent que le hasard et cinq fois, que l'ancêtre n'enchaîne pas ainsi) qui se réplique hors échantillon, dans au moins deux des trois séries : ✓ ; dans une : ≈ ; dans aucune : ✗."
+  },
+  "convergences": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "E"
+   },
+   "nature": "validation",
+   "seuils": {
+    "series_min": 1
+   },
+   "note": "Lot E. Au journal d'au moins une des trois séries, une convergence : deux familles d'ancêtres différentes en viennent à la même dépendance nouvelle, qui se réplique hors échantillon. ✓ dans une série au moins ; ✗ sinon."
+  },
+  "habitats-riches": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "G"
+   },
+   "nature": "validation",
+   "seuils": {
+    "habitats_min": 15,
+    "zones_min": 3,
+    "habitats_presque": 12
+   },
+   "note": "Lot G. Au cycle 2 000 de chacune des trois séries, au moins 15 habitats de terre, chacun sur au moins 3 zones : ✓ ; au moins 12 dans chacune : ≈ ; moins : ✗. Le seuil est celui du plan (REMPLACER-LA-V1.md), écrit avant tout calcul. Ce qu'on sait déjà : le banc du climat (climat.js), sans bêtes (sans broutage, la forêt prend tout ce que le climat permet), en trouvait de 7 à 11 sur trois zones au moins, selon la graine ; on s'attend donc à ≈ ou ✗, et c'est le monde avec ses bêtes qui le dira."
+  },
+  "climat-latitudes": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "G"
+   },
+   "nature": "reglage",
+   "seuils": {
+    "tol_T": 4,
+    "tol_P": 1.6,
+    "bandes_min": 8
+   },
+   "note": "Lot G. Au cycle 2 000, les zones des trois séries réunies, par bandes de 5° de 15 à 70° nord : la température de l'année à 4 °C près de celle des terres de l'hémisphère nord, et la pluie dans un facteur 1,6 (climat.js, la référence : un ordre de grandeur des normales 1961-1990 de la CRU). ✓ si au moins 8 bandes sur 11 tiennent en température ET 8 en pluie ; ≈ si l'une des deux tient ; ✗ sinon. C'est un réglage : trois lois du continent (le transport de Budyko à 2,0, la pluie des fronts, la subsidence de Hadley) ont été calées sur cette référence, avec les graines 1, 2 et 3, sans bêtes ; le banc y faisait 8 bandes sur 11 en température et 5 en pluie (le nord trop sec)."
+  },
+  "isolement": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "G"
+   },
+   "nature": "validation",
+   "seuils": {
+    "passage_min": 0.2,
+    "zones_min": 3,
+    "regions_min": 2
+   },
+   "note": "Lot G. Dans chacune des trois séries, au cycle 2 000 : en ne gardant que les passages d'une zone à sa voisine où passe au moins 20 % des bêtes (les barrières : la mer, les hautes chaînes, les grands fleuves), la terre se partage en au moins deux régions d'au moins 3 zones. ✓ dans les trois ; ≈ dans deux ; ✗ sinon."
+  },
+  "fondateurs-vivent": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "G"
+   },
+   "nature": "garde-fou",
+   "seuils": {},
+   "note": "Lot G. Les trois familles des ancêtres (le rampeur, le brouteur, le chasseur) ont chacune au moins une lignée vivante au cycle 2 000, dans chacune des trois séries : ✓ ; dans deux : ≈ ; ✗ sinon."
+  },
+  "cout-continent": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "G"
+   },
+   "nature": "garde-fou",
+   "seuils": {
+    "s_max": 10
+   },
+   "note": "Lot G. Un cycle du continent coûte en moyenne moins de 10 secondes sur les 2 000 cycles d'une série (sur la machine des séries, quatre cœurs) : un cycle par jour tient largement dans une tâche de GitHub Actions. ✓ pour les trois séries ; ✗ sinon."
+  },
+  "derive-separee": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "G"
+   },
+   "nature": "guide",
+   "seuils": {
+    "chevauchement_max": 0.2,
+    "series_min": 2
+   },
+   "note": "Lot G. Des lignées se séparent là où les barrières séparent les populations : au moins une spéciation dont les deux parts vivent dans des zones presque disjointes (un chevauchement sous 0,2, au journal) dans au moins deux séries sur trois : ✓ ; dans une : ≈ ; aucune : ✗. Un guide : la diversité est le lot I ; le lot G ne fait que lui donner de la place."
+  },
+  "plantes-ports": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "H"
+   },
+   "nature": "validation",
+   "seuils": {
+    "arbres_max": 0.05,
+    "succulentes_desert": 0.5,
+    "roseaux_eau": 0.5
+   },
+   "note": "Lot H. Au cycle 2 000 de chaque série : dans les zones de glacier, de sommets, de toundra et de désert chaud, la place moyenne des arbres reste sous 0,05 ; au moins la moitié des zones de désert portent une succulente ; au moins la moitié des zones de marais et de mangrove portent un roseau. ✓ dans les trois séries ; ≈ dans deux ; ✗ sinon."
+  },
+  "couvert-pluie": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "H"
+   },
+   "nature": "validation",
+   "seuils": {
+    "rho_min": 0.5,
+    "rho_presque": 0.3
+   },
+   "note": "Lot H. Au cycle 2 000, toutes les zones des trois séries : la corrélation de rang (Spearman) entre le couvert d'arbres et l'indice d'aridité de la zone (la pluie sur ce que l'air peut évaporer). ✓ au moins 0,5 ; ≈ au moins 0,3 ; ✗ sinon. Le couvert n'est plus écrit d'après le climat : c'est la canopée des arbres, que le feu et le broutage retiennent."
+  },
+  "defense-broutage": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "H"
+   },
+   "nature": "validation",
+   "seuils": {
+    "rho_min": 0.3,
+    "rho_presque": 0.1
+   },
+   "note": "Lot H. Au cycle 2 000, toutes les zones des trois séries où l'on broute : la corrélation de rang entre la part de la pousse broutée et la défense des plantes de la zone (désormais celle de leurs lignées). ✓ au moins 0,3 ; ≈ au moins 0,1 ; ✗ sinon. Ce qu'on sait déjà : les bêtes broutent peu (de 0,2 à 1 % de la pousse) ; la défense pourrait ne pas suivre."
+  },
+  "succession-feu": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "H"
+   },
+   "nature": "validation",
+   "seuils": {
+    "arbres_avant_min": 0.3,
+    "chute_max": 0.7,
+    "retour_min": 0.7,
+    "series_min": 2
+   },
+   "note": "Lot H. Les feux suivis (les 400 premiers de chaque série) d'une zone qui avait au moins 0,3 de canopée : en médiane, 6 mois après, les arbres sont sous 70 % de leur place d'avant ; 24 mois après, les herbes ont plus de place qu'avant ; 120 mois après, les arbres ont retrouvé au moins 70 % de leur place. ✓ si les trois tiennent dans au moins deux séries ; ≈ si l'herbe reprend d'abord mais que les arbres ne reviennent pas ; ✗ sinon."
+  },
+  "feu-savane": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "H"
+   },
+   "nature": "validation",
+   "seuils": {
+    "baisse_min": 0.3,
+    "T_min": 18,
+    "aridite": [
+     0.2,
+     0.8
+    ]
+   },
+   "note": "Lot H. Les zones au climat de savane (plus de 18 °C dans l'année, un indice d'aridité de 0,2 à 0,8) : au cycle 1 000, leur couvert moyen avec le feu est au moins 30 % plus bas que dans l'ablation sans feu (feu: false), dans chaque graine. ✓ dans les trois ; ≈ dans deux ; ✗ sinon."
+  },
+  "biomasse-flore": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "H"
+   },
+   "nature": "garde-fou",
+   "seuils": {
+    "facteur": 2
+   },
+   "note": "Lot H. La biomasse animale moyenne des cycles 500 à 1 000 de chaque série reste dans un facteur 2 de celle de l'ablation sans lignées de plantes (flore: 'production'), même graine. ✓ dans les trois ; ≈ dans deux ; ✗ sinon."
+  },
+  "plantes-parite": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "H"
+   },
+   "nature": "guide",
+   "seuils": {
+    "monde_min": 200,
+    "par_habitat_min": 10
+   },
+   "note": "Lot H. Au cycle 2 000 : au moins 200 lignées de plantes vivantes dans le monde, et une médiane d'au moins 10 lignées par habitat (le seuil de bascule, REMPLACER-LA-V1.md ; la v1 : 631, et 16 par biome). ✓ les deux dans chaque série ; ≈ l'un des deux ; ✗ sinon."
+  },
+  "habitats-riches-h": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "H"
+   },
+   "nature": "validation",
+   "seuils": {
+    "habitats_min": 15,
+    "zones_min": 3,
+    "habitats_presque": 12
+   },
+   "note": "Lot H, la validation que le lot G n'a pas tenue, rejouée : au cycle 2 000 de chacune des trois séries, au moins 15 habitats de terre sur au moins 3 zones ✓ ; au moins 12 dans chacune ≈ ; moins ✗. Le feu et les plantes doivent garder des paysages ouverts."
+  },
+  "isolement-h": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "H"
+   },
+   "nature": "validation",
+   "seuils": {
+    "passage_min": 0.2,
+    "zones_min": 3,
+    "regions_min": 2,
+    "grandes": 20
+   },
+   "note": "Lot H, la validation que le lot G n'a pas tenue, rejouée avec H0 (une chaîne d'une côte à l'autre, une île d'au moins quatre zones) : au cycle 2 000 de chaque série, en ne gardant que les passages où passe au moins 20 % des bêtes, la terre se partage en au moins deux régions d'au moins 3 zones. ✓ dans les trois ; ≈ dans deux ; ✗ sinon. On dit aussi combien de régions passent 20 zones (celles que la chaîne sépare)."
+  },
+  "cout-flore": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "H"
+   },
+   "nature": "garde-fou",
+   "seuils": {
+    "s_max": 10
+   },
+   "note": "Lot H. Un cycle coûte en moyenne moins de 10 secondes sur les 2 000 cycles d'une série, avec les plantes (qui n'ont pas d'arène). ✓ pour les trois ; ✗ sinon."
+  },
+  "fondateurs-h": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "H"
+   },
+   "nature": "garde-fou",
+   "seuils": {},
+   "note": "Lot H. Les trois familles des ancêtres (le rampeur, le brouteur, le chasseur) ont chacune au moins une lignée vivante au cycle 2 000, dans chacune des trois séries : ✓ ; dans deux : ≈ ; ✗ sinon."
+  },
+  "montagnes-m": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "M"
+   },
+   "nature": "validation",
+   "seuils": {
+    "gradient_min": 5,
+    "gradient_max": 9.8
+   },
+   "note": "Lot M (M0). Au cycle 2 000 de chaque série : la médiane, sur les zones au-dessus de 2 000 m, de ce qu'on y perd par kilomètre de montée contre les zones basses (sous 500 m) de même latitude (à 2,5° près). ✓ entre 5 et 9,8 °C/km (entre l'air humide qui monte et l'air sec) dans les trois séries ; ≈ dans deux ; ✗ sinon. Le lot H : 1,6 à 1,7."
+  },
+  "climat-plaines-m": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "M"
+   },
+   "nature": "validation",
+   "seuils": {
+    "bandes_min": 9,
+    "bandes_presque": 7,
+    "tolerance": 4,
+    "arctique_max": -5
+   },
+   "note": "Lot M (M0, M1). Au cycle 2 000 de chaque série, la température de l'année des zones de plaine (sous 1 000 m), par bandes de 5° de latitude, contre les terres de l'hémisphère nord (climat.js, REFERENCE ; 4 °C de tolérance). ✓ au moins 9 bandes sur 11 dans chaque série, et la bande de 67,5° sous −5 °C (la banquise) ; ≈ au moins 7 bandes ; ✗ sinon."
+  },
+  "banquise-m": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "M"
+   },
+   "nature": "validation",
+   "seuils": {
+    "nord": 62,
+    "sud": 50,
+    "glace_min": 0.05
+   },
+   "note": "Lot M (M1). Au cycle 2 000 de chaque série : au moins une zone de mer au nord de 62° a de la glace une part de l'année (la part moyenne de la glace, plus de 0,05), et aucune au sud de 50°. ✓ dans les trois ; ≈ dans deux ; ✗ sinon."
+  },
+  "habitats-riches-m": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "M"
+   },
+   "nature": "validation",
+   "seuils": {
+    "habitats_min": 15,
+    "zones_min": 3,
+    "habitats_presque": 12
+   },
+   "note": "Lot M, la validation que les lots G et H n'ont pas tenue, rejouée avec les montagnes et la toundra corrigées : au cycle 2 000 de chaque série, au moins 15 habitats de terre sur au moins 3 zones ✓ ; au moins 12 dans chacune ≈ ; moins ✗."
+  },
+  "habitats-eau-m": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "M"
+   },
+   "nature": "validation",
+   "seuils": {
+    "habitats_min": 4,
+    "habitats_presque": 3,
+    "betes_min": 1000
+   },
+   "note": "Lot M (M2). Au cycle 2 000 de chaque série : le nombre d'habitats d'eau (lac, rivière, torrent, delta, banquise, mer froide, récif, plateau, large) où vivent au moins 1 000 bêtes. ✓ au moins 4 dans chaque série ; ≈ au moins 3 ; ✗ sinon."
+  },
+  "vie-des-eaux-m": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "M"
+   },
+   "nature": "validation",
+   "seuils": {
+    "familles_min": 2
+   },
+   "note": "Lot M (M3, M5). Au cycle 2 000 : au moins deux des trois familles d'eau (brouteur-eau, chasseur-eau, fouilleur) ont une lignée vivante. ✓ dans les trois séries ; ≈ dans deux ; ✗ sinon. Le rapport dit aussi leur biomasse, et la part des lignées du monde qui vivent surtout dans l'eau."
+  },
+  "bassins-m": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "M"
+   },
+   "nature": "guide",
+   "seuils": {
+    "chevauchement_max": 0.2,
+    "series_min": 2
+   },
+   "note": "Lot M (M2). Des lignées des familles d'eau se séparent entre des eaux presque disjointes (le chevauchement de la fille et de la mère, au moment de la séparation, sous 0,2), comme la dérive séparée du lot G. ✓ dans au moins deux séries ; ≈ dans une ; ✗ dans aucune."
+  },
+  "plantes-ports-m": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "M"
+   },
+   "nature": "validation",
+   "seuils": {
+    "arbres_max": 0.05,
+    "succulentes_desert": 0.5,
+    "roseaux_eau": 0.5
+   },
+   "note": "Lot M, le critère des ports du lot H rejoué (les montagnes et la toundra corrigées) : au cycle 2 000 de chaque série, dans les zones de glacier, de sommets, de toundra et de désert chaud, la place moyenne des arbres reste sous 0,05 ; au moins la moitié des zones de désert portent une succulente ; au moins la moitié des zones de marais et de mangrove portent un roseau. ✓ dans les trois séries ; ≈ dans deux ; ✗ sinon."
+  },
+  "succession-feu-m": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "M"
+   },
+   "nature": "validation",
+   "seuils": {
+    "arbres_avant_min": 0.3,
+    "chute_max": 0.7,
+    "retour_min": 0.7,
+    "series_min": 2,
+    "depuis": 500
+   },
+   "note": "Lot M, la succession du lot H rejouée : les feux suivis sont ceux d'après le cycle 500 (les 400 premiers ; le lot H suivait ceux de la genèse), d'une zone qui avait au moins 0,3 de canopée, et que le feu ne reprend pas dans les dix ans (les autres sont comptés à part : une savane que le feu tient ouverte). En médiane : 6 mois après, les arbres sous 70 % de leur place d'avant ; 24 mois après, les herbes ont plus de place qu'avant ; 120 mois après, les arbres ont retrouvé 70 % de leur place. ✓ si les trois tiennent dans au moins deux séries ; ≈ si l'herbe reprend d'abord mais que les arbres ne reviennent pas ; ✗ sinon."
+  },
+  "plantes-eau-m": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "M"
+   },
+   "nature": "guide",
+   "seuils": {
+    "lignees_min": 10
+   },
+   "note": "Lot M (M4). Au cycle 2 000 de chaque série : au moins 10 lignées de plantes d'eau vivantes, des formes d'eau douce et de mer. ✓ dans les trois ; ≈ dans deux ; ✗ sinon."
+  },
+  "cout-m": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "M"
+   },
+   "nature": "garde-fou",
+   "seuils": {
+    "s_max": 10,
+    "memoire_max_mo": 2000
+   },
+   "note": "Lot M : un cycle coûte moins de 10 s et le processus tient sous 2 000 Mo, dans chaque série. ✓ ou ✗."
+  },
+  "fondateurs-m": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "M"
+   },
+   "nature": "garde-fou",
+   "seuils": {},
+   "note": "Lot M : les trois familles de la terre (rampeur, brouteur, chasseur) ont une lignée vivante au cycle 2 000 dans chaque série. ✓ dans les trois ; ≈ dans deux ; ✗ sinon."
+  },
+  "diversite-i": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "I"
+   },
+   "nature": "validation",
+   "seuils": {
+    "lignees_min": 100,
+    "shannon_min": 3,
+    "lignees_presque": 50,
+    "shannon_presque": 2
+   },
+   "note": "Lot I. Au cycle 2 000 de chaque série (le monde du lot I : W.LOT_I, les fondateurs de la v1) : les lignées animales vivantes, et l'indice de Shannon de leurs effectifs. ✓ au moins 100 lignées et un indice d'au moins 3 dans les trois séries ; ≈ au moins 50 et 2 dans les trois ; ✗ sinon. La v1 : 300 et 4,49."
+  },
+  "fondateurs-i": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "I"
+   },
+   "nature": "validation",
+   "seuils": {
+    "fondateurs_min": 150
+   },
+   "note": "Lot I (I1). Au cycle 2 000 : les lignées de la v1 (300 fondatrices) qui ont encore une descendance vivante (elle-même ou une de ses filles). ✓ au moins 150 dans les trois séries ; ≈ dans deux ; ✗ sinon."
+  },
+  "chasseurs-i": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "I"
+   },
+   "nature": "validation",
+   "seuils": {
+    "lignees_min": 30,
+    "part_min": 0.01,
+    "part_max": 0.12
+   },
+   "note": "Lot I (I1, I4). Au cycle 2 000 : les lignées de chasseurs vivantes (la part végétale de leur représentant le plus nombreux sous 0,33), et leur biomasse en part de celle des autres bêtes. ✓ au moins 30 lignées et une part entre 0,01 (la Terre, Carbone et Gittleman 2002) et 0,12 (la v1 : 0,11) dans les trois séries ; ≈ dans deux ; ✗ sinon."
+  },
+  "separations-i": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "I"
+   },
+   "nature": "guide",
+   "seuils": {
+    "chevauchement_max": 0.2,
+    "separations_min": 5
+   },
+   "note": "Lot I. Des séparations là où les barrières séparent : sur les 2 000 cycles, les séparations dont la fille et la mère se chevauchent à moins de 0,2 au moment de la séparation. ✓ au moins 5 dans chaque série ; ≈ au moins 5 dans deux ; ✗ sinon."
+  },
+  "cohabitation-i": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "I"
+   },
+   "nature": "guide",
+   "seuils": {
+    "mediane_min": 10,
+    "mediane_presque": 5,
+    "nee_avant": 1500,
+    "betes_min": 100
+   },
+   "note": "Lot I (I4). Au cycle 2 000 : la médiane, sur les zones de terre, du nombre de lignées qui y vivent ensemble (au moins 100 bêtes dans la zone), nées toutes avant le cycle 1 500 (côte à côte depuis 500 cycles au moins). ✓ au moins 10 dans les trois séries ; ≈ au moins 5 dans les trois ; ✗ sinon. La v1 : 23 lignées par parcelle (la médiane) ; le lot M : 2 par zone."
+  },
+  "stabilite-i": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "I"
+   },
+   "nature": "validation",
+   "seuils": {
+    "part_min": 0.7,
+    "facteur": 2,
+    "fenetre": 19,
+    "betes_min": 1000
+   },
+   "note": "Lot I. La stabilité de la v1 : sur les 19 derniers cycles (1 982 à 2 000), la part des lignées vivantes d'au moins 1 000 bêtes dont l'effectif reste dans un facteur 2 (le plus haut sur le plus bas). ✓ au moins 70 % dans les trois séries (la v1 : 80 %) ; ≈ dans deux ; ✗ sinon."
+  },
+  "lisiere-i": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "I"
+   },
+   "nature": "guide",
+   "seuils": {
+    "part_min": 0.8,
+    "zones_min": 3,
+    "proies_min": 3,
+    "proie_betes": 1000,
+    "chasseur_betes": 100
+   },
+   "note": "Lot I. Ce que Lisière peut jouer : au cycle 2 000, dans chaque habitat de terre qui a au moins 3 zones, au moins trois lignées de proies (part végétale d'au moins 0,33) de 1 000 bêtes et un chasseur (sous 0,33) de 100 bêtes. ✓ dans au moins 80 % de ces habitats dans les trois séries ; ≈ dans deux ; ✗ sinon."
+  },
+  "cout-i": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "I"
+   },
+   "nature": "garde-fou",
+   "seuils": {
+    "s_max": 10,
+    "memoire_max_mo": 2000,
+    "cycles": 50
+   },
+   "note": "Lot I. Le coût, mesuré seul : 50 cycles repris de l'état du cycle 2 000 de chaque série, sur un cœur, une compilation comprise ; un cycle coûte en moyenne moins de 10 s, et le processus tient sous 2 000 Mo. ✓ ou ✗."
+  },
+  "peur-j": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "J"
+   },
+   "nature": "validation",
+   "seuils": {
+    "cycle": 700,
+    "erreurs": 2
+   },
+   "note": "Lot J. La proie que le joueur écrit chasse au feu (cycles 500 à 700 : effarouchements au feu, blessures, prises). Au cycle 700 (la mesure de memoire.js : six jeunes dans chaque condition, la même enfance, huit scénarios le jour et la nuit), les jeunes de son troupeau, grandis dans sa tradition et avec le joueur, échappent à un joueur qui approche et ne fait rien plus souvent que les jeunes témoins (grandis dans la tradition de l'habitat, sans joueur) : l'écart des parts d'échappées dépasse deux fois son erreur. ✓ dans les trois séries ; ≈ dans deux ; ✗ sinon."
+  },
+  "tradition-j": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "J"
+   },
+   "nature": "validation",
+   "seuils": {
+    "cycle": 700,
+    "erreurs": 2
+   },
+   "note": "Lot J. Au cycle 700, des jeunes qui n'ont jamais vu de joueur, grandis dans la tradition du troupeau chassé (sans joueur dans leur enfance), échappent plus souvent que les jeunes témoins : l'écart dépasse deux fois son erreur. ✓ dans les trois séries ; ≈ dans deux ; ✗ sinon."
+  },
+  "attrait-j": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "J"
+   },
+   "nature": "validation",
+   "seuils": {
+    "cycle": 1100,
+    "attrait_min": 0.05
+   },
+   "note": "Lot J. La lignée que le joueur écrit nourrit (cycles 900 à 1 100). Au cycle 1 100, l'attrait de son troupeau (les appâts que ses jeunes prennent d'un joueur qui nourrit, de plus que les témoins, rapportés à ce que les témoins en laissent) est d'au moins 0,05. ✓ dans les trois séries ; ≈ dans deux ; ✗ sinon."
+  },
+  "oubli-j": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "J"
+   },
+   "nature": "validation",
+   "seuils": {
+    "depuis": 700,
+    "cycle": 1000
+   },
+   "note": "Lot J. Le joueur ne chasse plus la proie après le cycle 700. Au cycle 1 000, l'écart des échappées de son troupeau n'est plus que la moitié au plus de ce qu'il était au cycle 700, ou le troupeau s'est fondu dans sa population (il ne se distingue plus). ✓ dans les trois séries ; ≈ dans deux ; ✗ sinon. La demi-vie de l'écart de ses valeurs (ce qui est grand) est mesurée, et comparée à celles de la v1 (de 6 à 20 cycles), sans les copier."
+  },
+  "lieu-j": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "J"
+   },
+   "nature": "garde-fou",
+   "seuils": {},
+   "note": "Lot J. Rien ne change là où personne n'est venu : les seuls troupeaux que le monde suit sont ceux du joueur écrit (la proie, la lignée nourrie, le chasseur, chacun dans sa zone). ✓ dans les trois séries ; ≈ dans deux ; ✗ sinon. (Sans pression, le monde est le même au bit près : un étalon.)"
+  },
+  "monde-j": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "J"
+   },
+   "nature": "garde-fou",
+   "seuils": {
+    "lignees_min": 100,
+    "shannon_min": 3,
+    "lignees_presque": 50,
+    "shannon_presque": 2
+   },
+   "note": "Lot J. Avec la peur apprise et le joueur écrit, la diversité du lot I tient : au cycle 2 000, au moins 100 lignées animales vivantes et un indice de Shannon d'au moins 3 dans les trois séries (✓) ; au moins 50 et 2 (≈) ; ✗ sinon."
+  },
+  "cout-j": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "J"
+   },
+   "nature": "garde-fou",
+   "seuils": {
+    "s_max": 10,
+    "memoire_max_mo": 2000,
+    "cycles": 50,
+    "troupeaux": 50
+   },
+   "note": "Lot J. Le coût, mesuré seul (couti.js --troupeaux 50) : 50 cycles repris de l'état du cycle 2 000 de chaque série, avec cinquante troupeaux que des joueurs rencontrent chaque cycle ; un cycle coûte en moyenne moins de 10 s, et le processus tient sous 2 000 Mo. ✓ ou ✗."
+  },
+  "lisiere-j": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "J"
+   },
+   "nature": "validation",
+   "seuils": {
+    "nuits": 10,
+    "erreurs": 2
+   },
+   "note": "Lot J. Une partie de Lisière qui chasse au feu la même lignée dix nuits (ses messages au contrat 1.5, comme orvane_v2.gd les écrit : des effarouchements au feu, des blessures, des prises ; un compte), lus par le tampon du monde de la graine 1 au cycle 2 000, un cycle par nuit, la retrouve plus méfiante : son troupeau échappe plus souvent que les témoins (l'écart dépasse deux fois son erreur), l'instantané le publie, et Lisière le lit (Orvane.dispositions). ✓ ou ✗."
+  },
+  "chasseurs-n": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "N"
+   },
+   "nature": "validation",
+   "seuils": {
+    "lignees_min": 30,
+    "part_min": 0.01,
+    "part_max": 0.12
+   },
+   "note": "Lot N (N1). Comme chasseurs-i : au cycle 2 000, les lignées de chasseurs vivantes (la part végétale de leur représentant le plus nombreux sous 0,33) et leur biomasse en part de celle des autres bêtes. ✓ au moins 30 lignées et une part entre 0,01 et 0,12 dans les trois séries ; ≈ dans deux ; ✗ sinon. (Le lot I : de 4 à 13 lignées ; le lot J : de 1 à 2 qui vivent de chair.)"
+  },
+  "chair-n": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "N"
+   },
+   "nature": "validation",
+   "seuils": {
+    "lignees_min": 10,
+    "proies_min": 0.5,
+    "betes_min": 100
+   },
+   "note": "Lot N (N1). Des chasseurs qui vivent de chair : au cycle 2 000, les lignées de terre (plus de la moitié de leurs bêtes sur la terre) d'au moins 100 bêtes dont ce qu'elles ont mangé (la fiche du compilateur : regime.proies) est au moins pour moitié de la chair de vertébrés. ✓ au moins 10 dans les trois séries ; ≈ dans deux ; ✗ sinon. (Le lot J au cycle 2 000 : 1 ou 2, presque sans bêtes.)"
+  },
+  "nuits-n": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "N"
+   },
+   "nature": "validation",
+   "seuils": {
+    "part_min": 0.8
+   },
+   "note": "Lot N (N1). Ce que Lisière peut jouer, selon ses propres règles (parite.js, lisiere : celles de son banc et de son traducteur V2) : au cycle 2 000, la part des habitats de terre jouables (trois proies le jour, un chasseur la nuit). ✓ au moins 80 % dans les trois séries ; ≈ dans deux ; ✗ sinon. (La v1 : 23 sur 28 ; le lot J : 0 ou 1 sur 14 à 17.)"
+  },
+  "fondateurs-n": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "N"
+   },
+   "nature": "validation",
+   "seuils": {
+    "fondateurs_min": 150
+   },
+   "note": "Lot N. Comme fondateurs-i : au cycle 2 000, les lignées de la v1 (300 fondatrices) qui ont encore une descendance vivante. ✓ au moins 150 dans les trois séries ; ≈ dans deux ; ✗ sinon."
+  },
+  "monde-n": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "N"
+   },
+   "nature": "garde-fou",
+   "seuils": {
+    "lignees_min": 100,
+    "shannon_min": 3,
+    "lignees_presque": 50,
+    "shannon_presque": 2
+   },
+   "note": "Lot N. La diversité tient : au cycle 2 000, au moins 100 lignées animales vivantes et un indice de Shannon d'au moins 3 dans les trois séries (✓) ; au moins 50 et 2 (≈) ; ✗ sinon."
+  },
+  "peur-n": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "N"
+   },
+   "nature": "validation",
+   "seuils": {
+    "cycle": 700,
+    "erreurs": 2
+   },
+   "note": "Lot N (N2). La proie que le joueur écrit chasse au feu (cycles 500 à 700 ; une lignée qui apprend). Au cycle 700 (memoire.js, la mesure 'decouvert' : six jeunes dans chaque condition, la même enfance, huit scénarios le jour et la nuit), les jeunes de son troupeau passent moins de temps à moins de 1,5 m d'un joueur qui approche, à découvert, que les jeunes témoins : l'écart dépasse deux fois son erreur. ✓ dans les trois séries ; ≈ dans deux ; ✗ sinon."
+  },
+  "tradition-n": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "N"
+   },
+   "nature": "validation",
+   "seuils": {
+    "cycle": 700,
+    "erreurs": 2
+   },
+   "note": "Lot N (N2). Au cycle 700, des jeunes qui n'ont jamais vu de joueur, grandis dans la tradition du troupeau chassé, passent moins de temps près du joueur, à découvert, que les témoins : l'écart dépasse deux fois son erreur. ✓ dans les trois séries ; ≈ dans deux ; ✗ sinon."
+  },
+  "attrait-n": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "N"
+   },
+   "nature": "validation",
+   "seuils": {
+    "cycle": 1100,
+    "attrait_min": 0.05
+   },
+   "note": "Lot N (N2). La lignée que le joueur écrit nourrit (cycles 900 à 1 100 ; le joueur sur la terre ferme). Au cycle 1 100, l'attrait de son troupeau est d'au moins 0,05. ✓ dans les trois séries ; ≈ dans deux ; ✗ sinon."
+  },
+  "oubli-n": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "N"
+   },
+   "nature": "validation",
+   "seuils": {
+    "depuis": 700,
+    "cycle": 1000,
+    "demi_vie_max": 50
+   },
+   "note": "Lot N (N2). Le joueur ne chasse plus la proie après le cycle 700. Ne comptent que les séries où il y avait quelque chose à oublier : l'écart du temps passé près du joueur, à découvert, net au cycle 700 (plus de deux fois son erreur). Dans chacune, au cycle 1 000, cet écart n'est plus que la moitié au plus de ce qu'il était au cycle 700 (ou le troupeau s'est fondu dans sa population), et l'écart des valeurs de sa tradition (ce qui est grand) a perdu la moitié en 50 cycles au plus (la v1 : de 6 à 20). ✓ dans toutes celles-là, s'il y en a au moins deux ; ≈ dans toutes sauf une ; ✗ sinon (aucune série à juger : ✗)."
+  },
+  "lieu-n": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "N"
+   },
+   "nature": "garde-fou",
+   "seuils": {},
+   "note": "Lot N. Comme lieu-j : les seuls troupeaux que le monde suit sont ceux du joueur écrit. ✓ dans les trois séries ; ≈ dans deux ; ✗ sinon."
+  },
+  "cout-n": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "N"
+   },
+   "nature": "garde-fou",
+   "seuils": {
+    "s_max": 10,
+    "memoire_max_mo": 2000,
+    "cycles": 50,
+    "troupeaux": 50
+   },
+   "note": "Lot N. Comme cout-j : le coût mesuré seul (couti.js --troupeaux 50), 50 cycles repris de l'état du cycle 2 000 de chaque série ; un cycle coûte en moyenne moins de 10 s, et le processus tient sous 2 000 Mo. ✓ ou ✗."
+  },
+  "lisiere-n": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "N"
+   },
+   "nature": "validation",
+   "seuils": {
+    "nuits": 10,
+    "erreurs": 2
+   },
+   "note": "Lot N (N2). Comme lisiere-j, avec la mesure 'decouvert' : une partie de Lisière qui chasse au feu la même lignée (une lignée qui apprend) dix nuits, ses messages au contrat 1.5, lus par le tampon du monde de la graine 1 au cycle 2 000, un cycle par nuit ; son troupeau passe moins de temps près du joueur, à découvert, que les témoins (l'écart dépasse deux fois son erreur), l'instantané le publie, et Lisière le lit. ✓ ou ✗."
+  },
+  "chasseurs-p": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "P"
+   },
+   "nature": "validation",
+   "seuils": {
+    "lignees_min": 30,
+    "part_min": 0.01,
+    "part_max": 0.12
+   },
+   "note": "Lot P. Comme chasseurs-n : au cycle 2 000, les lignées de chasseurs vivantes (la part végétale de leur représentant le plus nombreux sous 0,33) et leur biomasse en part de celle des autres bêtes. ✓ au moins 30 lignées et une part entre 0,01 et 0,12 dans les trois séries ; ≈ dans deux ; ✗ sinon."
+  },
+  "chair-p": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "P"
+   },
+   "nature": "validation",
+   "seuils": {
+    "lignees_min": 10,
+    "proies_min": 0.5,
+    "betes_min": 100
+   },
+   "note": "Lot P (P1). Comme chair-n : au cycle 2 000, les lignées de terre (plus de bêtes sur la terre que dans l'eau) d'au moins 100 bêtes dont ce qu'elles ont mangé (la fiche du compilateur : regime.proies) est au moins pour moitié de la chair. ✓ au moins 10 dans les trois séries ; ≈ dans deux ; ✗ sinon. Au lot N : 0, 0 et 0 ; à P0, en 200 cycles sur les mondes du lot N, de 3 à 7 lignées de terre vivent de chair, certaines de moins de 100 bêtes."
+  },
+  "nuits-p": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "P"
+   },
+   "nature": "validation",
+   "seuils": {
+    "part_min": 0.8
+   },
+   "note": "Lot P (P1). Comme nuits-n : ce que Lisière peut jouer, selon ses propres règles (parite.js, lisiere) : au cycle 2 000, la part des habitats de terre jouables (des proies le jour, un chasseur la nuit). ✓ au moins 80 % dans les trois séries ; ≈ dans deux ; ✗ sinon. Au lot N : 0 sur 17, 0 sur 14, 0 sur 16."
+  },
+  "nuits-solides-p": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "P"
+   },
+   "nature": "validation",
+   "seuils": {
+    "betes_min": 100,
+    "masse_min": 1,
+    "part_min": 0.6,
+    "lignees_min": 3
+   },
+   "note": "Lot P (P1). Des nuits qui ne tiennent pas à une lignée au bord du seuil (le lot N, § 4 et § 6) : au cycle 2 000, dans chaque habitat de terre, le chasseur (régime carnivore de sa fiche, au moins 1 kg) le plus nombreux de l'habitat ; ✓ si, dans les trois séries, il compte au moins 100 bêtes dans au moins 60 % des habitats, et si au moins 3 lignées différentes sont ce chasseur-là quelque part ; ≈ dans deux ; ✗ sinon."
+  },
+  "tenue-p": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "P"
+   },
+   "nature": "validation",
+   "seuils": {
+    "depuis": 1500,
+    "part_min": 0.5
+   },
+   "note": "Lot P (P1). Les chasseurs tiennent : la biomasse des bêtes qui vivent de proies (l'historique : regimes.proies), au cycle 2 000, vaut au moins la moitié de sa moyenne des cycles 1 500 à 1 999. ✓ dans les trois séries ; ≈ dans deux ; ✗ sinon. (À P0, la règle mise au cycle 2 000 fait perdre de 57 à 98 % de leurs bêtes à sept lignées de chasseurs sur treize en 25 cycles.)"
+  },
+  "fondateurs-p": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "P"
+   },
+   "nature": "validation",
+   "seuils": {
+    "fondateurs_min": 150
+   },
+   "note": "Lot P. Comme fondateurs-n : au cycle 2 000, les lignées de la v1 (300 fondatrices) qui ont encore une descendance vivante. ✓ au moins 150 dans les trois séries ; ≈ dans deux ; ✗ sinon."
+  },
+  "monde-p": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "P"
+   },
+   "nature": "garde-fou",
+   "seuils": {
+    "lignees_min": 100,
+    "shannon_min": 3,
+    "lignees_presque": 50,
+    "shannon_presque": 2
+   },
+   "note": "Lot P. Comme monde-n : au cycle 2 000, au moins 100 lignées animales vivantes et un indice de Shannon d'au moins 3 dans les trois séries (✓) ; au moins 50 et 2 (≈) ; ✗ sinon."
+  },
+  "peur-p": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "P"
+   },
+   "nature": "validation",
+   "seuils": {
+    "cycle": 700,
+    "erreurs": 2
+   },
+   "note": "Lot P. Comme peur-n (la mémoire du lot N doit tenir sous la règle) : au cycle 700, les jeunes du troupeau que le joueur écrit chasse au feu (cycles 500 à 700) passent moins de temps près du joueur, à découvert, que les témoins ; l'écart dépasse deux fois son erreur. ✓ dans les trois séries ; ≈ dans deux ; ✗ sinon."
+  },
+  "tradition-p": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "P"
+   },
+   "nature": "validation",
+   "seuils": {
+    "cycle": 700,
+    "erreurs": 2
+   },
+   "note": "Lot P. Comme tradition-n : au cycle 700, des jeunes qui n'ont jamais vu de joueur, grandis dans la tradition du troupeau chassé, passent moins de temps près du joueur, à découvert, que les témoins ; l'écart dépasse deux fois son erreur. ✓ dans les trois séries ; ≈ dans deux ; ✗ sinon."
+  },
+  "oubli-p": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "P"
+   },
+   "nature": "validation",
+   "seuils": {
+    "depuis": 700,
+    "cycle": 1000,
+    "demi_vie_max": 50
+   },
+   "note": "Lot P. Comme oubli-n : ne comptent que les séries où l'écart était net au cycle 700 ; dans chacune, au cycle 1 000, cet écart est retombé de moitié au moins (ou le troupeau n'est plus suivi), et la demi-vie de ce que le troupeau craint de plus que sa population est d'au plus 50 cycles. ✓ si au moins deux séries comptent et toutes tiennent ; ≈ s'il en manque une ; ✗ sinon."
+  },
+  "lieu-p": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "P"
+   },
+   "nature": "garde-fou",
+   "seuils": {},
+   "note": "Lot P. Comme lieu-n : les seuls troupeaux que le monde suit sont ceux du joueur écrit. ✓ dans les trois séries ; ≈ dans deux ; ✗ sinon."
+  },
+  "cout-p": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "P"
+   },
+   "nature": "garde-fou",
+   "seuils": {
+    "s_max": 27,
+    "memoire_max_mo": 2000,
+    "cycles": 50,
+    "troupeaux": 50
+   },
+   "note": "Lot P. La règle ne coûte rien de plus : le coût mesuré seul (couti.js --troupeaux 50), 50 cycles repris de l'état du cycle 2 000 de chaque série ; un cycle coûte en moyenne moins de 27 s (le lot N : de 22,4 à 24,7 s, plus 10 %), et le processus tient sous 2 000 Mo. ✓ ou ✗. (La cible absolue du service, 10 s, reste celle de cout-n, qui n'est pas tenue ; elle ne dépend pas de ce lot.)"
+  },
+  "en-ligne-p": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "P"
+   },
+   "nature": "guide",
+   "seuils": {
+    "etat": "P0, la graine 3, règle mise au cycle 2 000",
+    "debut": 2200,
+    "fin": 3000,
+    "part_min": 0.8,
+    "tenue_min": 0.5
+   },
+   "note": "Lot P. Le monde en ligne, si on y mettait la règle : l'essai de P0 sur la graine 3 du lot N (le monde mis en ligne le 10 décembre ; la règle mise au cycle 2 000), prolongé du cycle 2 200 au cycle 3 000. Au cycle 3 000 : au moins 80 % des habitats de terre jouables pour Lisière, et la biomasse des bêtes qui vivent de proies (regimes.proies) au moins la moitié de celle du cycle 2 200. Un guide pour décider de la mise en ligne, pas une validation."
+  },
+  "douce-p": {
+   "donnees": [],
+   "v2": {
+    "applicable": true,
+    "lot": "P"
+   },
+   "nature": "guide",
+   "seuils": {
+    "lois": {
+     "digestion_chasseur": {
+      "plancher": -0.25,
+      "puissance": 1
+     }
+    },
+    "debut": 2000,
+    "fin": 2600,
+    "part_min": 0.8,
+    "tenue_min": 0.5
+   },
+   "note": "Lot P. Une règle plus douce sur le même monde : la graine 3 du lot N au cycle 2 000, avec digestion_chasseur { plancher : −0,25, puissance : 1 } (un chasseur pur tire des plantes le tiers de ce qu'il en tirait sans la règle, au lieu de rien), jusqu'au cycle 2 600. Au cycle 2 600 : au moins 80 % des habitats de terre jouables, et la biomasse des bêtes qui vivent de proies au moins la moitié de celle du cycle 2 000. Un guide : dit si une règle moins dure suffit, avec un choc moindre."
+  }
+ },
+ "reserves": [
+  {
+   "id": "ir-1959-1979",
+   "quoi": "Isle Royale de 1959 à 1979, quand les loups montaient de 20 à 50 : le nombre moyen de loups et d'orignaux",
+   "critere": "chacun à moins d'un facteur 2 de la moyenne comptée ; l'île partie de l'hiver 1959, rien de calé sur elle",
+   "donnees": "les rapports annuels du projet loups-orignaux d'Isle Royale"
+  },
+  {
+   "id": "chien-viverrin",
+   "quoi": "l'expansion du chien viverrin en Europe, depuis ses lâchers en Union soviétique : la première observation de chaque pays",
+   "critere": "comme le chacal : au moins 8 pays sur 10 atteints, à moins de 8 ans des premières observations en médiane",
+   "donnees": "Kauhala et Kowalczyk 2011 ; les premières observations nationales"
+  },
+  {
+   "id": "lynx-lievre",
+   "quoi": "le cycle du lynx du Canada et du lièvre d'Amérique (les fourrures de la Compagnie de la baie d'Hudson, 1845–1935)",
+   "critere": "une période de 8 à 11 ans, et le lynx en retard d'un à deux ans sur le lièvre",
+   "donnees": "Elton et Nicholson 1942 ; MacLulich 1937"
+  },
+  {
+   "id": "coyote",
+   "quoi": "l'expansion du coyote sur l'Amérique du Nord au XXᵉ siècle : l'arrivée dans chaque État et chaque province",
+   "critere": "à moins de 10 ans de l'arrivée réelle en médiane, et au moins 80 % des États et provinces atteints",
+   "donnees": "Hody et Kays 2018, ZooKeys 759"
+  }
+ ],
+ "historique": [
+  {
+   "version": 1,
+   "date": "2026-11-25",
+   "empreinte": "4a27ebf8920f8cd8c8488bde6cdb21bb9e2df4082ae4927114fa89c6ccc9e6ae",
+   "pourquoi": "Le protocole écrit pour la première fois : les données, les cibles, les tolérances, les natures et les réserves du protocole de la v1 (version 1, 24 novembre 2026), ce qui s'applique à la V2 et ce qui ne s'y applique pas encore, trois garde-fous du monde V2, et les graines de conception et de validation."
+  },
+  {
+   "version": 2,
+   "date": "2026-11-25",
+   "empreinte": "dd5955a384565a97e71232a011ac998c124653e00e1423b350525b88036eb084",
+   "pourquoi": "Les historiques de la V2 : la stabilité et les espèces hors du facteur ont guidé la mise au point du moteur des populations ; la règle des naissances n'a pas été retouchée après le premier essai."
+  },
+  {
+   "version": 3,
+   "date": "2026-11-25",
+   "empreinte": "196379b1c104c561f6d554f65e10993fbe138514cdd722c8920fad79e289bda5",
+   "pourquoi": "La saison des naissances lue sur la pousse, les territoires des chasseurs, la règle de Carbone : les tests qui les ont guidés le disent ; les naissances passent de validation à guide. Le moteur est figé avant les graines de validation."
+  },
+  {
+   "version": 4,
+   "date": "2026-11-26",
+   "empreinte": "99cf482d2376bf45bc0c904ecce73faef4793137a3792f9eaad08822bafa13a8",
+   "pourquoi": "Les critères du lot C (la biologie : un génome de développement, deux âges, deux parents), écrits avant de lancer ses séries : un développement viable (garde-fou), une structure nouvelle qui sert, plusieurs plans de corps (deux validations)."
+  },
+  {
+   "version": 5,
+   "date": "2026-11-26",
+   "empreinte": "ad3ce517498150656981d96114d917be73742686d8f20f15acd16146f365a6fd",
+   "pourquoi": "Les critères des maladies (lot D1), écrits avant de juger l'Europe avec elles : moins d'espèces hors du facteur (une validation), pas d'extinction de plus (un garde-fou). Les constantes des maladies sont dans la note du premier."
+  },
+  {
+   "version": 6,
+   "date": "2026-11-26",
+   "empreinte": "c21ac35f4ee4bbc5e23541b2292dc1c4b387188cb6b297f685757d0b94a1e005",
+   "pourquoi": "Les critères des séries du lot D (les plantes, la matière, les tissus, la plasticité, le cerveau), écrits avant de lancer ses séries : le bilan de la matière (un garde-fou), des défenses là où l'on broute, des tissus nouveaux qui servent, l'aposématisme, un corps plastique qui sert (quatre validations), un cerveau qui change de taille (un guide)."
+  },
+  {
+   "version": 7,
+   "date": "2026-11-26",
+   "empreinte": "d0701e8648cbd2dc33dda1d201343f995382a3fbc9b35218b5740301c50f4df8",
+   "pourquoi": "Le correctif de la quête, après le lot D : la quête est un temps que les mets végétaux se partagent. Écrits avant tout calcul avec la quête partagée : la règle du choix de la quête (un réglage, sur les graines 4, 5 et 6), deux garde-fous (le correctif nourrit moins ; le monde maigre aussi), deux validations (les jumelles : prendre mieux fait vivre ; le monde maigre s'écarte plus de ses ancêtres)."
+  },
+  {
+   "version": 8,
+   "date": "2026-11-26",
+   "empreinte": "02ab83de1cef82e37778a6f01fb195ec7c87b632da702d7addd93d90852f0947",
+   "pourquoi": "Les critères du lot E (le compilateur), écrits avant ses séries : le compilateur ne change pas le monde (un garde-fou) ; les prétentions se répliquent hors échantillon, des dépendances nouvelles hors catalogue, des arbres fidèles, des stratégies nouvelles, des convergences (cinq validations). Les seuils et le réglage de l'arbre viennent des états du lot D, pas des séries jugées."
+  },
+  {
+   "version": 9,
+   "date": "2026-11-27",
+   "empreinte": "06d337292a350ed12961244073b314957fb343f28d12b27a24aa0a148e8c1b99",
+   "pourquoi": "Les critères du lot G (la carte et les habitats), écrits avant ses séries : des habitats riches (une validation, au seuil du plan), le climat des latitudes (un réglage : trois lois du continent y ont été calées), l'isolement par les barrières (une validation), les familles des ancêtres vivent et le coût d'un cycle (deux garde-fous), des spéciations entre régions séparées (un guide)."
+  },
+  {
+   "version": 10,
+   "date": "2026-11-27",
+   "empreinte": "d80f72173f3e4101037fb587041758355f7f491ceb7618922e512225f094948e",
+   "pourquoi": "lot H : la flore (les plantes et le climat, le couvert, les défenses, la succession après le feu, le feu des savanes, la biomasse animale, la parité des plantes), et les deux validations du lot G rejouées (les habitats, l'isolement)"
+  },
+  {
+   "version": 11,
+   "date": "2026-11-27",
+   "empreinte": "6958be7e793fa390e7466bccd04da183b0d8ad41b24d9411eb6697b030ec585c",
+   "pourquoi": "le lot M, les eaux : les montagnes et le climat des plaines, la banquise, les habitats de terre et d'eau, la vie des eaux, les bassins, les ports et la succession du lot H rejoués, les plantes d'eau, le coût, les fondateurs ; scellés avant les séries"
+  },
+  {
+   "version": 12,
+   "date": "2026-11-28",
+   "empreinte": "47b6ee45cf200f6e58a91b8163c22f70e2054f9954403e0c4e0cd9fc490a1c2b",
+   "pourquoi": "Lot I, la diversité : huit critères (la diversité, les fondateurs de la v1, les chasseurs, les séparations, la cohabitation, la stabilité de la v1, ce que Lisière peut jouer, le coût mesuré seul), écrits avant les séries du monde du lot I (W.LOT_I)"
+  },
+  {
+   "version": 13,
+   "date": "2026-11-29",
+   "empreinte": "e9dca1ddabb32b93fd1caa8971e0e9e92697bfe61b0d934c73704215de12c997",
+   "pourquoi": "Lot J, la mémoire des joueurs : huit critères (la peur d'un troupeau chassé au feu, la tradition qui la passe aux jeunes, l'attrait d'un troupeau nourri, l'oubli, le lieu, la diversité du lot I avec la peur, le coût avec cinquante troupeaux, une partie de Lisière qui chasse au feu dix nuits), écrits avant les séries du monde du lot J (W.LOT_J)"
+  },
+  {
+   "version": 14,
+   "date": "2026-11-30",
+   "empreinte": "ba97dea24f30811890b9db1e6d639832c6645b34e6a4b7ebf51cd16b6db6fb27",
+   "pourquoi": "le lot N, les chasseurs et la mémoire repris : douze critères (chasseurs-n, chair-n, nuits-n, fondateurs-n, monde-n, peur-n, tradition-n, attrait-n, oubli-n, lieu-n, cout-n, lisiere-n), écrits avant les séries du monde du lot N"
+  },
+  {
+   "version": 15,
+   "date": "2026-12-10",
+   "empreinte": "ded2bd070f7ad34d673409882b55edd5c5affd3f152a1e8a55239083c53c6ab5",
+   "pourquoi": "le lot P, un chasseur tire peu des plantes : quatorze critères (chasseurs-p, chair-p, nuits-p, nuits-solides-p, tenue-p, fondateurs-p, monde-p, peur-p, tradition-p, oubli-p, lieu-p, cout-p ; deux guides pour le monde en ligne : en-ligne-p, douce-p), écrits avant les séries du monde du lot P (lancer.js --lot-p) et après P0 (resultats/lot-p0.md)"
+  }
+ ]
+}

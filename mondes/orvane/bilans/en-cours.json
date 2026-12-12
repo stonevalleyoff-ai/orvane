@@ -1,0 +1,162 @@
+{
+ "orvane": "1.1",
+ "monde": {
+  "id": "orvane",
+  "ne": "2026-10-29T15:30:11.656Z"
+ },
+ "saison": {
+  "id": "an-0-automne",
+  "an": 0,
+  "nom": "automne",
+  "de": 75,
+  "a": 104
+ },
+ "en_cours": true,
+ "compte": {
+  "de": 75,
+  "a": 82,
+  "cycles": 8,
+  "date_de": "2026-12-05T03:06:09.435Z",
+  "date_a": "2026-12-12T03:09:55.202Z"
+ },
+ "plafonds": {
+  "par_compte_cycle": 30,
+  "part_max_compte": 0.15,
+  "part_max_jeu": 0.5,
+  "part_max_population": 0.2,
+  "part_max_population_jeu": 0.05
+ },
+ "memoire_cycles": 5,
+ "jeux": [
+  {
+   "id": "lisiere",
+   "nom": "Lisière",
+   "plafond": 0.05,
+   "lots": 2,
+   "evenements": 59,
+   "cycles": 1,
+   "ote": {
+    "demande": 5,
+    "applique": 5,
+    "rabote": {}
+   },
+   "rendu": {
+    "demande": 0,
+    "applique": 0,
+    "rabote": {}
+   },
+   "part_max_cycle": {
+    "part": 0.003876,
+    "cycle": 78,
+    "taxon": "muphene",
+    "biome": "steppe"
+   },
+   "lignees": [
+    {
+     "taxon": "muphene",
+     "nom": "Muphéne rôdeur de prairie",
+     "biome": "steppe",
+     "cycles": 1,
+     "effectif_moyen": 258,
+     "ote": {
+      "demande": 1,
+      "applique": 1,
+      "rabote": {},
+      "part": 0.003876,
+      "part_max_cycle": 0.003876,
+      "cycle_max": 78
+     },
+     "rendu": {
+      "demande": 0,
+      "applique": 0,
+      "rabote": {},
+      "part": 0
+     }
+    },
+    {
+     "taxon": "elnedun",
+     "nom": "Elnedun rapace de steppe",
+     "biome": "steppe",
+     "cycles": 1,
+     "effectif_moyen": 416,
+     "ote": {
+      "demande": 1,
+      "applique": 1,
+      "rabote": {},
+      "part": 0.002404,
+      "part_max_cycle": 0.002404,
+      "cycle_max": 78
+     },
+     "rendu": {
+      "demande": 0,
+      "applique": 0,
+      "rabote": {},
+      "part": 0
+     }
+    },
+    {
+     "taxon": "umeoutis",
+     "nom": "Umeoutis broutard de montagne",
+     "biome": "steppe",
+     "cycles": 1,
+     "effectif_moyen": 5246,
+     "ote": {
+      "demande": 1,
+      "applique": 1,
+      "rabote": {},
+      "part": 0.000191,
+      "part_max_cycle": 0.000191,
+      "cycle_max": 78
+     },
+     "rendu": {
+      "demande": 0,
+      "applique": 0,
+      "rabote": {},
+      "part": 0
+     }
+    },
+    {
+     "taxon": "orvi",
+     "nom": "Orvi rôdeur de savane",
+     "biome": "steppe",
+     "cycles": 1,
+     "effectif_moyen": 12098,
+     "ote": {
+      "demande": 2,
+      "applique": 2,
+      "rabote": {},
+      "part": 0.000165,
+      "part_max_cycle": 0.000165,
+      "cycle_max": 78
+     },
+     "rendu": {
+      "demande": 0,
+      "applique": 0,
+      "rabote": {},
+      "part": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "stone-valley",
+   "nom": "Stone Valley",
+   "plafond": 0.05,
+   "lots": 1,
+   "evenements": 3,
+   "cycles": 1,
+   "ote": {
+    "demande": 0,
+    "applique": 0,
+    "rabote": {}
+   },
+   "rendu": {
+    "demande": 0,
+    "applique": 0,
+    "rabote": {}
+   },
+   "part_max_cycle": null,
+   "lignees": []
+  }
+ ]
+}

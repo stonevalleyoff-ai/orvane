@@ -1,0 +1,29 @@
+--- orvane-v2/populations.js	2026-11-26 09:36:15.800264975 +0000
++++ orvane-v2/populations.js	2026-11-26 14:45:12.381553201 +0000
+@@ -564,6 +564,7 @@
+       if (!tot) continue;
+       const def = k === 'feuilles' ? l.def : null;
+       const dispo = l.stock[k] * K.prise * (def ? def.tendre : 1), f = Math.min(1, dispo / tot);
++      if (globalThis.__quete) globalThis.__quete.servi += tot * f;
+       for (const [d, q] of qui) { const pris = q * f; l.stock[k] -= pris; const e = pris * assim(d.e, k) * (def ? 1 - K.plantes.poison * def.mange * (1 - (d.e.detox || 0)) : 1); d.recu += e; d.mange += pris; d.reste -= e; noter(d, k, pris, e); }
+       if (l.sol) l._nIn += tot * f * K.matiere.plante;
+       if (def) def.mangeF += tot * f;
+@@ -589,6 +590,7 @@
+       for (const [d, q] of qui) { const e = q * f * K.assimilation.sang; d.recu += e; d.mange += q * f; d.reste -= e; }
+     }
+   }
++  { const C = globalThis.__quete; if (C) for (const d of dem) if (d.actif) { C.besoin += (d.D || 0) + (d.G || 0); C.recu += d.recu; C.want += d.want; } }
+ }
+ 
+ // ce qu'une proie vaut pour un chasseur : sa gamme de tailles (douce), et, pour un gros mammifère, la règle de Carbone
+@@ -601,7 +603,9 @@
+ function plafond(d, k, l, q) {
+   if (!d.e.capacite) return q;
+   const cap = d.e.capacite(k, l) * (d.a + d.jn * d.e.kJ) - (d.brut ? d.brut[k] || 0 : 0);
+-  return Math.max(0, Math.min(q, cap));
++  const r = Math.max(0, Math.min(q, cap)), C = (globalThis.__quete = globalThis.__quete || { demande: 0, permis: 0, servi: 0, n: 0, lie: 0 });
++  if (q > 0) { C.demande += q; C.permis += r; C.n++; if (cap < q) C.lie++; }
++  return r;
+ }
+ function noter(d, k, brut, assimile) { (d.brut = d.brut || {})[k] = (d.brut[k] || 0) + brut; (d.parMets = d.parMets || {})[k] = (d.parMets[k] || 0) + assimile; }
+ // les proies d'un type (« insectes » : les guildes d'invertébrés ; « viande » : les vertébrés), réparties entre les chasseurs

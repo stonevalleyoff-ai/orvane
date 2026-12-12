@@ -1,0 +1,857 @@
+{
+ "etat": "/tmp/claude-0/-home-user/76549bb0-6329-5180-9ad8-d7ecc2b8a6b8/scratchpad/lotj/abl-sans-joueur-1.v2",
+ "cycle": 1001,
+ "graine": 1,
+ "lignees": 195,
+ "chasseurs": 15,
+ "fondatricesCarn": {
+  "total": 86,
+  "avecDescendance": 14
+ },
+ "liste": [
+  {
+   "id": 312,
+   "nom": "Testesel",
+   "fondatrice": "Elsilnou fouilleur de mer froide",
+   "v1": "elsilnou",
+   "tot": 320724017,
+   "masse_kg": 0.149,
+   "vmax": 0.13,
+   "veg": 0.22,
+   "habitat": "recif",
+   "arene": {
+    "proie": 0,
+    "insecte": 0.157,
+    "plante": 0.209,
+    "risque": 0.144
+   },
+   "monde": {
+    "diete": {
+     "feuilles": 0.27,
+     "filtrat": 0.73
+    },
+    "mange": {
+     "feuilles": 0.27,
+     "filtrat": 0.73
+    },
+    "regime": {
+     "plantes": 1,
+     "insectes": 0,
+     "proies": 0
+    }
+   },
+   "repas": {
+    "chair_demandee": 0,
+    "chair_recue": 0,
+    "part_chair": 0,
+    "rassasie": 1
+   },
+   "bilan": {
+    "nes": 23730420.96,
+    "morts": 21848723.36,
+    "faim": 0,
+    "age": 15231593.56
+   },
+   "rencontres": {
+    "communaute": 40,
+    "proies": 5,
+    "part_proies": 0.07,
+    "toutes": 133,
+    "proies_toutes": 40,
+    "part_proies_toutes": 0.12
+   }
+  },
+  {
+   "id": 123,
+   "nom": "Elsilnou",
+   "fondatrice": "Elsilnou fouilleur de mer froide",
+   "v1": "elsilnou",
+   "tot": 294551167,
+   "masse_kg": 0.8,
+   "vmax": 0.69,
+   "veg": 0,
+   "habitat": "recif",
+   "arene": {
+    "proie": 0,
+    "insecte": 0.145,
+    "plante": 0.58,
+    "risque": 0.137
+   },
+   "monde": {
+    "diete": {
+     "feuilles": 0.43,
+     "filtrat": 0.57
+    },
+    "mange": {
+     "feuilles": 0.43,
+     "filtrat": 0.57,
+     "viande": 0
+    },
+    "regime": {
+     "plantes": 1,
+     "insectes": 0,
+     "proies": 0
+    }
+   },
+   "repas": {
+    "chair_demandee": 0,
+    "chair_recue": 0,
+    "part_chair": 0,
+    "rassasie": 1
+   },
+   "bilan": {
+    "nes": 19992352.25,
+    "morts": 18539194.7,
+    "faim": 284035.11,
+    "age": 12726512.04
+   },
+   "rencontres": {
+    "communaute": 40,
+    "proies": 21,
+    "part_proies": 0.46,
+    "toutes": 133,
+    "proies_toutes": 78,
+    "part_proies_toutes": 0.48
+   }
+  },
+  {
+   "id": 13,
+   "nom": "Corfirne",
+   "fondatrice": "Corfirne nageur de récif",
+   "v1": "corfirne",
+   "tot": 21981093,
+   "masse_kg": 8,
+   "vmax": 1,
+   "veg": 0,
+   "habitat": "recif",
+   "arene": {
+    "proie": 0,
+    "insecte": 0.181,
+    "plante": 0.452,
+    "risque": 0.131
+   },
+   "monde": {
+    "diete": {
+     "feuilles": 0.48,
+     "filtrat": 0.52
+    },
+    "mange": {
+     "feuilles": 0.48,
+     "filtrat": 0.52
+    },
+    "regime": {
+     "plantes": 1,
+     "insectes": 0,
+     "proies": 0
+    }
+   },
+   "repas": {
+    "chair_demandee": 0,
+    "chair_recue": 0,
+    "part_chair": 0,
+    "rassasie": 1
+   },
+   "bilan": {
+    "nes": 870408.92,
+    "morts": 782489.65,
+    "faim": 0,
+    "age": 535398.9
+   },
+   "rencontres": {
+    "communaute": 40,
+    "proies": 27,
+    "part_proies": 0.72,
+    "toutes": 133,
+    "proies_toutes": 66,
+    "part_proies_toutes": 0.68
+   }
+  },
+  {
+   "id": 124,
+   "nom": "Elsil",
+   "fondatrice": "Elsil happeur de récif",
+   "v1": "elsil",
+   "tot": 13777911,
+   "masse_kg": 8,
+   "vmax": 1.02,
+   "veg": 0,
+   "habitat": "recif",
+   "arene": {
+    "proie": 0,
+    "insecte": 0.195,
+    "plante": 0.779,
+    "risque": 0.165
+   },
+   "monde": {
+    "diete": {
+     "feuilles": 0.48,
+     "filtrat": 0.52
+    },
+    "mange": {
+     "feuilles": 0.48,
+     "filtrat": 0.52,
+     "viande": 0
+    },
+    "regime": {
+     "plantes": 1,
+     "insectes": 0,
+     "proies": 0
+    }
+   },
+   "repas": {
+    "chair_demandee": 0,
+    "chair_recue": 0,
+    "part_chair": 0,
+    "rassasie": 0.99
+   },
+   "bilan": {
+    "nes": 422046.31,
+    "morts": 388281.62,
+    "faim": 77753.85,
+    "age": 235304.64
+   },
+   "rencontres": {
+    "communaute": 40,
+    "proies": 27,
+    "part_proies": 0.72,
+    "toutes": 133,
+    "proies_toutes": 66,
+    "part_proies_toutes": 0.68
+   }
+  },
+  {
+   "id": 125,
+   "nom": "Kaorvi",
+   "fondatrice": "Kaorvi picoreur des fonds de haute mer",
+   "v1": "kaorvi",
+   "tot": 4027856,
+   "masse_kg": 60,
+   "vmax": 1.43,
+   "veg": 0,
+   "habitat": "recif",
+   "arene": {
+    "proie": 0,
+    "insecte": 0.187,
+    "plante": 0.287,
+    "risque": 0
+   },
+   "monde": {
+    "diete": {
+     "feuilles": 0.45,
+     "viande": 0.08,
+     "filtrat": 0.47
+    },
+    "mange": {
+     "feuilles": 0.56,
+     "filtrat": 0.44,
+     "viande": 0
+    },
+    "regime": {
+     "plantes": 1,
+     "insectes": 0,
+     "proies": 0
+    }
+   },
+   "repas": {
+    "chair_demandee": 50894199242.897,
+    "chair_recue": 1333420661.498,
+    "part_chair": 0.03,
+    "rassasie": 0.99
+   },
+   "bilan": {
+    "nes": 0,
+    "morts": 100015.57,
+    "faim": 17268.84,
+    "age": 65233.62
+   },
+   "rencontres": {
+    "communaute": 40,
+    "proies": 11,
+    "part_proies": 0.29,
+    "toutes": 133,
+    "proies_toutes": 22,
+    "part_proies_toutes": 0.25
+   }
+  },
+  {
+   "id": 7,
+   "nom": "Tiskata",
+   "fondatrice": "Tiskata fureteur de côte",
+   "v1": "tiskata",
+   "tot": 5630,
+   "masse_kg": 35,
+   "vmax": 1.84,
+   "veg": 0,
+   "habitat": "foret",
+   "arene": {
+    "proie": 0.087,
+    "insecte": 0.237,
+    "plante": 0.275,
+    "risque": 0
+   },
+   "monde": {
+    "diete": {
+     "feuilles": 0.77,
+     "insectes": 0,
+     "viande": 0.22
+    },
+    "mange": {
+     "feuilles": 0.77,
+     "insectes": 0,
+     "viande": 0.23,
+     "graines": 0,
+     "fruits": 0
+    },
+    "regime": {
+     "plantes": 0.76,
+     "insectes": 0,
+     "proies": 0.24
+    }
+   },
+   "repas": {
+    "chair_demandee": 575487367.571,
+    "chair_recue": 250092883.25,
+    "part_chair": 0.43,
+    "rassasie": 0.99
+   },
+   "bilan": {
+    "nes": 344.52,
+    "morts": 112.71,
+    "faim": 0.52,
+    "age": 112.19
+   },
+   "rencontres": {
+    "communaute": 40,
+    "proies": 30,
+    "part_proies": 0.22,
+    "toutes": 517,
+    "proies_toutes": 174,
+    "part_proies_toutes": 0.21
+   }
+  },
+  {
+   "id": 118,
+   "nom": "Nesil",
+   "fondatrice": "Nesil glaneur de mangrove",
+   "v1": "nesil",
+   "tot": 4158,
+   "masse_kg": 40,
+   "vmax": 1.42,
+   "veg": 0,
+   "habitat": "savane",
+   "arene": {
+    "proie": 0.112,
+    "insecte": 0.537,
+    "plante": 0.65,
+    "risque": 0
+   },
+   "monde": {
+    "diete": {
+     "feuilles": 0.7,
+     "insectes": 0,
+     "viande": 0.3,
+     "filtrat": 0
+    },
+    "mange": {
+     "feuilles": 0.69,
+     "filtrat": 0,
+     "insectes": 0,
+     "viande": 0.31,
+     "graines": 0,
+     "fruits": 0
+    },
+    "regime": {
+     "plantes": 0.68,
+     "insectes": 0,
+     "proies": 0.32
+    }
+   },
+   "repas": {
+    "chair_demandee": 596283202.068,
+    "chair_recue": 251434657.799,
+    "part_chair": 0.42,
+    "rassasie": 0.96
+   },
+   "bilan": {
+    "nes": 226.75,
+    "morts": 123.59,
+    "faim": 20.74,
+    "age": 102.85
+   },
+   "rencontres": {
+    "communaute": 40,
+    "proies": 7,
+    "part_proies": 0.1,
+    "toutes": 294,
+    "proies_toutes": 68,
+    "part_proies_toutes": 0.15
+   }
+  },
+  {
+   "id": 242,
+   "nom": "Kafir",
+   "fondatrice": "Kafir glaneur de delta",
+   "v1": "kafir",
+   "tot": 3368,
+   "masse_kg": 8,
+   "vmax": 1.16,
+   "veg": 0,
+   "habitat": "marais",
+   "arene": {
+    "proie": 0.15,
+    "insecte": 0.15,
+    "plante": 0.612,
+    "risque": 0
+   },
+   "monde": {
+    "diete": {
+     "feuilles": 0.65,
+     "graines": 0.09,
+     "fruits": 0.09,
+     "insectes": 0,
+     "viande": 0.17
+    },
+    "mange": {
+     "feuilles": 0.76,
+     "graines": 0.05,
+     "fruits": 0.02,
+     "filtrat": 0,
+     "viande": 0.17,
+     "insectes": 0
+    },
+    "regime": {
+     "plantes": 0.87,
+     "insectes": 0,
+     "proies": 0.13
+    }
+   },
+   "repas": {
+    "chair_demandee": 113623554.93,
+    "chair_recue": 6098053.545,
+    "part_chair": 0.05,
+    "rassasie": 0.94
+   },
+   "bilan": {
+    "nes": 22.3,
+    "morts": 220.69,
+    "faim": 95.65,
+    "age": 125.04
+   },
+   "rencontres": {
+    "communaute": 40,
+    "proies": 31,
+    "part_proies": 0.47,
+    "toutes": 310,
+    "proies_toutes": 204,
+    "part_proies_toutes": 0.51
+   }
+  },
+  {
+   "id": 127,
+   "nom": "Sonouan",
+   "fondatrice": "Sonouan glaneur de récif",
+   "v1": "sonouan",
+   "tot": 837,
+   "masse_kg": 50,
+   "vmax": 1.47,
+   "veg": 0,
+   "habitat": "savane",
+   "arene": {
+    "proie": 0.087,
+    "insecte": 0.5,
+    "plante": 0.662,
+    "risque": 0
+   },
+   "monde": {
+    "diete": {
+     "feuilles": 0.58,
+     "insectes": 0,
+     "viande": 0.31,
+     "filtrat": 0.12
+    },
+    "mange": {
+     "feuilles": 0.68,
+     "filtrat": 0,
+     "insectes": 0,
+     "viande": 0.31,
+     "graines": 0,
+     "fruits": 0
+    },
+    "regime": {
+     "plantes": 0.66,
+     "insectes": 0,
+     "proies": 0.34
+    }
+   },
+   "repas": {
+    "chair_demandee": 107509259.34,
+    "chair_recue": 45141145.355,
+    "part_chair": 0.42,
+    "rassasie": 0.96
+   },
+   "bilan": {
+    "nes": 13.24,
+    "morts": 11.7,
+    "faim": 0.05,
+    "age": 11.65
+   },
+   "rencontres": {
+    "communaute": 40,
+    "proies": 7,
+    "part_proies": 0.1,
+    "toutes": 294,
+    "proies_toutes": 52,
+    "part_proies_toutes": 0.12
+   }
+  },
+  {
+   "id": 167,
+   "nom": "Negra",
+   "fondatrice": "Negra guetteur de bois",
+   "v1": "negra",
+   "tot": 35,
+   "masse_kg": 11.891,
+   "vmax": 1.28,
+   "veg": 0,
+   "habitat": "marais",
+   "arene": {
+    "proie": 0.125,
+    "insecte": 0.062,
+    "plante": 0.687,
+    "risque": 0
+   },
+   "monde": {
+    "diete": {
+     "feuilles": 0.73,
+     "graines": 0.06,
+     "fruits": 0.06,
+     "insectes": 0,
+     "viande": 0.15
+    },
+    "mange": {
+     "feuilles": 0.83,
+     "graines": 0.04,
+     "fruits": 0.01,
+     "insectes": 0,
+     "viande": 0.13
+    },
+    "regime": {
+     "plantes": 0.99,
+     "insectes": 0,
+     "proies": 0.01
+    }
+   },
+   "repas": {
+    "chair_demandee": 716814.946,
+    "chair_recue": 42155.875,
+    "part_chair": 0.06,
+    "rassasie": 0.99
+   },
+   "bilan": {
+    "nes": 0.07,
+    "morts": 1.26,
+    "faim": 0.18,
+    "age": 1.09
+   },
+   "rencontres": {
+    "communaute": 40,
+    "proies": 27,
+    "part_proies": 0.41,
+    "toutes": 310,
+    "proies_toutes": 176,
+    "part_proies_toutes": 0.46
+   }
+  },
+  {
+   "id": 161,
+   "nom": "Dunlinro",
+   "fondatrice": "Dunlinro rôdeur de prairie",
+   "v1": "dunlinro",
+   "tot": 32,
+   "masse_kg": 11.293,
+   "vmax": 1.27,
+   "veg": 0,
+   "habitat": "marais",
+   "arene": {
+    "proie": 0.125,
+    "insecte": 0.012,
+    "plante": 0.525,
+    "risque": 0
+   },
+   "monde": {
+    "diete": {
+     "feuilles": 0.76,
+     "graines": 0.07,
+     "fruits": 0.07,
+     "insectes": 0,
+     "viande": 0.09
+    },
+    "mange": {
+     "feuilles": 0.85,
+     "graines": 0.06,
+     "fruits": 0.01,
+     "insectes": 0,
+     "viande": 0.08
+    },
+    "regime": {
+     "plantes": 0.86,
+     "insectes": 0,
+     "proies": 0.14
+    }
+   },
+   "repas": {
+    "chair_demandee": 1397043.475,
+    "chair_recue": 82287.334,
+    "part_chair": 0.06,
+    "rassasie": 0.99
+   },
+   "bilan": {
+    "nes": 0,
+    "morts": 1.23,
+    "faim": 0.19,
+    "age": 1.05
+   },
+   "rencontres": {
+    "communaute": 40,
+    "proies": 27,
+    "part_proies": 0.41,
+    "toutes": 310,
+    "proies_toutes": 175,
+    "part_proies_toutes": 0.46
+   }
+  },
+  {
+   "id": 203,
+   "nom": "Silvamu",
+   "fondatrice": "Silvamu traqueur de bois",
+   "v1": "silvamu",
+   "tot": 27,
+   "masse_kg": 9.982,
+   "vmax": 1.13,
+   "veg": 0,
+   "habitat": "marais",
+   "arene": {
+    "proie": 0.087,
+    "insecte": 0.362,
+    "plante": 0.35,
+    "risque": 0
+   },
+   "monde": {
+    "diete": {
+     "feuilles": 0.63,
+     "graines": 0.07,
+     "fruits": 0.07,
+     "insectes": 0,
+     "viande": 0.24
+    },
+    "mange": {
+     "feuilles": 0.71,
+     "graines": 0.04,
+     "fruits": 0.01,
+     "insectes": 0,
+     "viande": 0.24
+    },
+    "regime": {
+     "plantes": 0.76,
+     "insectes": 0,
+     "proies": 0.24
+    }
+   },
+   "repas": {
+    "chair_demandee": 1384607.389,
+    "chair_recue": 81469.517,
+    "part_chair": 0.06,
+    "rassasie": 0.97
+   },
+   "bilan": {
+    "nes": 0,
+    "morts": 1.01,
+    "faim": 0.1,
+    "age": 0.91
+   },
+   "rencontres": {
+    "communaute": 40,
+    "proies": 27,
+    "part_proies": 0.41,
+    "toutes": 310,
+    "proies_toutes": 176,
+    "part_proies_toutes": 0.45
+   }
+  },
+  {
+   "id": 177,
+   "nom": "Ouvaan",
+   "fondatrice": "Ouvaan guetteur de prairie",
+   "v1": "ouvaan",
+   "tot": 7,
+   "masse_kg": 16.931,
+   "vmax": 1.31,
+   "veg": 0,
+   "habitat": "marais",
+   "arene": {
+    "proie": 0.05,
+    "insecte": 0.162,
+    "plante": 0.3,
+    "risque": 0
+   },
+   "monde": {
+    "diete": {
+     "feuilles": 0.71,
+     "graines": 0.04,
+     "fruits": 0.04,
+     "insectes": 0,
+     "viande": 0.22
+    },
+    "mange": {
+     "feuilles": 0.76,
+     "graines": 0.02,
+     "fruits": 0,
+     "insectes": 0,
+     "viande": 0.22
+    },
+    "regime": {
+     "plantes": 0.77,
+     "insectes": 0,
+     "proies": 0.23
+    }
+   },
+   "repas": {
+    "chair_demandee": 214003.548,
+    "chair_recue": 16349.229,
+    "part_chair": 0.08,
+    "rassasie": 0.98
+   },
+   "bilan": {
+    "nes": 0,
+    "morts": 0.17,
+    "faim": 0.01,
+    "age": 0.17
+   },
+   "rencontres": {
+    "communaute": 40,
+    "proies": 24,
+    "part_proies": 0.38,
+    "toutes": 310,
+    "proies_toutes": 162,
+    "part_proies_toutes": 0.42
+   }
+  },
+  {
+   "id": 27,
+   "nom": "Visoka",
+   "fondatrice": "Visoka rôdeur de marais",
+   "v1": "visoka",
+   "tot": 3,
+   "masse_kg": 2.547,
+   "vmax": 1.25,
+   "veg": 0,
+   "habitat": "marais",
+   "arene": {
+    "proie": 0.087,
+    "insecte": 0.175,
+    "plante": 0.312,
+    "risque": 0
+   },
+   "monde": {
+    "diete": {
+     "feuilles": 0.31,
+     "graines": 0.1,
+     "fruits": 0.1,
+     "insectes": 0,
+     "viande": 0.49
+    },
+    "mange": {
+     "feuilles": 0.44,
+     "graines": 0.05,
+     "fruits": 0.01,
+     "insectes": 0,
+     "viande": 0.49
+    },
+    "regime": {
+     "plantes": 0.52,
+     "insectes": 0,
+     "proies": 0.48
+    }
+   },
+   "repas": {
+    "chair_demandee": 69644.005,
+    "chair_recue": 3770.522,
+    "part_chair": 0.05,
+    "rassasie": 0.81
+   },
+   "bilan": {
+    "nes": 0,
+    "morts": 0.1,
+    "faim": 0,
+    "age": 0.1
+   },
+   "rencontres": {
+    "communaute": 40,
+    "proies": 31,
+    "part_proies": 0.4,
+    "toutes": 310,
+    "proies_toutes": 199,
+    "part_proies_toutes": 0.43
+   }
+  },
+  {
+   "id": 192,
+   "nom": "Katorgra",
+   "fondatrice": "Katorgra chasseur de bois",
+   "v1": "katorgra",
+   "tot": 1,
+   "masse_kg": 21.521,
+   "vmax": 1.49,
+   "veg": 0.05,
+   "habitat": "foret",
+   "arene": {
+    "proie": 0.125,
+    "insecte": 0.175,
+    "plante": 0.362,
+    "risque": 0
+   },
+   "monde": {
+    "diete": {
+     "feuilles": 0.28,
+     "graines": 0.01,
+     "fruits": 0.01,
+     "insectes": 0,
+     "viande": 0.7
+    },
+    "mange": {
+     "feuilles": 0.3,
+     "graines": 0.01,
+     "fruits": 0.01,
+     "insectes": 0,
+     "viande": 0.68
+    },
+    "regime": {
+     "plantes": 0.45,
+     "insectes": 0,
+     "proies": 0.55
+    }
+   },
+   "repas": {
+    "chair_demandee": 168524.882,
+    "chair_recue": 131788.897,
+    "part_chair": 0.78,
+    "rassasie": 1
+   },
+   "bilan": {
+    "nes": 0.02,
+    "morts": 0.02,
+    "faim": 0,
+    "age": 0.02
+   },
+   "rencontres": {
+    "communaute": 40,
+    "proies": 32,
+    "part_proies": 0.22,
+    "toutes": 517,
+    "proies_toutes": 213,
+    "part_proies_toutes": 0.22
+   }
+  }
+ ],
+ "essais": null
+}

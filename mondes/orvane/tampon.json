@@ -1,0 +1,185 @@
+{
+ "lisse": {
+  "elnedun": {
+   "steppe": {
+    "*": 0.066
+   }
+  },
+  "umeoutis": {
+   "steppe": {
+    "*": 0.066
+   }
+  },
+  "orvi": {
+   "steppe": {
+    "*": 0.132
+   }
+  },
+  "muphene": {
+   "steppe": {
+    "*": 0.066
+   }
+  }
+ },
+ "dernier_id": 81,
+ "lisseQ": {},
+ "derniere_lecture": "2026-12-07T16:31:42.434649+00:00",
+ "bilan": {
+  "orvane": "1.1",
+  "monde": {
+   "id": "orvane",
+   "ne": "2026-10-29T15:30:11.656Z"
+  },
+  "saison": {
+   "id": "an-0-automne",
+   "an": 0,
+   "nom": "automne",
+   "de": 75,
+   "a": 104
+  },
+  "compte": {
+   "de": 75,
+   "a": 82,
+   "cycles": 8,
+   "date_de": "2026-12-05T03:06:09.435Z",
+   "date_a": "2026-12-12T03:09:55.202Z"
+  },
+  "plafonds": {
+   "par_compte_cycle": 30,
+   "part_max_compte": 0.15,
+   "part_max_jeu": 0.5,
+   "part_max_population": 0.2,
+   "part_max_population_jeu": 0.05
+  },
+  "memoire_cycles": 5,
+  "jeux": {
+   "stone-valley": {
+    "nom": "Stone Valley",
+    "plafond": 0.05,
+    "lots": 1,
+    "evenements": 3,
+    "cycles": 1,
+    "taxons": {}
+   },
+   "lisiere": {
+    "nom": "Lisière",
+    "plafond": 0.05,
+    "lots": 2,
+    "evenements": 59,
+    "cycles": 1,
+    "taxons": {
+     "elnedun": {
+      "steppe": {
+       "o": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "r": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "e": 416,
+       "n": 1,
+       "m": 0.002403846153846154,
+       "mc": 78
+      }
+     },
+     "umeoutis": {
+      "steppe": {
+       "o": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "r": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "e": 5246,
+       "n": 1,
+       "m": 0.00019062142584826535,
+       "mc": 78
+      }
+     },
+     "orvi": {
+      "steppe": {
+       "o": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "r": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "e": 12098,
+       "n": 1,
+       "m": 0.00016531658125309968,
+       "mc": 78
+      }
+     },
+     "muphene": {
+      "steppe": {
+       "o": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "r": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "e": 258,
+       "n": 1,
+       "m": 0.003875968992248062,
+       "mc": 78
+      }
+     }
+    }
+   }
+  },
+  "noms": {
+   "elnedun": "Elnedun rapace de steppe",
+   "umeoutis": "Umeoutis broutard de montagne",
+   "orvi": "Orvi rôdeur de savane",
+   "muphene": "Muphéne rôdeur de prairie"
+  }
+ }
+}
