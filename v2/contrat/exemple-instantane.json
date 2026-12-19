@@ -1,0 +1,3892 @@
+{
+ "contrat": "orvane-v2/1.3",
+ "cycle": 2000,
+ "graine": 1,
+ "mode": "complet",
+ "lois": {
+  "annee": 12,
+  "cycle_s": 2630000,
+  "zone_km": 250,
+  "carte": "continent",
+  "carte_larg": 12,
+  "carte_haut": 22,
+  "part_terre": 0.75,
+  "latitude_sud": 15,
+  "latitude_nord": 70,
+  "chaines": "traversantes",
+  "feu_base": 0.15,
+  "feu_chaleur": 10,
+  "habitats": "riches",
+  "arbres": "aridite",
+  "altitude_m": 1500,
+  "constante_solaire": 1361,
+  "obliquite": 23.44,
+  "albedo_nuages": 0.18,
+  "part_surface": 0.5,
+  "olr_a": 203.3,
+  "olr_b": 2.09,
+  "effet_serre": 0,
+  "gradient_altitude": 0.0065,
+  "diffusion": 1,
+  "chaleur": "potentielle",
+  "toundra": "ete",
+  "neige": "sous_les_arbres",
+  "capacite_sol": 40000000,
+  "transport_planete": 2,
+  "temperature_planete": 14,
+  "capacite_eau": 4180,
+  "sous_pas": 4,
+  "ocean_t": 14,
+  "ocean": "latitudes",
+  "ocean_amplitude": 5,
+  "ocean_humidite": 0.85,
+  "mer": "zones",
+  "mer_melange": 50,
+  "mer_rappel": 15,
+  "mer_gel": -1.8,
+  "glace_conduction": 2,
+  "glace_pleine": 0.3,
+  "echange_ocean": 6,
+  "chaleur_latente": 2500000,
+  "chaleur_fusion": 334000,
+  "q_ref": 25,
+  "clausius": 0.064,
+  "saturation_pluie": 0.65,
+  "pluie_vitesse": 0.5,
+  "convection": 0.06,
+  "renouvellement_air": 0.7,
+  "sous_pas_air": 10,
+  "transport_chaleur": 3,
+  "evaporation": 3.5,
+  "infiltration": 0.5,
+  "ruissellement": 0.6,
+  "drainage": 0.05,
+  "fonte": 60,
+  "profondeur_sol": 1,
+  "vent_dominant": [
+   5,
+   0
+  ],
+  "vents": "latitudes",
+  "subsidence": 0.08,
+  "fronts": 0.08,
+  "brassage_vapeur": 0.1,
+  "brassage_cotes": true,
+  "vent_thermique": 0.25,
+  "erosion": 2e-7,
+  "karst": 0.000004,
+  "effondrement": 0.0002,
+  "creusement": 2e-8,
+  "galeries": 1e-7,
+  "envasement": 0.02,
+  "gravite": 9.8,
+  "muscle": 30,
+  "accroche": 22,
+  "chute": 4,
+  "durete_creusable": 0.6,
+  "rebond": 0.4,
+  "cout_plasticite": 0.1,
+  "cout_imitation": 0.03,
+  "coque": 0.08,
+  "son_air": 0.25,
+  "son_eau": 0.05,
+  "reflexion": 4,
+  "vitesse_son": 331,
+  "son_par_degre": 0.6,
+  "duree_cri": 0.0008,
+  "bruit_vent": 2e-7,
+  "bruit_eau": 1e-7,
+  "feuillage": 0.15,
+  "derive_vent": 0.3,
+  "lumiere_nuit": 0.01,
+  "temperature_corps": 38,
+  "confort": 20,
+  "chaleur_max": 32,
+  "deperdition": 0.013,
+  "coup_de_chaleur": 0.03,
+  "corps_eau": true,
+  "trainee": 0.4,
+  "nage_base": 0.15,
+  "nage_membrane": 0.85,
+  "nage_axe": 0.2,
+  "apnee": 6,
+  "poumons": 0.1,
+  "secheresse": 0.004,
+  "matieres": {
+   "roche": {
+    "densite": 2700,
+    "porosite": 0.05,
+    "frottement": 0.8,
+    "rugosite": 1,
+    "durete": 1,
+    "elasticite": 0.35,
+    "mollesse": 0,
+    "albedo": 0.3,
+    "echo": 0.9,
+    "erodabilite": 0.02
+   },
+   "sol": {
+    "densite": 1500,
+    "porosite": 0.4,
+    "frottement": 0.7,
+    "rugosite": 0.6,
+    "durete": 0.3,
+    "elasticite": 0.1,
+    "mollesse": 2,
+    "albedo": 0.2,
+    "echo": 0.3,
+    "erodabilite": 1
+   },
+   "sable": {
+    "densite": 1600,
+    "porosite": 0.3,
+    "frottement": 0.5,
+    "rugosite": 0.3,
+    "durete": 0.15,
+    "elasticite": 0.05,
+    "mollesse": 3,
+    "albedo": 0.35,
+    "echo": 0.2,
+    "erodabilite": 1.5
+   },
+   "vase": {
+    "densite": 1300,
+    "porosite": 0.6,
+    "frottement": 0.3,
+    "rugosite": 0.2,
+    "durete": 0.1,
+    "elasticite": 0.02,
+    "mollesse": 4,
+    "albedo": 0.12,
+    "echo": 0.15,
+    "erodabilite": 0.5
+   },
+   "ecorce": {
+    "densite": 600,
+    "porosite": 0.3,
+    "frottement": 0.8,
+    "rugosite": 0.9,
+    "durete": 0.5,
+    "elasticite": 0.2,
+    "mollesse": 1,
+    "albedo": 0.15,
+    "echo": 0.5,
+    "erodabilite": 0
+   },
+   "eau": {
+    "densite": 1000,
+    "porosite": 1,
+    "frottement": 0.05,
+    "rugosite": 0,
+    "durete": 0,
+    "elasticite": 0,
+    "mollesse": 6,
+    "albedo": 0.08,
+    "echo": 0.6,
+    "erodabilite": 0
+   },
+   "neige": {
+    "densite": 300,
+    "porosite": 0.8,
+    "frottement": 0.2,
+    "rugosite": 0.2,
+    "durete": 0.05,
+    "elasticite": 0.02,
+    "mollesse": 3,
+    "albedo": 0.7,
+    "echo": 0.1,
+    "erodabilite": 0
+   },
+   "glace": {
+    "densite": 917,
+    "porosite": 0,
+    "frottement": 0.05,
+    "rugosite": 0.1,
+    "durete": 0.9,
+    "elasticite": 0.15,
+    "mollesse": 0,
+    "albedo": 0.6,
+    "echo": 0.8,
+    "erodabilite": 0
+   },
+   "feuillage": {
+    "albedo": 0.15
+   }
+  }
+ },
+ "carte": {
+  "larg": 12,
+  "haut": 22,
+  "mois": 7,
+  "mer": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    4,
+    0
+   ],
+   [
+    5,
+    0
+   ],
+   [
+    6,
+    0
+   ],
+   [
+    7,
+    0
+   ],
+   [
+    8,
+    0
+   ],
+   [
+    9,
+    0
+   ],
+   [
+    10,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    5,
+    1
+   ],
+   [
+    6,
+    1
+   ],
+   [
+    7,
+    1
+   ],
+   [
+    11,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    11,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    11,
+    3
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    11,
+    4
+   ],
+   [
+    0,
+    5
+   ],
+   [
+    0,
+    6
+   ],
+   [
+    0,
+    7
+   ],
+   [
+    0,
+    8
+   ],
+   [
+    8,
+    8
+   ],
+   [
+    9,
+    8
+   ],
+   [
+    10,
+    8
+   ],
+   [
+    11,
+    8
+   ],
+   [
+    0,
+    9
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    11,
+    9
+   ],
+   [
+    0,
+    10
+   ],
+   [
+    8,
+    10
+   ],
+   [
+    11,
+    10
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    8,
+    11
+   ],
+   [
+    9,
+    11
+   ],
+   [
+    10,
+    11
+   ],
+   [
+    11,
+    11
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    11,
+    12
+   ],
+   [
+    0,
+    13
+   ],
+   [
+    11,
+    13
+   ],
+   [
+    0,
+    14
+   ],
+   [
+    11,
+    14
+   ],
+   [
+    0,
+    15
+   ],
+   [
+    11,
+    15
+   ],
+   [
+    0,
+    16
+   ],
+   [
+    11,
+    16
+   ],
+   [
+    0,
+    17
+   ],
+   [
+    0,
+    18
+   ],
+   [
+    1,
+    18
+   ],
+   [
+    0,
+    19
+   ],
+   [
+    0,
+    20
+   ],
+   [
+    1,
+    20
+   ],
+   [
+    2,
+    20
+   ],
+   [
+    3,
+    20
+   ],
+   [
+    4,
+    20
+   ],
+   [
+    5,
+    20
+   ],
+   [
+    11,
+    20
+   ],
+   [
+    0,
+    21
+   ],
+   [
+    1,
+    21
+   ],
+   [
+    2,
+    21
+   ],
+   [
+    3,
+    21
+   ],
+   [
+    4,
+    21
+   ],
+   [
+    5,
+    21
+   ],
+   [
+    6,
+    21
+   ],
+   [
+    7,
+    21
+   ],
+   [
+    8,
+    21
+   ],
+   [
+    9,
+    21
+   ],
+   [
+    10,
+    21
+   ],
+   [
+    11,
+    21
+   ]
+  ],
+  "zones": [
+   {
+    "id": 0,
+    "x": 11,
+    "y": 0,
+    "habitat": "foret",
+    "latitude": 15,
+    "altitude_m": 393,
+    "temperature": 26.7,
+    "temperature_annuelle": 24.7,
+    "pluie_mm": 93.3,
+    "pluie_annuelle_mm": 1141,
+    "eau_sol": 0.26,
+    "eau_surface_mm": 33,
+    "neige_mm": 0,
+    "humidite_air_mm": 36.8,
+    "vent": [
+     -3.9,
+     0
+    ],
+    "pression": -5.1,
+    "debit_mm": 19,
+    "courant": 0.1,
+    "insolation": 454,
+    "photoperiode": 12.7,
+    "lumiere": 0.403,
+    "albedo": 0.152,
+    "couvert": 0.916,
+    "cavites": 0.002,
+    "retenue": 0,
+    "matiere": {
+     "roche": 0,
+     "sol": 0.875,
+     "sable": 0.009,
+     "vase": 0.116
+    },
+    "plantes_t": 14368635.2,
+    "pousses_t": 194973.4,
+    "insectes_t": 0,
+    "defense": 0,
+    "broutee": 0,
+    "azote_kg_km2": 2209.1,
+    "pousse_sol": 0.442
+   },
+   {
+    "id": 1,
+    "x": 1,
+    "y": 1,
+    "habitat": "foret",
+    "latitude": 17.6,
+    "altitude_m": 282,
+    "temperature": 29.1,
+    "temperature_annuelle": 26.3,
+    "pluie_mm": 108.3,
+    "pluie_annuelle_mm": 1152,
+    "eau_sol": 0.22,
+    "eau_surface_mm": 23,
+    "neige_mm": 0,
+    "humidite_air_mm": 43.7,
+    "vent": [
+     -3.8,
+     -0.2
+    ],
+    "pression": -5.9,
+    "debit_mm": 35,
+    "courant": 0.23,
+    "insolation": 459,
+    "photoperiode": 12.8,
+    "lumiere": 0.344,
+    "albedo": 0.15,
+    "couvert": 1,
+    "cavites": 0.012,
+    "retenue": 0,
+    "matiere": {
+     "roche": 0,
+     "sol": 0.745,
+     "sable": 0.198,
+     "vase": 0.056
+    },
+    "plantes_t": 6551956.3,
+    "pousses_t": 120801.1,
+    "insectes_t": 0,
+    "defense": 0.008,
+    "broutee": 0.0012,
+    "azote_kg_km2": 1096.8,
+    "pousse_sol": 0.247
+   }
+  ],
+  "bilans": {
+   "ecart": {
+    "energie": 7.825521612488403e-16,
+    "eau": 1.1313595742700554e-15,
+    "matiere": 6.233786100826808e-16
+   },
+   "pire_ecart": {
+    "energie": 6.696066412525305e-12,
+    "eau": 1.924971086741331e-15,
+    "matiere": 2.4051731778665906e-15
+   }
+  },
+  "mers": [
+   {
+    "id": 0,
+    "x": 0,
+    "y": 0,
+    "habitat": "large",
+    "temperature": 26.4,
+    "temperature_annuelle": 26.1,
+    "glace": 0,
+    "profondeur_m": 1500
+   },
+   {
+    "id": 1,
+    "x": 1,
+    "y": 0,
+    "habitat": "recif",
+    "temperature": 27.4,
+    "temperature_annuelle": 26.8,
+    "glace": 0,
+    "profondeur_m": 120
+   }
+  ],
+  "eaux": [
+   {
+    "zone": 0,
+    "habitat": "lac",
+    "surface_km2": 720
+   },
+   {
+    "zone": 1,
+    "habitat": "lac",
+    "surface_km2": 437
+   }
+  ]
+ },
+ "conditions": {
+  "prairie": {
+   "habitat": "prairie",
+   "temperature": 10.96,
+   "lumiere": 0.5,
+   "couvert": 0.474,
+   "vent": 3.18,
+   "vitesse_son": 337.6,
+   "sol": {
+    "densite": 1434.065,
+    "porosite": 0.419,
+    "frottement": 0.638,
+    "rugosite": 0.534,
+    "durete": 0.264,
+    "elasticite": 0.088,
+    "mollesse": 2.223,
+    "albedo": 0.242,
+    "echo": 0.273,
+    "erodabilite": 0.977,
+    "humide": 0.251,
+    "frottement_effectif": 0.574
+   },
+   "paroi": null,
+   "eau": null,
+   "activite_insectes": 0.798
+  },
+  "foret": {
+   "habitat": "foret",
+   "temperature": 15.36,
+   "lumiere": 0.306,
+   "couvert": 0.903,
+   "vent": 1.62,
+   "vitesse_son": 340.2,
+   "sol": {
+    "densite": 1533.98,
+    "porosite": 0.385,
+    "frottement": 0.606,
+    "rugosite": 0.491,
+    "durete": 0.263,
+    "elasticite": 0.087,
+    "mollesse": 2.393,
+    "albedo": 0.245,
+    "echo": 0.278,
+    "erodabilite": 1.038,
+    "humide": 0.52,
+    "frottement_effectif": 0.48
+   },
+   "paroi": {
+    "matiere": "ecorce",
+    "rugosite": 0.9,
+    "echo": 0.5,
+    "humide": 0.26,
+    "adherence": 0.783
+   },
+   "eau": null,
+   "activite_insectes": 1.018
+  },
+  "taiga": {
+   "habitat": "taiga",
+   "temperature": 1.77,
+   "lumiere": 0.259,
+   "couvert": 0.894,
+   "vent": 1.67,
+   "vitesse_son": 332.1,
+   "sol": {
+    "densite": 1418.824,
+    "porosite": 0.421,
+    "frottement": 0.595,
+    "rugosite": 0.494,
+    "durete": 0.255,
+    "elasticite": 0.085,
+    "mollesse": 2.333,
+    "albedo": 0.279,
+    "echo": 0.269,
+    "erodabilite": 0.946,
+    "humide": 0.438,
+    "frottement_effectif": 0.491
+   },
+   "paroi": {
+    "matiere": "ecorce",
+    "rugosite": 0.9,
+    "echo": 0.5,
+    "humide": 0.219,
+    "adherence": 0.801
+   },
+   "eau": null,
+   "activite_insectes": 0.339
+  },
+  "jungle": {
+   "habitat": "jungle",
+   "temperature": 26,
+   "lumiere": 0.15,
+   "couvert": 0.9,
+   "vent": 0.37,
+   "vitesse_son": 346.6,
+   "sol": {
+    "densite": 1500,
+    "porosite": 0.4,
+    "frottement": 0.7,
+    "rugosite": 0.6,
+    "durete": 0.3,
+    "elasticite": 0.1,
+    "mollesse": 2,
+    "albedo": 0.2,
+    "echo": 0.3,
+    "erodabilite": 1,
+    "humide": 0.85,
+    "frottement_effectif": 0.462
+   },
+   "paroi": {
+    "matiere": "ecorce",
+    "rugosite": 0.9,
+    "echo": 0.5,
+    "humide": 0.425,
+    "adherence": 0.709
+   },
+   "eau": null,
+   "activite_insectes": 1.2
+  },
+  "savane": {
+   "habitat": "savane",
+   "temperature": 23.22,
+   "lumiere": 0.763,
+   "couvert": 0.148,
+   "vent": 3,
+   "vitesse_son": 344.9,
+   "sol": {
+    "densite": 1548.714,
+    "porosite": 0.379,
+    "frottement": 0.635,
+    "rugosite": 0.523,
+    "durete": 0.278,
+    "elasticite": 0.092,
+    "mollesse": 2.278,
+    "albedo": 0.231,
+    "echo": 0.288,
+    "erodabilite": 1.046,
+    "humide": 0.242,
+    "frottement_effectif": 0.573
+   },
+   "paroi": null,
+   "eau": null,
+   "activite_insectes": 1.2
+  },
+  "steppe": {
+   "habitat": "steppe",
+   "temperature": 7.99,
+   "lumiere": 0.604,
+   "couvert": 0.177,
+   "vent": 4.38,
+   "vitesse_son": 335.8,
+   "sol": {
+    "densite": 1518.754,
+    "porosite": 0.392,
+    "frottement": 0.651,
+    "rugosite": 0.551,
+    "durete": 0.293,
+    "elasticite": 0.098,
+    "mollesse": 2.151,
+    "albedo": 0.234,
+    "echo": 0.299,
+    "erodabilite": 0.985,
+    "humide": 0.302,
+    "frottement_effectif": 0.572
+   },
+   "paroi": null,
+   "eau": null,
+   "activite_insectes": 0.649
+  },
+  "toundra": {
+   "habitat": "toundra",
+   "temperature": -6.56,
+   "lumiere": 0.556,
+   "couvert": 0.007,
+   "vent": 2.87,
+   "vitesse_son": 327.1,
+   "sol": {
+    "densite": 300,
+    "porosite": 0.8,
+    "frottement": 0.2,
+    "rugosite": 0.2,
+    "durete": 0.05,
+    "elasticite": 0.02,
+    "mollesse": 3,
+    "albedo": 0.7,
+    "echo": 0.1,
+    "erodabilite": 0,
+    "humide": 0.206,
+    "frottement_effectif": 0.184
+   },
+   "paroi": null,
+   "eau": null,
+   "activite_insectes": 0.2
+  },
+  "desert": {
+   "habitat": "desert",
+   "temperature": 17.59,
+   "lumiere": 0.786,
+   "couvert": 0,
+   "vent": 2.72,
+   "vitesse_son": 341.6,
+   "sol": {
+    "densite": 1801.897,
+    "porosite": 0.306,
+    "frottement": 0.697,
+    "rugosite": 0.659,
+    "durete": 0.452,
+    "elasticite": 0.155,
+    "mollesse": 1.648,
+    "albedo": 0.24,
+    "echo": 0.434,
+    "erodabilite": 0.81,
+    "humide": 0.049,
+    "frottement_effectif": 0.683
+   },
+   "paroi": null,
+   "eau": null,
+   "activite_insectes": 1.13
+  },
+  "desert-froid": {
+   "habitat": "desert-froid",
+   "temperature": -1.99,
+   "lumiere": 0.559,
+   "couvert": 0.124,
+   "vent": 4.17,
+   "vitesse_son": 329.8,
+   "sol": {
+    "densite": 1551.072,
+    "porosite": 0.378,
+    "frottement": 0.649,
+    "rugosite": 0.552,
+    "durete": 0.304,
+    "elasticite": 0.102,
+    "mollesse": 2.129,
+    "albedo": 0.242,
+    "echo": 0.309,
+    "erodabilite": 0.99,
+    "humide": 0.199,
+    "frottement_effectif": 0.598
+   },
+   "paroi": null,
+   "eau": null,
+   "activite_insectes": 0.2
+  },
+  "maquis": {
+   "habitat": "maquis",
+   "temperature": 14.43,
+   "lumiere": 0.567,
+   "couvert": 0.307,
+   "vent": 3.66,
+   "vitesse_son": 339.7,
+   "sol": {
+    "densite": 1538.786,
+    "porosite": 0.389,
+    "frottement": 0.658,
+    "rugosite": 0.556,
+    "durete": 0.294,
+    "elasticite": 0.098,
+    "mollesse": 2.162,
+    "albedo": 0.216,
+    "echo": 0.299,
+    "erodabilite": 0.997,
+    "humide": 0.322,
+    "frottement_effectif": 0.573
+   },
+   "paroi": null,
+   "eau": null,
+   "activite_insectes": 0.971
+  },
+  "lande": {
+   "habitat": "lande",
+   "temperature": 8,
+   "lumiere": 0.75,
+   "couvert": 0.15,
+   "vent": 6.27,
+   "vitesse_son": 335.8,
+   "sol": {
+    "densite": 1460,
+    "porosite": 0.44,
+    "frottement": 0.62,
+    "rugosite": 0.52,
+    "durete": 0.26,
+    "elasticite": 0.084,
+    "mollesse": 2.4,
+    "albedo": 0.184,
+    "echo": 0.27,
+    "erodabilite": 0.9,
+    "humide": 0.6,
+    "frottement_effectif": 0.471
+   },
+   "paroi": null,
+   "eau": null,
+   "activite_insectes": 0.65
+  },
+  "montagne": {
+   "habitat": "montagne",
+   "temperature": 3.14,
+   "lumiere": 0.618,
+   "couvert": 0.1,
+   "vent": 1.48,
+   "vitesse_son": 332.9,
+   "sol": {
+    "densite": 2663.773,
+    "porosite": 0.061,
+    "frottement": 0.791,
+    "rugosite": 0.988,
+    "durete": 0.986,
+    "elasticite": 0.345,
+    "mollesse": 0.045,
+    "albedo": 0.306,
+    "echo": 0.888,
+    "erodabilite": 0.02,
+    "humide": 0.241,
+    "frottement_effectif": 0.715
+   },
+   "paroi": {
+    "matiere": "roche",
+    "rugosite": 1,
+    "echo": 0.9,
+    "humide": 0.121,
+    "adherence": 0.94
+   },
+   "eau": null,
+   "activite_insectes": 0.407
+  },
+  "sommets": {
+   "habitat": "sommets",
+   "temperature": -2.92,
+   "lumiere": 0.696,
+   "couvert": 0.061,
+   "vent": 1.26,
+   "vitesse_son": 329.3,
+   "sol": {
+    "densite": 2459.76,
+    "porosite": 0.125,
+    "frottement": 0.74,
+    "rugosite": 0.92,
+    "durete": 0.905,
+    "elasticite": 0.317,
+    "mollesse": 0.3,
+    "albedo": 0.34,
+    "echo": 0.82,
+    "erodabilite": 0.018,
+    "humide": 0.293,
+    "frottement_effectif": 0.653
+   },
+   "paroi": {
+    "matiere": "roche",
+    "rugosite": 1,
+    "echo": 0.9,
+    "humide": 0.147,
+    "adherence": 0.927
+   },
+   "eau": null,
+   "activite_insectes": 0.2
+  },
+  "falaise": {
+   "habitat": "falaise",
+   "temperature": 10.63,
+   "lumiere": 0.623,
+   "couvert": 0.146,
+   "vent": 2.65,
+   "vitesse_son": 337.4,
+   "sol": {
+    "densite": 2576.711,
+    "porosite": 0.086,
+    "frottement": 0.782,
+    "rugosite": 0.954,
+    "durete": 0.929,
+    "elasticite": 0.325,
+    "mollesse": 0.217,
+    "albedo": 0.296,
+    "echo": 0.84,
+    "erodabilite": 0.108,
+    "humide": 0.222,
+    "frottement_effectif": 0.713
+   },
+   "paroi": {
+    "matiere": "roche",
+    "rugosite": 1,
+    "echo": 0.9,
+    "humide": 0.111,
+    "adherence": 0.944
+   },
+   "eau": null,
+   "activite_insectes": 0.781
+  },
+  "glacier": {
+   "habitat": "glacier",
+   "temperature": -16.77,
+   "lumiere": 0.537,
+   "couvert": 0,
+   "vent": 3.33,
+   "vitesse_son": 320.9,
+   "sol": {
+    "densite": 531.375,
+    "porosite": 0.5,
+    "frottement": 0.144,
+    "rugosite": 0.163,
+    "durete": 0.369,
+    "elasticite": 0.069,
+    "mollesse": 1.875,
+    "albedo": 0.663,
+    "echo": 0.362,
+    "erodabilite": 0,
+    "humide": 0.004,
+    "frottement_effectif": 0.144
+   },
+   "paroi": {
+    "matiere": "glace",
+    "rugosite": 0.1,
+    "echo": 0.8,
+    "humide": 0,
+    "adherence": 0.1
+   },
+   "eau": null,
+   "activite_insectes": 0.2
+  },
+  "grotte": {
+   "habitat": "grotte",
+   "temperature": -0.79,
+   "lumiere": 0.161,
+   "couvert": 0,
+   "vent": 0,
+   "vitesse_son": 330.5,
+   "sol": {
+    "densite": 300,
+    "porosite": 0.8,
+    "frottement": 0.2,
+    "rugosite": 0.2,
+    "durete": 0.05,
+    "elasticite": 0.02,
+    "mollesse": 3,
+    "albedo": 0.7,
+    "echo": 0.1,
+    "erodabilite": 0,
+    "humide": 0.273,
+    "frottement_effectif": 0.178
+   },
+   "paroi": {
+    "matiere": "roche",
+    "rugosite": 1,
+    "echo": 0.9,
+    "humide": 0.6,
+    "adherence": 0.7
+   },
+   "eau": null,
+   "activite_insectes": 0.21
+  },
+  "marais": {
+   "habitat": "marais",
+   "temperature": 9.61,
+   "lumiere": 0.481,
+   "couvert": 0.433,
+   "vent": 3.28,
+   "vitesse_son": 336.8,
+   "sol": {
+    "densite": 1464.287,
+    "porosite": 0.483,
+    "frottement": 0.386,
+    "rugosite": 0.278,
+    "durete": 0.171,
+    "elasticite": 0.049,
+    "mollesse": 3.461,
+    "albedo": 0.2,
+    "echo": 0.211,
+    "erodabilite": 0.743,
+    "humide": 1,
+    "frottement_effectif": 0.232
+   },
+   "paroi": null,
+   "eau": {
+    "profondeur": 1.5,
+    "courant": 0.111,
+    "echo": 0.6
+   },
+   "activite_insectes": 0.731
+  },
+  "mangrove": {
+   "habitat": "mangrove",
+   "temperature": 26.86,
+   "lumiere": 0.301,
+   "couvert": 1,
+   "vent": 1.17,
+   "vitesse_son": 347.1,
+   "sol": {
+    "densite": 1543.492,
+    "porosite": 0.377,
+    "frottement": 0.495,
+    "rugosite": 0.343,
+    "durete": 0.183,
+    "elasticite": 0.059,
+    "mollesse": 2.991,
+    "albedo": 0.273,
+    "echo": 0.222,
+    "erodabilite": 1.161,
+    "humide": 1,
+    "frottement_effectif": 0.297
+   },
+   "paroi": {
+    "matiere": "ecorce",
+    "rugosite": 0.9,
+    "echo": 0.5,
+    "humide": 0.5,
+    "adherence": 0.675
+   },
+   "eau": {
+    "profondeur": 0.174,
+    "courant": 0.181,
+    "echo": 0.6
+   },
+   "activite_insectes": 1.2
+  },
+  "cote": {
+   "habitat": "cote",
+   "temperature": 22.11,
+   "lumiere": 0.853,
+   "couvert": 0,
+   "vent": 3.21,
+   "vitesse_son": 344.3,
+   "sol": {
+    "densite": 1534.208,
+    "porosite": 0.366,
+    "frottement": 0.589,
+    "rugosite": 0.444,
+    "durete": 0.222,
+    "elasticite": 0.073,
+    "mollesse": 2.555,
+    "albedo": 0.263,
+    "echo": 0.247,
+    "erodabilite": 1.198,
+    "humide": 0.135,
+    "frottement_effectif": 0.557
+   },
+   "paroi": null,
+   "eau": {
+    "profondeur": 0.3,
+    "courant": 0.3,
+    "echo": 0.6
+   },
+   "activite_insectes": 1.2
+  },
+  "plaine": {
+   "habitat": "plaine",
+   "temperature": 12,
+   "lumiere": 0.8,
+   "couvert": 0.2,
+   "vent": 3.44,
+   "vitesse_son": 338.2,
+   "sol": {
+    "densite": 1500,
+    "porosite": 0.4,
+    "frottement": 0.7,
+    "rugosite": 0.6,
+    "durete": 0.3,
+    "elasticite": 0.1,
+    "mollesse": 2,
+    "albedo": 0.2,
+    "echo": 0.3,
+    "erodabilite": 1,
+    "humide": 0.3,
+    "frottement_effectif": 0.616
+   },
+   "paroi": null,
+   "eau": null,
+   "activite_insectes": 0.85
+  },
+  "lac": {
+   "habitat": "lac",
+   "temperature": 5.1,
+   "lumiere": 0.5,
+   "couvert": 0,
+   "vent": 3,
+   "vitesse_son": 338.2,
+   "sol": {
+    "densite": 1360,
+    "porosite": 0.54,
+    "frottement": 0.42,
+    "rugosite": 0.32,
+    "durete": 0.16,
+    "elasticite": 0.044,
+    "mollesse": 3.4,
+    "albedo": 0.144,
+    "echo": 0.195,
+    "erodabilite": 0.65,
+    "humide": 1,
+    "frottement_effectif": 0.252
+   },
+   "paroi": null,
+   "eau": {
+    "profondeur": 3,
+    "courant": 0.05,
+    "echo": 0.6,
+    "densite": 1000
+   },
+   "activite_insectes": 0.85
+  },
+  "riviere": {
+   "habitat": "riviere",
+   "temperature": 17,
+   "lumiere": 0.6,
+   "couvert": 0,
+   "vent": 3,
+   "vitesse_son": 337.6,
+   "sol": {
+    "densite": 1910,
+    "porosite": 0.245,
+    "frottement": 0.63,
+    "rugosite": 0.57,
+    "durete": 0.435,
+    "elasticite": 0.15,
+    "mollesse": 1.9,
+    "albedo": 0.305,
+    "echo": 0.43,
+    "erodabilite": 0.956,
+    "humide": 1,
+    "frottement_effectif": 0.378
+   },
+   "paroi": null,
+   "eau": {
+    "profondeur": 1.5,
+    "courant": 0.8,
+    "echo": 0.6,
+    "densite": 1000
+   },
+   "activite_insectes": 0.8
+  },
+  "torrent": {
+   "habitat": "torrent",
+   "temperature": 0.7,
+   "lumiere": 0.7,
+   "couvert": 0,
+   "vent": 5,
+   "vitesse_son": 334,
+   "sol": {
+    "densite": 2480,
+    "porosite": 0.1,
+    "frottement": 0.74,
+    "rugosite": 0.86,
+    "durete": 0.83,
+    "elasticite": 0.29,
+    "mollesse": 0.6,
+    "albedo": 0.31,
+    "echo": 0.76,
+    "erodabilite": 0.316,
+    "humide": 1,
+    "frottement_effectif": 0.444
+   },
+   "paroi": {
+    "matiere": "roche",
+    "rugosite": 1,
+    "echo": 0.9,
+    "humide": 0.5,
+    "adherence": 0.75
+   },
+   "eau": {
+    "profondeur": 0.8,
+    "courant": 2,
+    "echo": 0.6,
+    "densite": 1000
+   },
+   "activite_insectes": 0.5
+  },
+  "delta": {
+   "habitat": "delta",
+   "temperature": 18,
+   "lumiere": 0.45,
+   "couvert": 0,
+   "vent": 4,
+   "vitesse_son": 341.8,
+   "sol": {
+    "densite": 1360,
+    "porosite": 0.54,
+    "frottement": 0.34,
+    "rugosite": 0.22,
+    "durete": 0.11,
+    "elasticite": 0.026,
+    "mollesse": 3.8,
+    "albedo": 0.166,
+    "echo": 0.16,
+    "erodabilite": 0.7,
+    "humide": 1,
+    "frottement_effectif": 0.204
+   },
+   "paroi": null,
+   "eau": {
+    "profondeur": 1.5,
+    "courant": 0.3,
+    "echo": 0.6,
+    "densite": 1010
+   },
+   "activite_insectes": 1.15
+  },
+  "banquise": {
+   "habitat": "banquise",
+   "temperature": 0.26,
+   "lumiere": 0.2,
+   "couvert": 0,
+   "vent": 9,
+   "vitesse_son": 331.2,
+   "sol": {
+    "densite": 1930,
+    "porosite": 0.225,
+    "frottement": 0.59,
+    "rugosite": 0.51,
+    "durete": 0.405,
+    "elasticite": 0.14,
+    "mollesse": 2.1,
+    "albedo": 0.335,
+    "echo": 0.41,
+    "erodabilite": 1.056,
+    "humide": 1,
+    "frottement_effectif": 0.354
+   },
+   "paroi": null,
+   "eau": {
+    "profondeur": 4,
+    "courant": 0.1,
+    "echo": 0.6,
+    "densite": 1026,
+    "glace": 0.375
+   },
+   "activite_insectes": 0.263
+  },
+  "mer-froide": {
+   "habitat": "mer-froide",
+   "temperature": 2.98,
+   "lumiere": 0.45,
+   "couvert": 0,
+   "vent": 9,
+   "vitesse_son": 332.8,
+   "sol": {
+    "densite": 2040,
+    "porosite": 0.2,
+    "frottement": 0.62,
+    "rugosite": 0.58,
+    "durete": 0.49,
+    "elasticite": 0.17,
+    "mollesse": 1.8,
+    "albedo": 0.33,
+    "echo": 0.48,
+    "erodabilite": 0.908,
+    "humide": 1,
+    "frottement_effectif": 0.372
+   },
+   "paroi": null,
+   "eau": {
+    "profondeur": 4,
+    "courant": 0.3,
+    "echo": 0.6,
+    "densite": 1026,
+    "glace": 0.042
+   },
+   "activite_insectes": 0.399
+  },
+  "recif": {
+   "habitat": "recif",
+   "temperature": 25.83,
+   "lumiere": 0.7,
+   "couvert": 0,
+   "vent": 5,
+   "vitesse_son": 346.5,
+   "sol": {
+    "densite": 2260,
+    "porosite": 0.15,
+    "frottement": 0.68,
+    "rugosite": 0.72,
+    "durete": 0.66,
+    "elasticite": 0.23,
+    "mollesse": 1.2,
+    "albedo": 0.32,
+    "echo": 0.62,
+    "erodabilite": 0.612,
+    "humide": 1,
+    "frottement_effectif": 0.408
+   },
+   "paroi": {
+    "matiere": "roche",
+    "rugosite": 1,
+    "echo": 0.9,
+    "humide": 0.5,
+    "adherence": 0.75
+   },
+   "eau": {
+    "profondeur": 3,
+    "courant": 0.2,
+    "echo": 0.6,
+    "densite": 1025,
+    "glace": 0
+   },
+   "activite_insectes": 1.2
+  },
+  "plateau": {
+   "habitat": "plateau",
+   "temperature": 15.03,
+   "lumiere": 0.55,
+   "couvert": 0,
+   "vent": 7,
+   "vitesse_son": 340,
+   "sol": {
+    "densite": 1930,
+    "porosite": 0.225,
+    "frottement": 0.59,
+    "rugosite": 0.51,
+    "durete": 0.405,
+    "elasticite": 0.14,
+    "mollesse": 2.1,
+    "albedo": 0.335,
+    "echo": 0.41,
+    "erodabilite": 1.056,
+    "humide": 1,
+    "frottement_effectif": 0.354
+   },
+   "paroi": null,
+   "eau": {
+    "profondeur": 4,
+    "courant": 0.3,
+    "echo": 0.6,
+    "densite": 1025,
+    "glace": 0
+   },
+   "activite_insectes": 1.001
+  },
+  "large": {
+   "habitat": "large",
+   "temperature": 23.87,
+   "lumiere": 0.6,
+   "couvert": 0,
+   "vent": 8,
+   "vitesse_son": 345.3,
+   "sol": {
+    "densite": 1450,
+    "porosite": 0.45,
+    "frottement": 0.4,
+    "rugosite": 0.25,
+    "durete": 0.125,
+    "elasticite": 0.035,
+    "mollesse": 3.5,
+    "albedo": 0.235,
+    "echo": 0.175,
+    "erodabilite": 1,
+    "humide": 1,
+    "frottement_effectif": 0.24
+   },
+   "paroi": null,
+   "eau": {
+    "profondeur": 5,
+    "courant": 0.2,
+    "echo": 0.6,
+    "densite": 1025,
+    "glace": 0
+   },
+   "activite_insectes": 1.2
+  }
+ },
+ "lignees": [
+  {
+   "id": 2,
+   "nom": "Luqui",
+   "epithete": "brouteur des forêts",
+   "famille": "brouteur",
+   "parent": null,
+   "ne": 0,
+   "effectif": 195166113,
+   "biomasse_kg": 1332027580,
+   "habitats": {
+    "foret": 0.445,
+    "mangrove": 0.006,
+    "savane": 0.077,
+    "cote": 0.006,
+    "desert": 0.027,
+    "falaise": 0.056,
+    "grotte": 0,
+    "montagne": 0.016,
+    "sommets": 0,
+    "glacier": 0,
+    "marais": 0.078,
+    "maquis": 0.077,
+    "prairie": 0.009,
+    "steppe": 0.094,
+    "desert-froid": 0.057,
+    "taiga": 0.028,
+    "toundra": 0.022,
+    "lac": 0,
+    "torrent": 0,
+    "riviere": 0,
+    "recif": 0,
+    "mer-froide": 0
+   },
+   "zones": [
+    0,
+    662809
+   ],
+   "eaux": {
+    "douces": [
+     0,
+     0
+    ],
+    "mers": [
+     0,
+     0
+    ]
+   },
+   "variantes": [
+    {
+     "id": 2,
+     "part": 0.003
+    },
+    {
+     "id": 472,
+     "part": 0.094
+    },
+    {
+     "id": 528,
+     "part": 0.13
+    },
+    {
+     "id": 863,
+     "part": 0.209
+    },
+    {
+     "id": 1001,
+     "part": 0.058
+    },
+    {
+     "id": 1084,
+     "part": 0.001
+    },
+    {
+     "id": 1505,
+     "part": 0.012
+    },
+    {
+     "id": 2059,
+     "part": 0.07
+    },
+    {
+     "id": 14151,
+     "part": 0.185
+    },
+    {
+     "id": 14270,
+     "part": 0.236
+    },
+    {
+     "id": 30193,
+     "part": 0
+    },
+    {
+     "id": 30211,
+     "part": 0
+    },
+    {
+     "id": 30218,
+     "part": 0
+    },
+    {
+     "id": 30262,
+     "part": 0
+    },
+    {
+     "id": 30269,
+     "part": 0
+    },
+    {
+     "id": 30276,
+     "part": 0
+    },
+    {
+     "id": 30282,
+     "part": 0
+    },
+    {
+     "id": 30299,
+     "part": 0
+    },
+    {
+     "id": 30309,
+     "part": 0
+    },
+    {
+     "id": 30341,
+     "part": 0
+    }
+   ],
+   "capacites": {
+    "casse des noix en sautant dessus": 425,
+    "ouïe nocturne": 775
+   },
+   "comportements": {
+    "contre-emploi:bondir": 0,
+    "apprendre": 425,
+    "tradition": 425,
+    "contre-emploi:tradition": 500,
+    "porte": 1400,
+    "pres:paroi": 1500
+   },
+   "structures": {},
+   "dependances": {
+    "aveugle@jour": 425,
+    "aveugle@nuit": 575
+   },
+   "strategies": {
+    "seq:courir → bondir → courir": 425,
+    "seq:bondir → courir": 425,
+    "seq:attendre → courir": 550,
+    "seq:courir → attendre → courir": 550,
+    "seq:attendre → bondir → courir": 600,
+    "seq:bondir → attendre → courir": 1100,
+    "seq:courir → saisir": 1450
+   },
+   "fiches": [
+    {
+     "variante": 14270,
+     "lignee": 2,
+     "habitat": "foret",
+     "anatomie": {
+      "masse_kg": 6.0399,
+      "rayon_m": 0.146,
+      "appendices": [
+       {
+        "longueur": 0.7,
+        "muscle": 0.6,
+        "accroche": 0.02,
+        "membrane": 0.02
+       },
+       {
+        "longueur": 0.7,
+        "muscle": 0.6,
+        "accroche": 0.02,
+        "membrane": 0.02
+       },
+       {
+        "longueur": 0.7,
+        "muscle": 0.6,
+        "accroche": 0.02,
+        "membrane": 0.02
+       },
+       {
+        "longueur": 0.7,
+        "muscle": 0.6,
+        "accroche": 0.02,
+        "membrane": 0.02
+       }
+      ],
+      "carapace": 0.1,
+      "isolation": 0.5,
+      "yeux": 0.6,
+      "oreilles": 0.3,
+      "emetteur": {
+       "puissance": 0.371,
+       "frequence": 0.2
+      },
+      "force_N": 124.77,
+      "accroche_N": 2.04,
+      "tenir_N": 33.24,
+      "poids_N": 59.19,
+      "vitesse_max": 1.39,
+      "digestion": {
+       "plantes": 0.7,
+       "chair": 0.27
+      },
+      "metabolisme": 0.5,
+      "fecondite": 0.45,
+      "sexe": 1,
+      "detox": 0,
+      "toxine": 0,
+      "contraste": 1,
+      "panse": 0.032,
+      "reserve": 0,
+      "neurones": 10,
+      "plasticite": 0.005,
+      "apprendre": {
+       "apprentissage": 0.1,
+       "exploration": 0.5,
+       "imitation": 0.19,
+       "appetit": 0.61,
+       "douleur": 0.5,
+       "paresse": 0.2
+      },
+      "plan": {
+       "segments": 2,
+       "regulateurs": 2,
+       "metamorphose": 0.0006
+      },
+      "graphe": {
+       "adulte": {
+        "stade": "adulte",
+        "longueur_m": 0.383,
+        "segments": 2,
+        "noeuds": [
+         {
+          "id": 0,
+          "type": "segment",
+          "parent": null,
+          "position": 0,
+          "longueur_m": 0.1916,
+          "rayon_m": 0.0575,
+          "masse_kg": 2.29503,
+          "tissus": {
+           "plaque": 0.1,
+           "cavite": 0.06
+          },
+          "capteurs": {
+           "lumiere": 0.6,
+           "son": 0.3
+          }
+         },
+         {
+          "id": 1,
+          "type": "membre",
+          "parent": 0,
+          "cote": "gauche",
+          "longueur_m": 0.2682,
+          "rayon_m": 0.0201,
+          "masse_kg": 0.37243,
+          "tissus": {
+           "muscle": 0.6,
+           "accroche": 0.02,
+           "membrane": 0.02,
+           "plaque": 0.05
+          }
+         },
+         {
+          "id": 2,
+          "type": "membre",
+          "parent": 0,
+          "cote": "droite",
+          "longueur_m": 0.2682,
+          "rayon_m": 0.0201,
+          "masse_kg": 0.37243,
+          "tissus": {
+           "muscle": 0.6,
+           "accroche": 0.02,
+           "membrane": 0.02,
+           "plaque": 0.05
+          }
+         },
+         {
+          "id": 3,
+          "type": "segment",
+          "parent": 0,
+          "position": 1,
+          "longueur_m": 0.1916,
+          "rayon_m": 0.0575,
+          "masse_kg": 2.25518,
+          "tissus": {
+           "plaque": 0.1
+          }
+         },
+         {
+          "id": 4,
+          "type": "membre",
+          "parent": 3,
+          "cote": "gauche",
+          "longueur_m": 0.2682,
+          "rayon_m": 0.0201,
+          "masse_kg": 0.37243,
+          "tissus": {
+           "muscle": 0.6,
+           "accroche": 0.02,
+           "membrane": 0.02,
+           "plaque": 0.05
+          }
+         },
+         {
+          "id": 5,
+          "type": "membre",
+          "parent": 3,
+          "cote": "droite",
+          "longueur_m": 0.2682,
+          "rayon_m": 0.0201,
+          "masse_kg": 0.37243,
+          "tissus": {
+           "muscle": 0.6,
+           "accroche": 0.02,
+           "membrane": 0.02,
+           "plaque": 0.05
+          }
+         }
+        ],
+        "articulations": [
+         {
+          "de": 0,
+          "a": 1,
+          "type": "rotule",
+          "ddl": 2
+         },
+         {
+          "de": 0,
+          "a": 2,
+          "type": "rotule",
+          "ddl": 2
+         },
+         {
+          "de": 0,
+          "a": 3,
+          "type": "souple",
+          "ddl": 2
+         },
+         {
+          "de": 3,
+          "a": 4,
+          "type": "rotule",
+          "ddl": 2
+         },
+         {
+          "de": 3,
+          "a": 5,
+          "type": "rotule",
+          "ddl": 2
+         }
+        ]
+       },
+       "jeune": {
+        "stade": "jeune",
+        "longueur_m": 0.192,
+        "segments": 2,
+        "noeuds": [
+         {
+          "id": 0,
+          "type": "segment",
+          "parent": null,
+          "position": 0,
+          "longueur_m": 0.0958,
+          "rayon_m": 0.0287,
+          "masse_kg": 0.2869,
+          "tissus": {
+           "plaque": 0.1,
+           "cavite": 0.06
+          },
+          "capteurs": {
+           "lumiere": 0.6,
+           "son": 0.3
+          }
+         },
+         {
+          "id": 1,
+          "type": "membre",
+          "parent": 0,
+          "cote": "gauche",
+          "longueur_m": 0.1341,
+          "rayon_m": 0.0101,
+          "masse_kg": 0.04655,
+          "tissus": {
+           "muscle": 0.6,
+           "accroche": 0.02,
+           "membrane": 0.02,
+           "plaque": 0.05
+          }
+         },
+         {
+          "id": 2,
+          "type": "membre",
+          "parent": 0,
+          "cote": "droite",
+          "longueur_m": 0.1341,
+          "rayon_m": 0.0101,
+          "masse_kg": 0.04655,
+          "tissus": {
+           "muscle": 0.6,
+           "accroche": 0.02,
+           "membrane": 0.02,
+           "plaque": 0.05
+          }
+         },
+         {
+          "id": 3,
+          "type": "segment",
+          "parent": 0,
+          "position": 1,
+          "longueur_m": 0.0958,
+          "rayon_m": 0.0287,
+          "masse_kg": 0.28192,
+          "tissus": {
+           "plaque": 0.1
+          }
+         },
+         {
+          "id": 4,
+          "type": "membre",
+          "parent": 3,
+          "cote": "gauche",
+          "longueur_m": 0.1341,
+          "rayon_m": 0.0101,
+          "masse_kg": 0.04655,
+          "tissus": {
+           "muscle": 0.6,
+           "accroche": 0.02,
+           "membrane": 0.02,
+           "plaque": 0.05
+          }
+         },
+         {
+          "id": 5,
+          "type": "membre",
+          "parent": 3,
+          "cote": "droite",
+          "longueur_m": 0.1341,
+          "rayon_m": 0.0101,
+          "masse_kg": 0.04655,
+          "tissus": {
+           "muscle": 0.6,
+           "accroche": 0.02,
+           "membrane": 0.02,
+           "plaque": 0.05
+          }
+         }
+        ],
+        "articulations": [
+         {
+          "de": 0,
+          "a": 1,
+          "type": "rotule",
+          "ddl": 2
+         },
+         {
+          "de": 0,
+          "a": 2,
+          "type": "rotule",
+          "ddl": 2
+         },
+         {
+          "de": 0,
+          "a": 3,
+          "type": "souple",
+          "ddl": 2
+         },
+         {
+          "de": 3,
+          "a": 4,
+          "type": "rotule",
+          "ddl": 2
+         },
+         {
+          "de": 3,
+          "a": 5,
+          "type": "rotule",
+          "ddl": 2
+         }
+        ]
+       }
+      }
+     },
+     "regime": {
+      "plantes": 0.999,
+      "insectes": 0.001,
+      "proies": 0
+     },
+     "regime_principal": "plantes",
+     "comportement": {
+      "sol": 0.99,
+      "paroi": 0,
+      "air": 0.01,
+      "enfoui": 0,
+      "haut": 0,
+      "emission": 0,
+      "puissance": 0,
+      "emissionImmobile": 0,
+      "prises": 23,
+      "prisesEmettant": 0,
+      "prisesImmobiles": 3,
+      "prisesParoi": 0,
+      "danger": 0.405,
+      "enfouiDanger": 0,
+      "sauts": 0.056,
+      "vitesse": 0.411,
+      "bordEau": 0,
+      "piedParoi": 0.539,
+      "demiTours": 38.557,
+      "salves": 0,
+      "tient": 0,
+      "tientPierre": 0,
+      "amandes": 0,
+      "casses": {
+       "chute": 0,
+       "pierre": 0,
+       "corps": 0
+      }
+     },
+     "capacites": [],
+     "comportements": [
+      {
+       "motif": "se tient près d'un repère",
+       "cle": "pres:paroi",
+       "repere": "au pied de la paroi",
+       "mesure": {
+        "part": 0.539,
+        "ancetre": 0.336
+       },
+       "preuve": "54 % du temps au pied de la paroi, contre 34 % pour l'ancêtre",
+       "replique": false
+      }
+     ],
+     "epithete": "brouteur des forêts",
+     "signature": [],
+     "strategies": [
+      {
+       "cle": "seq:attendre → courir",
+       "actes": "attendre → courir",
+       "longueur": 2,
+       "fois": 10,
+       "avant_prise": 5,
+       "rapport": 2.83,
+       "ancetre": 1.11,
+       "nouvelle": true,
+       "preuve": "« attendre → courir » finit 5 fois sur 10 là où elle prend quelque chose : 2.8 fois plus souvent que le hasard ; chez l'ancêtre, 1.1 fois",
+       "replique": true
+      }
+     ],
+     "arbre": {
+      "feuilles": [
+       {
+        "si": "dans le noir, sans danger en vue, ce qui l'attire : nulle part, en haut, à gauche ou en bas",
+        "part": 0.262,
+        "fait": "va à droite",
+        "gestes": [
+         0.29,
+         0.02,
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "si": "à la lumière, sans danger en vue, ce qui l'attire : nulle part, à gauche ou en bas",
+        "part": 0.169,
+        "fait": "va à droite",
+        "gestes": [
+         0.76,
+         -0.1,
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "si": "à la lumière, un danger en vue, ce qui l'attire : nulle part, à gauche ou en bas",
+        "part": 0.161,
+        "fait": "va à droite",
+        "gestes": [
+         0.97,
+         0.11,
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "si": "à la lumière, sans danger en vue, ce qui l'attire en haut",
+        "part": 0.156,
+        "fait": "va à droite",
+        "gestes": [
+         0.82,
+         -0.02,
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "si": "à la lumière, un danger en vue, ce qui l'attire en haut",
+        "part": 0.12,
+        "fait": "va à droite",
+        "gestes": [
+         1,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "si": "ce qui l'attire à droite",
+        "part": 0.059,
+        "fait": "va à gauche, pousse vers le haut",
+        "gestes": [
+         -0.68,
+         0.28,
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "si": "dans le noir, un danger en vue, ce qui l'attire à gauche",
+        "part": 0.051,
+        "fait": "va à droite",
+        "gestes": [
+         0.9,
+         0.21,
+         0,
+         0,
+         0,
+         0.02
+        ]
+       },
+       {
+        "si": "dans le noir, un danger en vue, ce qui l'attire : nulle part, en haut ou en bas",
+        "part": 0.022,
+        "fait": "va à droite",
+        "gestes": [
+         0.95,
+         0.1,
+         0,
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "explique": 0.961,
+      "fidelite": {
+       "gain_arbre": 0.0714,
+       "ratio": 0.85,
+       "ratio_table": 0.81,
+       "risque_arbre": 0.128
+      }
+     },
+     "replication": {
+      "pretentions": 2,
+      "repliquees": 1,
+      "scenarios": 8
+     },
+     "structures": [],
+     "stades": {
+      "metamorphose": 0.0006,
+      "jeune": {
+       "masse_kg": 0.755,
+       "membres": 4
+      },
+      "diete_jeune": {
+       "feuilles": 0.532,
+       "graines": 0.228,
+       "fruits": 0.228,
+       "insectes": 0.012
+      }
+     },
+     "regles": {
+      "situations": "contact(sol,paroi,air,enfoui) × sombre × danger × attrait(aucune,droite,haut,gauche,bas) × tient",
+      "gestes": [
+       "force_x",
+       "force_y",
+       "accroche",
+       "emission",
+       "creuser",
+       "saisir"
+      ],
+      "table": {
+       "4": [
+        0.82,
+        -0.02,
+        0,
+        0,
+        0,
+        0
+       ],
+       "6": [
+        0.76,
+        -0.1,
+        0,
+        0,
+        0,
+        0
+       ],
+       "12": [
+        -0.62,
+        0.37,
+        0,
+        0,
+        0,
+        0
+       ],
+       "14": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "16": [
+        0.97,
+        0.11,
+        0,
+        0,
+        0,
+        0
+       ],
+       "20": [
+        0.18,
+        0.05,
+        0,
+        0,
+        0,
+        0
+       ],
+       "22": [
+        -0.07,
+        0.23,
+        0,
+        0,
+        0,
+        0
+       ],
+       "26": [
+        0.32,
+        0.01,
+        0,
+        0,
+        0,
+        0
+       ],
+       "30": [
+        1,
+        0.01,
+        0,
+        0,
+        0,
+        0
+       ],
+       "32": [
+        -0.87,
+        0.28,
+        0,
+        0,
+        0,
+        0
+       ],
+       "34": [
+        0.83,
+        0.31,
+        0,
+        0,
+        0,
+        0
+       ],
+       "36": [
+        0.9,
+        0.21,
+        0,
+        0,
+        0,
+        0.02
+       ],
+       "92": [
+        -0.8,
+        0.18,
+        0,
+        0,
+        0,
+        0
+       ],
+       "112": [
+        -0.99,
+        0.06,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      "defaut": [
+       0.64,
+       0.03,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "fidelite": {
+      "gain_cerveau": 0.0843,
+      "gain_regles": 0.0684,
+      "ratio": 0.81,
+      "risque_cerveau": 0.144,
+      "risque_regles": 0.124
+     },
+     "approximations": [],
+     "apprentissage": {
+      "appris": 0.024,
+      "imite": true,
+      "gain": {
+       "adulte": 0.0843,
+       "naive": 0.1359,
+       "sans_tradition": 0.0989
+      },
+      "part_apprise": -0.61,
+      "part_transmise": -0.17
+     },
+     "changements": [],
+     "phrase": "Brouteur des forêts de 6 kg, 4 membres sur 2 segments. Elle enchaîne « attendre → courir » avant de prendre.",
+     "part": 0.236,
+     "effectif": 45986276
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "nom": "Testes",
+   "epithete": "brouteur",
+   "famille": "brouteur-eau",
+   "parent": null,
+   "ne": 0,
+   "effectif": 424876558,
+   "biomasse_kg": 213485215,
+   "habitats": {
+    "lac": 0.03,
+    "riviere": 0,
+    "torrent": 0,
+    "large": 0.074,
+    "recif": 0.475,
+    "plateau": 0.42,
+    "mer-froide": 0,
+    "banquise": 0
+   },
+   "zones": [
+    0,
+    0
+   ],
+   "eaux": {
+    "douces": [
+     78074,
+     68569
+    ],
+    "mers": [
+     6771936,
+     11306478
+    ]
+   },
+   "variantes": [
+    {
+     "id": 4,
+     "part": 0.052
+    },
+    {
+     "id": 31,
+     "part": 0.024
+    },
+    {
+     "id": 61,
+     "part": 0.313
+    },
+    {
+     "id": 678,
+     "part": 0.118
+    },
+    {
+     "id": 3429,
+     "part": 0.19
+    },
+    {
+     "id": 6050,
+     "part": 0.113
+    },
+    {
+     "id": 11639,
+     "part": 0.079
+    },
+    {
+     "id": 17274,
+     "part": 0.104
+    },
+    {
+     "id": 17825,
+     "part": 0.003
+    },
+    {
+     "id": 29720,
+     "part": 0.001
+    },
+    {
+     "id": 30157,
+     "part": 0
+    },
+    {
+     "id": 30165,
+     "part": 0
+    },
+    {
+     "id": 30195,
+     "part": 0
+    },
+    {
+     "id": 30202,
+     "part": 0
+    },
+    {
+     "id": 30213,
+     "part": 0
+    },
+    {
+     "id": 30220,
+     "part": 0
+    },
+    {
+     "id": 30263,
+     "part": 0
+    },
+    {
+     "id": 30283,
+     "part": 0.001
+    },
+    {
+     "id": 30325,
+     "part": 0
+    },
+    {
+     "id": 30343,
+     "part": 0
+    }
+   ],
+   "capacites": {},
+   "comportements": {
+    "loin:paroi": 75,
+    "contre-emploi:entendre": 125,
+    "contre-emploi:apprendre": 125,
+    "contre-emploi:tradition": 275,
+    "apprendre": 300,
+    "pres:paroi": 325,
+    "tradition": 500
+   },
+   "structures": {},
+   "dependances": {
+    "sansSaut@jour": 800
+   },
+   "strategies": {
+    "seq:bondir → courir → attendre": 150,
+    "seq:courir → bondir → courir": 425,
+    "seq:bondir → courir": 425,
+    "seq:attendre → courir → attendre": 425,
+    "seq:courir → attendre": 425,
+    "seq:bondir → attendre → courir": 1525
+   },
+   "fiches": [
+    {
+     "variante": 61,
+     "lignee": 4,
+     "habitat": "recif",
+     "anatomie": {
+      "masse_kg": 0.5222,
+      "rayon_m": 0.064,
+      "appendices": [
+       {
+        "longueur": 0.3,
+        "muscle": 0.55,
+        "accroche": 0,
+        "membrane": 0.7
+       },
+       {
+        "longueur": 0.3,
+        "muscle": 0.55,
+        "accroche": 0,
+        "membrane": 0.7
+       },
+       {
+        "longueur": 0.3,
+        "muscle": 0.55,
+        "accroche": 0,
+        "membrane": 0.7
+       },
+       {
+        "longueur": 0.3,
+        "muscle": 0.55,
+        "accroche": 0,
+        "membrane": 0.7
+       },
+       {
+        "longueur": 0.3,
+        "muscle": 0.55,
+        "accroche": 0,
+        "membrane": 0.7
+       },
+       {
+        "longueur": 0.3,
+        "muscle": 0.55,
+        "accroche": 0,
+        "membrane": 0.7
+       },
+       {
+        "longueur": 0.3,
+        "muscle": 0.55,
+        "accroche": 0,
+        "membrane": 0.7
+       },
+       {
+        "longueur": 0.3,
+        "muscle": 0.55,
+        "accroche": 0,
+        "membrane": 0.7
+       }
+      ],
+      "carapace": 0,
+      "isolation": 0.1,
+      "yeux": 0.6,
+      "oreilles": 0.2,
+      "emetteur": {
+       "puissance": 2.237,
+       "frequence": 0.3
+      },
+      "force_N": 29.68,
+      "accroche_N": 0,
+      "tenir_N": 7.42,
+      "poids_N": 5.12,
+      "vitesse_max": 0.68,
+      "digestion": {
+       "plantes": 0.7,
+       "chair": 0.26
+      },
+      "metabolisme": 0.51,
+      "fecondite": 0.6,
+      "sexe": 1,
+      "detox": 0.06,
+      "toxine": 0,
+      "contraste": 1,
+      "panse": 0,
+      "reserve": 0,
+      "neurones": 10,
+      "plasticite": 0,
+      "apprendre": {
+       "apprentissage": 0.1,
+       "exploration": 0.5,
+       "imitation": 0.2,
+       "appetit": 0.6,
+       "douleur": 0.5,
+       "paresse": 0.22
+      },
+      "plan": {
+       "segments": 4,
+       "regulateurs": 2,
+       "metamorphose": 0
+      },
+      "graphe": {
+       "adulte": {
+        "stade": "adulte",
+        "longueur_m": 0.173,
+        "segments": 4,
+        "noeuds": [
+         {
+          "id": 0,
+          "type": "segment",
+          "parent": null,
+          "position": 0,
+          "longueur_m": 0.0433,
+          "rayon_m": 0.0266,
+          "masse_kg": 0.1009,
+          "tissus": {
+           "plaque": 0
+          },
+          "capteurs": {
+           "lumiere": 0.3,
+           "son": 0.1
+          }
+         },
+         {
+          "id": 1,
+          "type": "membre",
+          "parent": 0,
+          "cote": "gauche",
+          "longueur_m": 0.052,
+          "rayon_m": 0.0093,
+          "masse_kg": 0.01483,
+          "tissus": {
+           "muscle": 0.55,
+           "accroche": 0,
+           "membrane": 0.7,
+           "plaque": 0
+          }
+         },
+         {
+          "id": 2,
+          "type": "membre",
+          "parent": 0,
+          "cote": "droite",
+          "longueur_m": 0.052,
+          "rayon_m": 0.0093,
+          "masse_kg": 0.01483,
+          "tissus": {
+           "muscle": 0.55,
+           "accroche": 0,
+           "membrane": 0.7,
+           "plaque": 0
+          }
+         },
+         {
+          "id": 3,
+          "type": "segment",
+          "parent": 0,
+          "position": 0.333,
+          "longueur_m": 0.0433,
+          "rayon_m": 0.0266,
+          "masse_kg": 0.1009,
+          "tissus": {
+           "plaque": 0
+          },
+          "capteurs": {
+           "lumiere": 0.26,
+           "son": 0.09
+          }
+         },
+         {
+          "id": 4,
+          "type": "membre",
+          "parent": 3,
+          "cote": "gauche",
+          "longueur_m": 0.052,
+          "rayon_m": 0.0093,
+          "masse_kg": 0.01483,
+          "tissus": {
+           "muscle": 0.55,
+           "accroche": 0,
+           "membrane": 0.7,
+           "plaque": 0
+          }
+         },
+         {
+          "id": 5,
+          "type": "membre",
+          "parent": 3,
+          "cote": "droite",
+          "longueur_m": 0.052,
+          "rayon_m": 0.0093,
+          "masse_kg": 0.01483,
+          "tissus": {
+           "muscle": 0.55,
+           "accroche": 0,
+           "membrane": 0.7,
+           "plaque": 0
+          }
+         },
+         {
+          "id": 6,
+          "type": "segment",
+          "parent": 3,
+          "position": 0.667,
+          "longueur_m": 0.0433,
+          "rayon_m": 0.0266,
+          "masse_kg": 0.1009,
+          "tissus": {
+           "plaque": 0
+          },
+          "capteurs": {
+           "lumiere": 0.04,
+           "son": 0.01
+          }
+         },
+         {
+          "id": 7,
+          "type": "membre",
+          "parent": 6,
+          "cote": "gauche",
+          "longueur_m": 0.052,
+          "rayon_m": 0.0093,
+          "masse_kg": 0.01483,
+          "tissus": {
+           "muscle": 0.55,
+           "accroche": 0,
+           "membrane": 0.7,
+           "plaque": 0
+          }
+         },
+         {
+          "id": 8,
+          "type": "membre",
+          "parent": 6,
+          "cote": "droite",
+          "longueur_m": 0.052,
+          "rayon_m": 0.0093,
+          "masse_kg": 0.01483,
+          "tissus": {
+           "muscle": 0.55,
+           "accroche": 0,
+           "membrane": 0.7,
+           "plaque": 0
+          }
+         },
+         {
+          "id": 9,
+          "type": "segment",
+          "parent": 6,
+          "position": 1,
+          "longueur_m": 0.0433,
+          "rayon_m": 0.0266,
+          "masse_kg": 0.1009,
+          "tissus": {
+           "plaque": 0
+          }
+         },
+         {
+          "id": 10,
+          "type": "membre",
+          "parent": 9,
+          "cote": "gauche",
+          "longueur_m": 0.052,
+          "rayon_m": 0.0093,
+          "masse_kg": 0.01483,
+          "tissus": {
+           "muscle": 0.55,
+           "accroche": 0,
+           "membrane": 0.7,
+           "plaque": 0
+          }
+         },
+         {
+          "id": 11,
+          "type": "membre",
+          "parent": 9,
+          "cote": "droite",
+          "longueur_m": 0.052,
+          "rayon_m": 0.0093,
+          "masse_kg": 0.01483,
+          "tissus": {
+           "muscle": 0.55,
+           "accroche": 0,
+           "membrane": 0.7,
+           "plaque": 0
+          }
+         }
+        ],
+        "articulations": [
+         {
+          "de": 0,
+          "a": 1,
+          "type": "rotule",
+          "ddl": 2
+         },
+         {
+          "de": 0,
+          "a": 2,
+          "type": "rotule",
+          "ddl": 2
+         },
+         {
+          "de": 0,
+          "a": 3,
+          "type": "souple",
+          "ddl": 2
+         },
+         {
+          "de": 3,
+          "a": 4,
+          "type": "rotule",
+          "ddl": 2
+         },
+         {
+          "de": 3,
+          "a": 5,
+          "type": "rotule",
+          "ddl": 2
+         },
+         {
+          "de": 3,
+          "a": 6,
+          "type": "souple",
+          "ddl": 2
+         },
+         {
+          "de": 6,
+          "a": 7,
+          "type": "rotule",
+          "ddl": 2
+         },
+         {
+          "de": 6,
+          "a": 8,
+          "type": "rotule",
+          "ddl": 2
+         },
+         {
+          "de": 6,
+          "a": 9,
+          "type": "souple",
+          "ddl": 2
+         },
+         {
+          "de": 9,
+          "a": 10,
+          "type": "rotule",
+          "ddl": 2
+         },
+         {
+          "de": 9,
+          "a": 11,
+          "type": "rotule",
+          "ddl": 2
+         }
+        ]
+       },
+       "jeune": {
+        "stade": "jeune",
+        "longueur_m": 0.087,
+        "segments": 4,
+        "noeuds": [
+         {
+          "id": 0,
+          "type": "segment",
+          "parent": null,
+          "position": 0,
+          "longueur_m": 0.0217,
+          "rayon_m": 0.0133,
+          "masse_kg": 0.01261,
+          "tissus": {
+           "plaque": 0
+          },
+          "capteurs": {
+           "lumiere": 0.3,
+           "son": 0.1
+          }
+         },
+         {
+          "id": 1,
+          "type": "membre",
+          "parent": 0,
+          "cote": "gauche",
+          "longueur_m": 0.026,
+          "rayon_m": 0.0046,
+          "masse_kg": 0.00185,
+          "tissus": {
+           "muscle": 0.55,
+           "accroche": 0,
+           "membrane": 0.7,
+           "plaque": 0
+          }
+         },
+         {
+          "id": 2,
+          "type": "membre",
+          "parent": 0,
+          "cote": "droite",
+          "longueur_m": 0.026,
+          "rayon_m": 0.0046,
+          "masse_kg": 0.00185,
+          "tissus": {
+           "muscle": 0.55,
+           "accroche": 0,
+           "membrane": 0.7,
+           "plaque": 0
+          }
+         },
+         {
+          "id": 3,
+          "type": "segment",
+          "parent": 0,
+          "position": 0.333,
+          "longueur_m": 0.0217,
+          "rayon_m": 0.0133,
+          "masse_kg": 0.01261,
+          "tissus": {
+           "plaque": 0
+          },
+          "capteurs": {
+           "lumiere": 0.26,
+           "son": 0.09
+          }
+         },
+         {
+          "id": 4,
+          "type": "membre",
+          "parent": 3,
+          "cote": "gauche",
+          "longueur_m": 0.026,
+          "rayon_m": 0.0046,
+          "masse_kg": 0.00185,
+          "tissus": {
+           "muscle": 0.55,
+           "accroche": 0,
+           "membrane": 0.7,
+           "plaque": 0
+          }
+         },
+         {
+          "id": 5,
+          "type": "membre",
+          "parent": 3,
+          "cote": "droite",
+          "longueur_m": 0.026,
+          "rayon_m": 0.0046,
+          "masse_kg": 0.00185,
+          "tissus": {
+           "muscle": 0.55,
+           "accroche": 0,
+           "membrane": 0.7,
+           "plaque": 0
+          }
+         },
+         {
+          "id": 6,
+          "type": "segment",
+          "parent": 3,
+          "position": 0.667,
+          "longueur_m": 0.0217,
+          "rayon_m": 0.0133,
+          "masse_kg": 0.01261,
+          "tissus": {
+           "plaque": 0
+          },
+          "capteurs": {
+           "lumiere": 0.04,
+           "son": 0.01
+          }
+         },
+         {
+          "id": 7,
+          "type": "membre",
+          "parent": 6,
+          "cote": "gauche",
+          "longueur_m": 0.026,
+          "rayon_m": 0.0046,
+          "masse_kg": 0.00185,
+          "tissus": {
+           "muscle": 0.55,
+           "accroche": 0,
+           "membrane": 0.7,
+           "plaque": 0
+          }
+         },
+         {
+          "id": 8,
+          "type": "membre",
+          "parent": 6,
+          "cote": "droite",
+          "longueur_m": 0.026,
+          "rayon_m": 0.0046,
+          "masse_kg": 0.00185,
+          "tissus": {
+           "muscle": 0.55,
+           "accroche": 0,
+           "membrane": 0.7,
+           "plaque": 0
+          }
+         },
+         {
+          "id": 9,
+          "type": "segment",
+          "parent": 6,
+          "position": 1,
+          "longueur_m": 0.0217,
+          "rayon_m": 0.0133,
+          "masse_kg": 0.01261,
+          "tissus": {
+           "plaque": 0
+          }
+         },
+         {
+          "id": 10,
+          "type": "membre",
+          "parent": 9,
+          "cote": "gauche",
+          "longueur_m": 0.026,
+          "rayon_m": 0.0046,
+          "masse_kg": 0.00185,
+          "tissus": {
+           "muscle": 0.55,
+           "accroche": 0,
+           "membrane": 0.7,
+           "plaque": 0
+          }
+         },
+         {
+          "id": 11,
+          "type": "membre",
+          "parent": 9,
+          "cote": "droite",
+          "longueur_m": 0.026,
+          "rayon_m": 0.0046,
+          "masse_kg": 0.00185,
+          "tissus": {
+           "muscle": 0.55,
+           "accroche": 0,
+           "membrane": 0.7,
+           "plaque": 0
+          }
+         }
+        ],
+        "articulations": [
+         {
+          "de": 0,
+          "a": 1,
+          "type": "rotule",
+          "ddl": 2
+         },
+         {
+          "de": 0,
+          "a": 2,
+          "type": "rotule",
+          "ddl": 2
+         },
+         {
+          "de": 0,
+          "a": 3,
+          "type": "souple",
+          "ddl": 2
+         },
+         {
+          "de": 3,
+          "a": 4,
+          "type": "rotule",
+          "ddl": 2
+         },
+         {
+          "de": 3,
+          "a": 5,
+          "type": "rotule",
+          "ddl": 2
+         },
+         {
+          "de": 3,
+          "a": 6,
+          "type": "souple",
+          "ddl": 2
+         },
+         {
+          "de": 6,
+          "a": 7,
+          "type": "rotule",
+          "ddl": 2
+         },
+         {
+          "de": 6,
+          "a": 8,
+          "type": "rotule",
+          "ddl": 2
+         },
+         {
+          "de": 6,
+          "a": 9,
+          "type": "souple",
+          "ddl": 2
+         },
+         {
+          "de": 9,
+          "a": 10,
+          "type": "rotule",
+          "ddl": 2
+         },
+         {
+          "de": 9,
+          "a": 11,
+          "type": "rotule",
+          "ddl": 2
+         }
+        ]
+       }
+      }
+     },
+     "regime": {
+      "plantes": 0.995,
+      "insectes": 0,
+      "proies": 0.005
+     },
+     "regime_principal": "plantes",
+     "comportement": {
+      "sol": 0.025,
+      "paroi": 0,
+      "air": 0.975,
+      "enfoui": 0,
+      "haut": 0.903,
+      "emission": 0,
+      "puissance": 0,
+      "emissionImmobile": 0,
+      "prises": 133,
+      "prisesEmettant": 0,
+      "prisesImmobiles": 3,
+      "prisesParoi": 47,
+      "danger": 0,
+      "enfouiDanger": 0,
+      "sauts": 0.137,
+      "vitesse": 1.865,
+      "bordEau": 0,
+      "piedParoi": 0.085,
+      "demiTours": 100.312,
+      "salves": 0,
+      "tient": 0,
+      "tientPierre": 0,
+      "amandes": 0,
+      "casses": {
+       "chute": 0,
+       "pierre": 0,
+       "corps": 0
+      }
+     },
+     "capacites": [],
+     "comportements": [
+      {
+       "motif": "à contre-emploi",
+       "cle": "contre-emploi:entendre",
+       "geste": "entendre",
+       "effet": {
+        "gain": 1.03,
+        "morts_evitees": 0
+       },
+       "preuve": "sans entendre, elle prend 103 % de plus la nuit (8 scénarios appariés) : ici, cela la dessert",
+       "replique": true
+      },
+      {
+       "motif": "apprend à contre-emploi",
+       "cle": "contre-emploi:apprendre",
+       "geste": "apprendre",
+       "effet": {
+        "gain": 0.4
+       },
+       "preuve": "naïve (sans rien apprendre de sa vie), elle prend 40 % de plus : ce qu'elle apprend la dessert",
+       "replique": false
+      }
+     ],
+     "epithete": "brouteur",
+     "signature": [
+      {
+       "cle": "sourd@nuit:dessert",
+       "cf": "sourd",
+       "geste": "entendre",
+       "quand": "nuit",
+       "sens": "dessert",
+       "effet": 1.03,
+       "preuve": "sans entendre, la nuit, elle prend 103 % de plus",
+       "nouvelle": false,
+       "nommee": false,
+       "observee": true
+      },
+      {
+       "cle": "aveugle@jour",
+       "cf": "aveugle",
+       "geste": "voir",
+       "quand": "jour",
+       "sens": "sert",
+       "effet": -0.98,
+       "preuve": "sans voir, le jour, elle prend 98 % de moins",
+       "nouvelle": false,
+       "nommee": false,
+       "observee": false
+      },
+      {
+       "cle": "aveugle@nuit",
+       "cf": "aveugle",
+       "geste": "voir",
+       "quand": "nuit",
+       "sens": "sert",
+       "effet": -0.9,
+       "preuve": "sans voir, la nuit, elle prend 90 % de moins",
+       "nouvelle": false,
+       "nommee": false,
+       "observee": false
+      }
+     ],
+     "strategies": [
+      {
+       "cle": "seq:courir → bondir → courir",
+       "actes": "courir → bondir → courir",
+       "longueur": 3,
+       "fois": 33,
+       "avant_prise": 14,
+       "rapport": 2.66,
+       "ancetre": 2.01,
+       "nouvelle": false,
+       "preuve": "« courir → bondir → courir » finit 14 fois sur 33 là où elle prend quelque chose : 2.7 fois plus souvent que le hasard ; chez l'ancêtre, 2 fois"
+      },
+      {
+       "cle": "seq:bondir → courir",
+       "actes": "bondir → courir",
+       "longueur": 2,
+       "fois": 38,
+       "avant_prise": 16,
+       "rapport": 2.63,
+       "ancetre": 1.75,
+       "nouvelle": false,
+       "preuve": "« bondir → courir » finit 16 fois sur 38 là où elle prend quelque chose : 2.6 fois plus souvent que le hasard ; chez l'ancêtre, 1.7 fois"
+      }
+     ],
+     "arbre": {
+      "feuilles": [
+       {
+        "si": "dans le noir, ce qui l'attire : nulle part, à droite, à gauche ou en bas",
+        "part": 0.498,
+        "fait": "reste sur place",
+        "gestes": [
+         -0.03,
+         0.24,
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "si": "sur la paroi, en l'air ou enfouie, à la lumière, ce qui l'attire à gauche",
+        "part": 0.223,
+        "fait": "reste sur place",
+        "gestes": [
+         -0.06,
+         0.03,
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "si": "à la lumière, ce qui l'attire : nulle part ou en bas",
+        "part": 0.114,
+        "fait": "va à droite, pousse vers le bas",
+        "gestes": [
+         0.29,
+         -0.46,
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "si": "ce qui l'attire en haut",
+        "part": 0.083,
+        "fait": "va à droite, pousse vers le haut",
+        "gestes": [
+         0.51,
+         0.91,
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "si": "à la lumière, ce qui l'attire à droite",
+        "part": 0.068,
+        "fait": "va à droite",
+        "gestes": [
+         0.94,
+         0.05,
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "si": "au sol, à la lumière, ce qui l'attire à gauche",
+        "part": 0.015,
+        "fait": "pousse vers le haut",
+        "gestes": [
+         -0.03,
+         0.42,
+         0,
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "explique": 0.972,
+      "fidelite": {
+       "gain_arbre": 0.0865,
+       "ratio": 0.6,
+       "ratio_table": 0.64,
+       "risque_arbre": 0
+      }
+     },
+     "replication": {
+      "pretentions": 2,
+      "repliquees": 1,
+      "scenarios": 8
+     },
+     "structures": [],
+     "stades": {
+      "metamorphose": 0,
+      "jeune": {
+       "masse_kg": 0.0653,
+       "membres": 8
+      },
+      "diete_jeune": {
+       "feuilles": 0.217,
+       "graines": 0.253,
+       "fruits": 0.253,
+       "insectes": 0.278
+      }
+     },
+     "regles": {
+      "situations": "contact(sol,paroi,air,enfoui) × sombre × danger × attrait(aucune,droite,haut,gauche,bas) × tient",
+      "gestes": [
+       "force_x",
+       "force_y",
+       "accroche",
+       "emission",
+       "creuser",
+       "saisir"
+      ],
+      "table": {
+       "2": [
+        0.89,
+        -0.3,
+        0,
+        0,
+        0,
+        0
+       ],
+       "4": [
+        0.22,
+        0.98,
+        0,
+        0,
+        0,
+        0
+       ],
+       "6": [
+        -0.03,
+        0.42,
+        0,
+        0,
+        0,
+        0
+       ],
+       "82": [
+        0.95,
+        0.1,
+        0,
+        0,
+        0,
+        0
+       ],
+       "84": [
+        0.53,
+        0.92,
+        0,
+        0,
+        0,
+        0
+       ],
+       "86": [
+        -0.06,
+        0.03,
+        0,
+        0,
+        0,
+        0
+       ],
+       "88": [
+        0.29,
+        -0.46,
+        0,
+        0,
+        0,
+        0
+       ],
+       "100": [
+        -0.01,
+        0.17,
+        0,
+        0,
+        0,
+        0
+       ],
+       "102": [
+        0.05,
+        0.26,
+        0,
+        0,
+        0,
+        0
+       ],
+       "104": [
+        -0.1,
+        0.64,
+        0,
+        0,
+        0,
+        0
+       ],
+       "106": [
+        -0.27,
+        0.26,
+        0,
+        0,
+        0,
+        0
+       ],
+       "108": [
+        -0.04,
+        0.24,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      "defaut": [
+       0.11,
+       0.16,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "fidelite": {
+      "gain_cerveau": 0.1445,
+      "gain_regles": 0.0926,
+      "ratio": 0.64,
+      "risque_cerveau": 0,
+      "risque_regles": 0
+     },
+     "approximations": [
+      "les règles compilées prennent 36 % de moins que le cerveau (la mémoire et les nuances du réseau sont perdues)"
+     ],
+     "apprentissage": {
+      "appris": 0.034,
+      "imite": true,
+      "gain": {
+       "adulte": 0.1445,
+       "naive": 0.2024,
+       "sans_tradition": 0.1628
+      },
+      "part_apprise": -0.4,
+      "part_transmise": -0.13
+     },
+     "changements": [
+      {
+       "trait": "emission",
+       "ancetre": 2.419,
+       "elle": 2.237,
+       "texte": "son émission : 2.42 → 2.24"
+      }
+     ],
+     "phrase": "Brouteur de 522 g, 8 membres sur 4 segments. Rien de ce qu'elle fait ne la distingue de son ancêtre qui tienne hors échantillon.",
+     "part": 0.313,
+     "effectif": 132945288
+    }
+   ]
+  }
+ ],
+ "eteintes": [
+  {
+   "id": 1,
+   "nom": "Sofamo",
+   "epithete": "brouteur",
+   "famille": "rampeur",
+   "ne": 0,
+   "eteinte": 1419,
+   "parent": null,
+   "capacites": {
+    "casse des noix en sautant dessus": 125
+   }
+  }
+ ],
+ "revelees": {
+  "ouïe nocturne": 25,
+  "casse des noix en sautant dessus": 125
+ },
+ "herbier": {
+  "lignees": [
+   {
+    "id": 2,
+    "nom": "Gafadra, palmier",
+    "forme": "palmier",
+    "port": "arbre",
+    "hauteur_m": 10,
+    "caduc": 0,
+    "rendement": {
+     "feuilles": 0.5,
+     "fruits": 0.8,
+     "nectar": 0.2
+    },
+    "caracteres": [],
+    "defense": 0,
+    "parent": null,
+    "ne": 0
+   },
+   {
+    "id": 8,
+    "nom": "Drazuni, fougère arborescente",
+    "forme": "fougere_arbre",
+    "port": "arbre",
+    "hauteur_m": 5,
+    "caduc": 0,
+    "rendement": {
+     "feuilles": 1
+    },
+    "caracteres": [],
+    "defense": 0,
+    "parent": null,
+    "ne": 0
+   },
+   {
+    "id": 30,
+    "nom": "Solu, bambou",
+    "forme": "bambou",
+    "port": "roseau",
+    "hauteur_m": 8,
+    "caduc": 0.8,
+    "rendement": {
+     "feuilles": 1,
+     "graines": 0.1
+    },
+    "caracteres": [
+     "rapide"
+    ],
+    "defense": 0,
+    "parent": null,
+    "ne": 0
+   },
+   {
+    "id": 33,
+    "nom": "Elqui, riz sauvage",
+    "forme": "riz",
+    "port": "roseau",
+    "hauteur_m": 1.2,
+    "caduc": 0.8,
+    "rendement": {
+     "feuilles": 0.8,
+     "graines": 1.2
+    },
+    "caracteres": [],
+    "defense": 0,
+    "parent": null,
+    "ne": 0
+   },
+   {
+    "id": 44,
+    "nom": "Omga, plancton",
+    "forme": "plancton",
+    "port": "algue",
+    "hauteur_m": 0.01,
+    "caduc": 0,
+    "rendement": {
+     "feuilles": 1
+    },
+    "caracteres": [
+     "rapide"
+    ],
+    "defense": 0,
+    "parent": null,
+    "ne": 0
+   },
+   {
+    "id": 46,
+    "nom": "Drafa, lentille d'eau",
+    "forme": "lentille",
+    "port": "algue",
+    "hauteur_m": 0.01,
+    "caduc": 0,
+    "rendement": {
+     "feuilles": 1
+    },
+    "caracteres": [
+     "rapide"
+    ],
+    "defense": 0,
+    "parent": null,
+    "ne": 0
+   },
+   {
+    "id": 526,
+    "nom": "Quiqui, plancton",
+    "forme": "plancton",
+    "port": "algue",
+    "hauteur_m": 0.007,
+    "caduc": 0,
+    "rendement": {
+     "feuilles": 1
+    },
+    "caracteres": [
+     "rapide"
+    ],
+    "defense": 0.026,
+    "parent": 46,
+    "ne": 310
+   },
+   {
+    "id": 835,
+    "nom": "Zucri, lentille d'eau",
+    "forme": "lentille",
+    "port": "algue",
+    "hauteur_m": 0.008,
+    "caduc": 0,
+    "rendement": {
+     "feuilles": 1
+    },
+    "caracteres": [
+     "rapide"
+    ],
+    "defense": 0.057,
+    "parent": 583,
+    "ne": 500
+   },
+   {
+    "id": 1091,
+    "nom": "Ommoom, nénuphar",
+    "forme": "nenuphar",
+    "port": "algue",
+    "hauteur_m": 0.342,
+    "caduc": 0,
+    "rendement": {
+     "feuilles": 1,
+     "nectar": 0.6,
+     "graines": 0.3
+    },
+    "caracteres": [
+     "rapide"
+    ],
+    "defense": 0.042,
+    "parent": 45,
+    "ne": 629
+   },
+   {
+    "id": 1126,
+    "nom": "Mosoga, nénuphar",
+    "forme": "nenuphar",
+    "port": "algue",
+    "hauteur_m": 0.399,
+    "caduc": 0,
+    "rendement": {
+     "feuilles": 1,
+     "nectar": 0.6,
+     "graines": 0.3
+    },
+    "caracteres": [],
+    "defense": 0.165,
+    "parent": 190,
+    "ne": 654
+   },
+   {
+    "id": 1225,
+    "nom": "Thifa, palmier",
+    "forme": "palmier",
+    "port": "arbre",
+    "hauteur_m": 10.005,
+    "caduc": 0,
+    "rendement": {
+     "feuilles": 0.5,
+     "fruits": 0.8,
+     "nectar": 0.2,
+     "graines": 0.3
+    },
+    "caracteres": [
+     "graines_abondantes",
+     "rapide"
+    ],
+    "defense": 0.063,
+    "parent": 776,
+    "ne": 701
+   },
+   {
+    "id": 1251,
+    "nom": "Crithini, plancton",
+    "forme": "plancton",
+    "port": "algue",
+    "hauteur_m": 0.008,
+    "caduc": 0,
+    "rendement": {
+     "feuilles": 1
+    },
+    "caracteres": [
+     "rapide"
+    ],
+    "defense": 0.07,
+    "parent": 44,
+    "ne": 712
+   },
+   {
+    "id": 1574,
+    "nom": "Velarso, plancton",
+    "forme": "plancton",
+    "port": "algue",
+    "hauteur_m": 0.007,
+    "caduc": 0,
+    "rendement": {
+     "feuilles": 1
+    },
+    "caracteres": [
+     "rapide"
+    ],
+    "defense": 0.028,
+    "parent": 885,
+    "ne": 870
+   },
+   {
+    "id": 2062,
+    "nom": "Kafafa, herbier marin",
+    "forme": "herbier",
+    "port": "algue",
+    "hauteur_m": 0.457,
+    "caduc": 0,
+    "rendement": {
+     "feuilles": 1,
+     "graines": 0.2
+    },
+    "caracteres": [
+     "rapide"
+    ],
+    "defense": 0,
+    "parent": 44,
+    "ne": 1088
+   }
+  ],
+  "zones": [
+   [
+    {
+     "lignee": 2,
+     "place": 0.406,
+     "stade": "feuilles"
+    },
+    {
+     "lignee": 30,
+     "place": 0.387,
+     "stade": "feuilles"
+    },
+    {
+     "lignee": 33,
+     "place": 0.273,
+     "stade": "feuilles"
+    }
+   ],
+   [
+    {
+     "lignee": 8,
+     "place": 0.334,
+     "stade": "feuilles"
+    },
+    {
+     "lignee": 2,
+     "place": 0.302,
+     "stade": "feuilles"
+    },
+    {
+     "lignee": 1225,
+     "place": 0.277,
+     "stade": "feuilles"
+    }
+   ]
+  ],
+  "habitats": {
+   "foret": [
+    {
+     "lignee": 33,
+     "place": 0.211
+    },
+    {
+     "lignee": 30,
+     "place": 0.195
+    },
+    {
+     "lignee": 2,
+     "place": 0.125
+    }
+   ],
+   "mangrove": [
+    {
+     "lignee": 33,
+     "place": 0.726
+    },
+    {
+     "lignee": 30,
+     "place": 0.379
+    },
+    {
+     "lignee": 2,
+     "place": 0.193
+    }
+   ]
+  },
+  "eteintes": 1420,
+  "compte": {
+   "separations": 2871,
+   "extinctions": 1420,
+   "feux": 2444
+  },
+  "brulees": [
+   1916,
+   1790
+  ],
+  "eaux": {
+   "douces": [
+    [
+     {
+      "lignee": 1126,
+      "place": 0.569
+     },
+     {
+      "lignee": 46,
+      "place": 0.556
+     },
+     {
+      "lignee": 526,
+      "place": 0.448
+     }
+    ],
+    [
+     {
+      "lignee": 835,
+      "place": 0.677
+     },
+     {
+      "lignee": 44,
+      "place": 0.676
+     },
+     {
+      "lignee": 1091,
+      "place": 0.557
+     }
+    ]
+   ],
+   "mers": [
+    [
+     {
+      "lignee": 2062,
+      "place": 0.352
+     },
+     {
+      "lignee": 44,
+      "place": 0.295
+     },
+     {
+      "lignee": 1574,
+      "place": 0.13
+     }
+    ],
+    [
+     {
+      "lignee": 2062,
+      "place": 0.758
+     },
+     {
+      "lignee": 44,
+      "place": 0.528
+     },
+     {
+      "lignee": 1251,
+      "place": 0.244
+     }
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,3109 @@
+{
+ "ok": true,
+ "jours": [
+  {
+   "j": 0,
+   "code": 0,
+   "sortie": "amorce : /home/runner/work/orvane/orvane/mondes/orvane-v2/amorce.v2.gz / orvane-v2 · cycles 2001 à 2013 (1 jour de 13) · 0 lot(s), 0 message(s), 0 événement(s) écarté(s) · 237 taxons, 1739 plantes · 51.0 Mo publiés · 155 s, 1356 Mo de mémoire au plus",
+   "s": 155,
+   "cycle": 2013
+  },
+  {
+   "j": 1,
+   "panne": null,
+   "code": 0,
+   "sortie": "orvane-v2 · cycles 2014 à 2026 (1 jour de 13) · 1 lot(s), 1 message(s), 0 événement(s) écarté(s) · 237 taxons, 1750 plantes · 51.8 Mo publiés · 189 s, 1375 Mo de mémoire au plus",
+   "s": 189,
+   "lots": 6,
+   "cycle": 2026,
+   "journal": {
+    "date": "2026-12-03T03:30:00.000Z",
+    "de": 2013,
+    "a": 2026,
+    "jours": 1,
+    "cycles": 13,
+    "avant": "a0d3c85c04d6823a",
+    "apres": "4ce1348c9e459a50",
+    "lots": 1,
+    "messages": 1,
+    "ecartes": 0,
+    "pressions": [
+     {
+      "type": "prelevement",
+      "lignee": 33,
+      "zone": 24,
+      "part": 9.849962132588048e-7
+     },
+     {
+      "type": "prelevement",
+      "lignee": 36,
+      "zone": 24,
+      "part": 0.00007454014411079681
+     },
+     {
+      "type": "prelevement",
+      "lignee": 57,
+      "zone": 24,
+      "part": 0.000048831398904600595
+     }
+    ],
+    "vecu": {
+     "33:24": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "36:24": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "57:24": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     }
+    },
+    "duree_ms": 189065,
+    "duree_cycles_ms": 184426,
+    "cycles_ms": [
+     8609,
+     7445,
+     7002,
+     6710,
+     6795,
+     6831,
+     6764,
+     7256,
+     6796,
+     6599,
+     6045,
+     54476,
+     50817
+    ],
+    "coeurs": 4,
+    "memoire_mo": 1375
+   }
+  },
+  {
+   "j": 2,
+   "panne": null,
+   "code": 0,
+   "sortie": "orvane-v2 · cycles 2027 à 2039 (1 jour de 13) · 1 lot(s), 1 message(s), 0 événement(s) écarté(s) · 237 taxons, 1754 plantes · 52.2 Mo publiés · 150 s, 1533 Mo de mémoire au plus",
+   "s": 150,
+   "lots": 6,
+   "cycle": 2039,
+   "journal": {
+    "date": "2026-12-04T03:30:00.000Z",
+    "de": 2026,
+    "a": 2039,
+    "jours": 1,
+    "cycles": 13,
+    "avant": "4ce1348c9e459a50",
+    "apres": "21fba8de91c21ab4",
+    "lots": 1,
+    "messages": 1,
+    "ecartes": 0,
+    "pressions": [
+     {
+      "type": "prelevement",
+      "lignee": 33,
+      "zone": 24,
+      "part": 8.650975402955968e-7
+     },
+     {
+      "type": "prelevement",
+      "lignee": 36,
+      "zone": 24,
+      "part": 0.000042649012094146374
+     },
+     {
+      "type": "prelevement",
+      "lignee": 57,
+      "zone": 24,
+      "part": 0.00004026383336749807
+     }
+    ],
+    "vecu": {
+     "33:24": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "36:24": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "57:24": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     }
+    },
+    "duree_ms": 149669,
+    "duree_cycles_ms": 144671,
+    "cycles_ms": [
+     8899,
+     7063,
+     7202,
+     7242,
+     7181,
+     7022,
+     7172,
+     6925,
+     7129,
+     6876,
+     6581,
+     6740,
+     56488
+    ],
+    "coeurs": 4,
+    "memoire_mo": 1533
+   }
+  },
+  {
+   "j": 3,
+   "panne": null,
+   "code": 0,
+   "sortie": "orvane-v2 · cycles 2040 à 2052 (1 jour de 13) · 1 lot(s), 1 message(s), 0 événement(s) écarté(s) · 238 taxons, 1768 plantes · 52.3 Mo publiés · 203 s, 1692 Mo de mémoire au plus",
+   "s": 204,
+   "lots": 6,
+   "cycle": 2052,
+   "journal": {
+    "date": "2026-12-05T03:30:00.000Z",
+    "de": 2039,
+    "a": 2052,
+    "jours": 1,
+    "cycles": 13,
+    "avant": "21fba8de91c21ab4",
+    "apres": "e665d1d332925edd",
+    "lots": 1,
+    "messages": 1,
+    "ecartes": 0,
+    "pressions": [
+     {
+      "type": "prelevement",
+      "lignee": 33,
+      "zone": 10,
+      "part": 0.000008275739525826493
+     },
+     {
+      "type": "prelevement",
+      "lignee": 36,
+      "zone": 10,
+      "part": 0.0000058784187581424845
+     },
+     {
+      "type": "prelevement",
+      "lignee": 57,
+      "zone": 10,
+      "part": 0.0000038780557658379415
+     }
+    ],
+    "vecu": {
+     "33:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "36:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "57:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     }
+    },
+    "duree_ms": 203486,
+    "duree_cycles_ms": 198705,
+    "cycles_ms": [
+     9384,
+     7722,
+     7548,
+     7769,
+     7408,
+     7587,
+     7897,
+     7715,
+     7112,
+     7353,
+     59195,
+     8901,
+     50849
+    ],
+    "coeurs": 4,
+    "memoire_mo": 1692
+   }
+  },
+  {
+   "j": 4,
+   "panne": null,
+   "code": 0,
+   "sortie": "orvane-v2 · cycles 2053 à 2065 (1 jour de 13) · 1 lot(s), 1 message(s), 0 événement(s) écarté(s) · 238 taxons, 1771 plantes · 52.6 Mo publiés · 152 s, 1379 Mo de mémoire au plus",
+   "s": 152,
+   "lots": 6,
+   "cycle": 2065,
+   "journal": {
+    "date": "2026-12-06T03:30:00.000Z",
+    "de": 2052,
+    "a": 2065,
+    "jours": 1,
+    "cycles": 13,
+    "avant": "e665d1d332925edd",
+    "apres": "e5611f35d32bb20a",
+    "lots": 1,
+    "messages": 1,
+    "ecartes": 0,
+    "pressions": [
+     {
+      "type": "prelevement",
+      "lignee": 33,
+      "zone": 10,
+      "part": 0.000009710453047520255
+     },
+     {
+      "type": "prelevement",
+      "lignee": 36,
+      "zone": 10,
+      "part": 0.00000607411737540338
+     },
+     {
+      "type": "prelevement",
+      "lignee": 57,
+      "zone": 10,
+      "part": 0.000005375690320899839
+     }
+    ],
+    "vecu": {
+     "33:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "36:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "57:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     }
+    },
+    "duree_ms": 151721,
+    "duree_cycles_ms": 146697,
+    "cycles_ms": [
+     9676,
+     7678,
+     7781,
+     7895,
+     7649,
+     7467,
+     7771,
+     7010,
+     6912,
+     6925,
+     7164,
+     7049,
+     53434
+    ],
+    "coeurs": 4,
+    "memoire_mo": 1379
+   }
+  },
+  {
+   "j": 5,
+   "panne": "tue",
+   "code": "tué",
+   "sortie": "",
+   "s": 15,
+   "lots": 6,
+   "cycle": 2065
+  },
+  {
+   "j": 6,
+   "panne": null,
+   "code": 0,
+   "sortie": "orvane-v2 · cycles 2066 à 2091 (2 jours de 13) · 2 lot(s), 2 message(s), 0 événement(s) écarté(s) · 237 taxons, 1788 plantes · 53.4 Mo publiés · 296 s, 1739 Mo de mémoire au plus",
+   "s": 296,
+   "lots": 6,
+   "cycle": 2091,
+   "journal": {
+    "date": "2026-12-08T03:30:00.000Z",
+    "de": 2065,
+    "a": 2091,
+    "jours": 2,
+    "cycles": 26,
+    "avant": "e5611f35d32bb20a",
+    "apres": "d586c4b83f773ab9",
+    "lots": 2,
+    "messages": 2,
+    "ecartes": 0,
+    "pressions": [
+     {
+      "type": "prelevement",
+      "lignee": 33,
+      "zone": 10,
+      "part": 0.000011808888142603342
+     },
+     {
+      "type": "prelevement",
+      "lignee": 36,
+      "zone": 10,
+      "part": 0.0000072383662012590105
+     },
+     {
+      "type": "prelevement",
+      "lignee": 57,
+      "zone": 10,
+      "part": 0.000004721368348263115
+     }
+    ],
+    "vecu": {
+     "33:10": {
+      "rencontres": 10,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "36:10": {
+      "rencontres": 10,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "57:10": {
+      "rencontres": 10,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     }
+    },
+    "duree_ms": 296115,
+    "duree_cycles_ms": 291541,
+    "cycles_ms": [
+     10192,
+     8405,
+     7684,
+     7685,
+     8017,
+     7729,
+     6933,
+     6656,
+     6725,
+     56606,
+     8048,
+     7658,
+     7628,
+     7605,
+     7833,
+     7531,
+     7624,
+     7887,
+     7165,
+     7206,
+     7135,
+     7243,
+     7648,
+     8059,
+     8234,
+     48112
+    ],
+    "coeurs": 4,
+    "memoire_mo": 1739
+   }
+  },
+  {
+   "j": 7,
+   "panne": null,
+   "code": 0,
+   "sortie": "orvane-v2 · cycles 2092 à 2104 (1 jour de 13) · 1 lot(s), 1 message(s), 0 événement(s) écarté(s) · 236 taxons, 1796 plantes · 52.9 Mo publiés · 197 s, 1387 Mo de mémoire au plus",
+   "s": 197,
+   "lots": 6,
+   "cycle": 2104,
+   "journal": {
+    "date": "2026-12-09T03:30:00.000Z",
+    "de": 2091,
+    "a": 2104,
+    "jours": 1,
+    "cycles": 13,
+    "avant": "d586c4b83f773ab9",
+    "apres": "6811907407ae5b0d",
+    "lots": 1,
+    "messages": 1,
+    "ecartes": 0,
+    "pressions": [
+     {
+      "type": "prelevement",
+      "lignee": 33,
+      "zone": 10,
+      "part": 0.00001384124093247918
+     },
+     {
+      "type": "prelevement",
+      "lignee": 36,
+      "zone": 10,
+      "part": 0.000009318339300385536
+     },
+     {
+      "type": "prelevement",
+      "lignee": 57,
+      "zone": 10,
+      "part": 0.000007948087558563924
+     }
+    ],
+    "vecu": {
+     "33:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "36:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "57:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     }
+    },
+    "duree_ms": 196931,
+    "duree_cycles_ms": 192202,
+    "cycles_ms": [
+     8783,
+     7277,
+     7213,
+     7240,
+     6967,
+     6624,
+     6867,
+     6569,
+     56524,
+     8113,
+     8000,
+     8104,
+     51694
+    ],
+    "coeurs": 4,
+    "memoire_mo": 1387
+   }
+  },
+  {
+   "j": 8,
+   "panne": null,
+   "code": 0,
+   "sortie": "orvane-v2 · cycles 2105 à 2117 (1 jour de 13) · 1 lot(s), 1 message(s), 0 événement(s) écarté(s) · 235 taxons, 1803 plantes · 53.2 Mo publiés · 148 s, 1402 Mo de mémoire au plus",
+   "s": 148,
+   "lots": 6,
+   "cycle": 2117,
+   "journal": {
+    "date": "2026-12-10T03:30:00.000Z",
+    "de": 2104,
+    "a": 2117,
+    "jours": 1,
+    "cycles": 13,
+    "avant": "6811907407ae5b0d",
+    "apres": "8a544ac87f59737d",
+    "lots": 1,
+    "messages": 1,
+    "ecartes": 0,
+    "pressions": [
+     {
+      "type": "prelevement",
+      "lignee": 33,
+      "zone": 10,
+      "part": 0.00003326385191436938
+     },
+     {
+      "type": "prelevement",
+      "lignee": 36,
+      "zone": 10,
+      "part": 0.000017629370658912512
+     },
+     {
+      "type": "prelevement",
+      "lignee": 57,
+      "zone": 10,
+      "part": 0.00001898610926363319
+     }
+    ],
+    "vecu": {
+     "33:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "36:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "57:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     }
+    },
+    "duree_ms": 148353,
+    "duree_cycles_ms": 143416,
+    "cycles_ms": [
+     9280,
+     7695,
+     7455,
+     6622,
+     6836,
+     6709,
+     7016,
+     6884,
+     7030,
+     7103,
+     6904,
+     6783,
+     54883
+    ],
+    "coeurs": 4,
+    "memoire_mo": 1402
+   }
+  },
+  {
+   "j": 9,
+   "panne": "supabase",
+   "code": 2,
+   "sortie": "::warning title=orvane-v2 · lots::fetch failed. Le monde tourne sans ; les lots attendront. / orvane-v2 · cycles 2118 à 2130 (1 jour de 13) · 1 lot(s), 1 message(s), 0 événement(s) écarté(s) · 236 taxons, 1818 plantes · 53.1 Mo publiés · 199 s, 1406 Mo de mémoire au plus",
+   "s": 199,
+   "lots": 6,
+   "cycle": 2130,
+   "journal": {
+    "date": "2026-12-11T03:30:00.000Z",
+    "de": 2117,
+    "a": 2130,
+    "jours": 1,
+    "cycles": 13,
+    "avant": "8a544ac87f59737d",
+    "apres": "81338c0c9f63b0fd",
+    "lots": 1,
+    "messages": 1,
+    "ecartes": 0,
+    "pressions": [
+     {
+      "type": "prelevement",
+      "lignee": 33,
+      "zone": 10,
+      "part": 0.00006866484106855929
+     },
+     {
+      "type": "prelevement",
+      "lignee": 36,
+      "zone": 10,
+      "part": 0.00004791570030255709
+     },
+     {
+      "type": "prelevement",
+      "lignee": 57,
+      "zone": 10,
+      "part": 0.000054168203946424636
+     }
+    ],
+    "vecu": {
+     "33:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "36:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "57:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     }
+    },
+    "duree_ms": 198949,
+    "duree_cycles_ms": 193941,
+    "cycles_ms": [
+     9749,
+     7557,
+     7429,
+     7374,
+     7447,
+     7316,
+     7185,
+     52005,
+     8879,
+     8170,
+     8333,
+     8073,
+     52091
+    ],
+    "coeurs": 4,
+    "memoire_mo": 1406
+   }
+  },
+  {
+   "j": 10,
+   "panne": null,
+   "code": 0,
+   "sortie": "orvane-v2 · cycles 2131 à 2143 (1 jour de 13) · 1 lot(s), 1 message(s), 0 événement(s) écarté(s) · 235 taxons, 1817 plantes · 53.0 Mo publiés · 152 s, 1394 Mo de mémoire au plus",
+   "s": 153,
+   "lots": 6,
+   "cycle": 2143,
+   "journal": {
+    "date": "2026-12-12T03:30:00.000Z",
+    "de": 2130,
+    "a": 2143,
+    "jours": 1,
+    "cycles": 13,
+    "avant": "81338c0c9f63b0fd",
+    "apres": "ee2f6dcb48b36d08",
+    "lots": 1,
+    "messages": 1,
+    "ecartes": 0,
+    "pressions": [
+     {
+      "type": "prelevement",
+      "lignee": 33,
+      "zone": 24,
+      "part": 0.0000023684955132426898
+     },
+     {
+      "type": "prelevement",
+      "lignee": 36,
+      "zone": 24,
+      "part": 0.00001749075195624715
+     },
+     {
+      "type": "prelevement",
+      "lignee": 57,
+      "zone": 24,
+      "part": 0.00005550602030025291
+     }
+    ],
+    "vecu": {
+     "33:24": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "36:24": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "57:24": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     }
+    },
+    "duree_ms": 152433,
+    "duree_cycles_ms": 147474,
+    "cycles_ms": [
+     9719,
+     7429,
+     7393,
+     6811,
+     7058,
+     7009,
+     7051,
+     7247,
+     6987,
+     6889,
+     6865,
+     6811,
+     57880
+    ],
+    "coeurs": 4,
+    "memoire_mo": 1394
+   }
+  },
+  {
+   "j": 11,
+   "panne": null,
+   "code": 0,
+   "sortie": "orvane-v2 · cycles 2144 à 2156 (1 jour de 13) · 1 lot(s), 1 message(s), 0 événement(s) écarté(s) · 234 taxons, 1823 plantes · 53.5 Mo publiés · 215 s, 1720 Mo de mémoire au plus",
+   "s": 215,
+   "lots": 6,
+   "cycle": 2156,
+   "journal": {
+    "date": "2026-12-13T03:30:00.000Z",
+    "de": 2143,
+    "a": 2156,
+    "jours": 1,
+    "cycles": 13,
+    "avant": "ee2f6dcb48b36d08",
+    "apres": "b932062cbe02f6db",
+    "lots": 1,
+    "messages": 1,
+    "ecartes": 0,
+    "pressions": [
+     {
+      "type": "prelevement",
+      "lignee": 33,
+      "zone": 10,
+      "part": 0.00014560688782246436
+     },
+     {
+      "type": "prelevement",
+      "lignee": 36,
+      "zone": 10,
+      "part": 0.000055524597889007725
+     },
+     {
+      "type": "prelevement",
+      "lignee": 57,
+      "zone": 10,
+      "part": 0.000071552392989937
+     }
+    ],
+    "vecu": {
+     "33:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "36:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "57:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     }
+    },
+    "duree_ms": 215293,
+    "duree_cycles_ms": 210470,
+    "cycles_ms": [
+     8937,
+     7431,
+     7184,
+     7145,
+     7049,
+     7260,
+     59934,
+     9989,
+     9560,
+     9557,
+     9394,
+     9008,
+     55703
+    ],
+    "coeurs": 4,
+    "memoire_mo": 1720
+   }
+  },
+  {
+   "j": 12,
+   "panne": null,
+   "code": 0,
+   "sortie": "orvane-v2 · cycles 2157 à 2169 (1 jour de 13) · 1 lot(s), 1 message(s), 0 événement(s) écarté(s) · 235 taxons, 1828 plantes · 54.7 Mo publiés · 157 s, 1400 Mo de mémoire au plus",
+   "s": 158,
+   "lots": 6,
+   "cycle": 2169,
+   "journal": {
+    "date": "2026-12-14T03:30:00.000Z",
+    "de": 2156,
+    "a": 2169,
+    "jours": 1,
+    "cycles": 13,
+    "avant": "b932062cbe02f6db",
+    "apres": "03208484017cc7c8",
+    "lots": 1,
+    "messages": 1,
+    "ecartes": 0,
+    "pressions": [
+     {
+      "type": "prelevement",
+      "lignee": 33,
+      "zone": 10,
+      "part": 0.00009474446234981876
+     },
+     {
+      "type": "prelevement",
+      "lignee": 36,
+      "zone": 10,
+      "part": 0.00004758772085224555
+     },
+     {
+      "type": "prelevement",
+      "lignee": 57,
+      "zone": 10,
+      "part": 0.00004693250721151679
+     }
+    ],
+    "vecu": {
+     "33:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "36:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "57:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     }
+    },
+    "duree_ms": 157393,
+    "duree_cycles_ms": 152402,
+    "cycles_ms": [
+     9723,
+     7824,
+     7486,
+     7694,
+     8036,
+     8118,
+     7846,
+     7285,
+     7338,
+     7424,
+     7074,
+     6785,
+     57368
+    ],
+    "coeurs": 4,
+    "memoire_mo": 1400
+   }
+  },
+  {
+   "j": 13,
+   "panne": null,
+   "code": 0,
+   "sortie": "orvane-v2 · cycles 2170 à 2182 (1 jour de 13) · 1 lot(s), 1 message(s), 0 événement(s) écarté(s) · 235 taxons, 1814 plantes · 54.5 Mo publiés · 203 s, 1417 Mo de mémoire au plus",
+   "s": 203,
+   "lots": 6,
+   "cycle": 2182,
+   "journal": {
+    "date": "2026-12-15T03:30:00.000Z",
+    "de": 2169,
+    "a": 2182,
+    "jours": 1,
+    "cycles": 13,
+    "avant": "03208484017cc7c8",
+    "apres": "9b1c262ad506b4a3",
+    "lots": 1,
+    "messages": 1,
+    "ecartes": 0,
+    "pressions": [
+     {
+      "type": "prelevement",
+      "lignee": 33,
+      "zone": 10,
+      "part": 0.00005827532462190995
+     },
+     {
+      "type": "prelevement",
+      "lignee": 36,
+      "zone": 10,
+      "part": 0.000031049802359486035
+     },
+     {
+      "type": "prelevement",
+      "lignee": 57,
+      "zone": 10,
+      "part": 0.000027878083707448433
+     }
+    ],
+    "vecu": {
+     "33:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "36:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "57:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     }
+    },
+    "duree_ms": 202560,
+    "duree_cycles_ms": 197586,
+    "cycles_ms": [
+     8835,
+     7544,
+     7574,
+     7787,
+     7716,
+     57677,
+     8499,
+     7819,
+     7975,
+     7899,
+     7382,
+     7166,
+     51453
+    ],
+    "coeurs": 4,
+    "memoire_mo": 1417
+   }
+  },
+  {
+   "j": 14,
+   "panne": "abime",
+   "code": 1,
+   "sortie": "    at Object.<anonymous> (/home/runner/work/orvane/orvane/v2/service.js:199:3) /     at Module._compile (node:internal/modules/cjs/loader:1781:14)",
+   "s": 0,
+   "lots": 6,
+   "cycle": 2182
+  },
+  {
+   "j": 15,
+   "panne": null,
+   "code": 0,
+   "sortie": "orvane-v2 · cycles 2183 à 2208 (2 jours de 13) · 1 lot(s), 1 message(s), 0 événement(s) écarté(s) · 235 taxons, 1832 plantes · 55.5 Mo publiés · 312 s, 1441 Mo de mémoire au plus",
+   "s": 312,
+   "lots": 6,
+   "cycle": 2208,
+   "journal": {
+    "date": "2026-12-17T03:30:00.000Z",
+    "de": 2182,
+    "a": 2208,
+    "jours": 2,
+    "cycles": 26,
+    "avant": "9b1c262ad506b4a3",
+    "apres": "05e1046d21855a6f",
+    "lots": 1,
+    "messages": 1,
+    "ecartes": 0,
+    "pressions": [
+     {
+      "type": "prelevement",
+      "lignee": 33,
+      "zone": 10,
+      "part": 0.000007760721399266206
+     },
+     {
+      "type": "prelevement",
+      "lignee": 36,
+      "zone": 10,
+      "part": 0.000004270461407669511
+     },
+     {
+      "type": "prelevement",
+      "lignee": 57,
+      "zone": 10,
+      "part": 0.000003003237441121934
+     }
+    ],
+    "vecu": {
+     "33:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "36:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "57:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     }
+    },
+    "duree_ms": 311535,
+    "duree_cycles_ms": 306387,
+    "cycles_ms": [
+     9161,
+     7371,
+     7517,
+     7405,
+     7461,
+     7613,
+     7609,
+     7643,
+     7534,
+     7206,
+     7258,
+     7502,
+     7225,
+     7796,
+     9030,
+     8276,
+     7578,
+     60931,
+     8637,
+     8143,
+     7203,
+     7743,
+     7432,
+     7793,
+     7574,
+     57481
+    ],
+    "coeurs": 4,
+    "memoire_mo": 1441
+   }
+  },
+  {
+   "j": 16,
+   "panne": null,
+   "code": 0,
+   "sortie": "orvane-v2 · cycles 2209 à 2221 (1 jour de 13) · 1 lot(s), 1 message(s), 0 événement(s) écarté(s) · 235 taxons, 1844 plantes · 55.5 Mo publiés · 168 s, 1427 Mo de mémoire au plus",
+   "s": 168,
+   "lots": 6,
+   "cycle": 2221,
+   "journal": {
+    "date": "2026-12-18T03:30:00.000Z",
+    "de": 2208,
+    "a": 2221,
+    "jours": 1,
+    "cycles": 13,
+    "avant": "05e1046d21855a6f",
+    "apres": "b76a30770028749c",
+    "lots": 1,
+    "messages": 1,
+    "ecartes": 0,
+    "pressions": [
+     {
+      "type": "prelevement",
+      "lignee": 33,
+      "zone": 10,
+      "part": 0.000005547243433543874
+     },
+     {
+      "type": "prelevement",
+      "lignee": 36,
+      "zone": 10,
+      "part": 0.0000015038727558865488
+     },
+     {
+      "type": "prelevement",
+      "lignee": 57,
+      "zone": 10,
+      "part": 0.000005088781648523878
+     }
+    ],
+    "vecu": {
+     "33:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "36:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "57:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     }
+    },
+    "duree_ms": 167938,
+    "duree_cycles_ms": 162418,
+    "cycles_ms": [
+     10135,
+     8446,
+     8025,
+     8149,
+     7852,
+     7982,
+     8149,
+     7667,
+     7840,
+     7584,
+     7871,
+     8051,
+     62280
+    ],
+    "coeurs": 4,
+    "memoire_mo": 1427
+   }
+  },
+  {
+   "j": 17,
+   "panne": null,
+   "code": 0,
+   "sortie": "orvane-v2 · cycles 2222 à 2234 (1 jour de 13) · 1 lot(s), 1 message(s), 0 événement(s) écarté(s) · 235 taxons, 1848 plantes · 55.6 Mo publiés · 215 s, 1422 Mo de mémoire au plus",
+   "s": 215,
+   "lots": 6,
+   "cycle": 2234,
+   "journal": {
+    "date": "2026-12-19T03:30:00.000Z",
+    "de": 2221,
+    "a": 2234,
+    "jours": 1,
+    "cycles": 13,
+    "avant": "b76a30770028749c",
+    "apres": "fc3802a9a39dc4e8",
+    "lots": 1,
+    "messages": 1,
+    "ecartes": 0,
+    "pressions": [
+     {
+      "type": "prelevement",
+      "lignee": 33,
+      "zone": 10,
+      "part": 0.0000045427516870946285
+     },
+     {
+      "type": "prelevement",
+      "lignee": 36,
+      "zone": 10,
+      "part": 7.073504911359318e-7
+     },
+     {
+      "type": "prelevement",
+      "lignee": 57,
+      "zone": 10,
+      "part": 0.000010232403165165796
+     }
+    ],
+    "vecu": {
+     "33:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "36:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "57:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     }
+    },
+    "duree_ms": 214547,
+    "duree_cycles_ms": 209298,
+    "cycles_ms": [
+     10208,
+     9106,
+     8225,
+     58019,
+     8481,
+     8621,
+     8127,
+     7877,
+     8093,
+     8008,
+     8140,
+     8607,
+     55419
+    ],
+    "coeurs": 4,
+    "memoire_mo": 1422
+   }
+  },
+  {
+   "j": 18,
+   "panne": null,
+   "code": 0,
+   "sortie": "orvane-v2 · cycles 2235 à 2247 (1 jour de 13) · 1 lot(s), 1 message(s), 0 événement(s) écarté(s) · 235 taxons, 1852 plantes · 55.8 Mo publiés · 163 s, 1420 Mo de mémoire au plus",
+   "s": 163,
+   "lots": 6,
+   "cycle": 2247,
+   "journal": {
+    "date": "2026-12-20T03:30:00.000Z",
+    "de": 2234,
+    "a": 2247,
+    "jours": 1,
+    "cycles": 13,
+    "avant": "fc3802a9a39dc4e8",
+    "apres": "6af1c4c3e6410f39",
+    "lots": 1,
+    "messages": 1,
+    "ecartes": 0,
+    "pressions": [
+     {
+      "type": "prelevement",
+      "lignee": 33,
+      "zone": 10,
+      "part": 0.0000062375882244349835
+     },
+     {
+      "type": "prelevement",
+      "lignee": 36,
+      "zone": 10,
+      "part": 8.111510000928066e-7
+     },
+     {
+      "type": "prelevement",
+      "lignee": 57,
+      "zone": 10,
+      "part": 0.0000234477548053266
+     }
+    ],
+    "vecu": {
+     "33:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "36:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "57:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     }
+    },
+    "duree_ms": 162703,
+    "duree_cycles_ms": 157683,
+    "cycles_ms": [
+     10281,
+     8196,
+     8233,
+     7994,
+     7844,
+     6928,
+     7311,
+     7325,
+     7442,
+     7535,
+     7985,
+     8937,
+     59279
+    ],
+    "coeurs": 4,
+    "memoire_mo": 1420
+   }
+  },
+  {
+   "j": 19,
+   "panne": null,
+   "code": 0,
+   "sortie": "orvane-v2 · cycles 2248 à 2260 (1 jour de 13) · 1 lot(s), 1 message(s), 0 événement(s) écarté(s) · 234 taxons, 1856 plantes · 55.8 Mo publiés · 214 s, 1414 Mo de mémoire au plus",
+   "s": 214,
+   "lots": 6,
+   "cycle": 2260,
+   "journal": {
+    "date": "2026-12-21T03:30:00.000Z",
+    "de": 2247,
+    "a": 2260,
+    "jours": 1,
+    "cycles": 13,
+    "avant": "6af1c4c3e6410f39",
+    "apres": "7b7bfefe6b7a9630",
+    "lots": 1,
+    "messages": 1,
+    "ecartes": 0,
+    "pressions": [
+     {
+      "type": "prelevement",
+      "lignee": 33,
+      "zone": 10,
+      "part": 0.000005429302980168363
+     },
+     {
+      "type": "prelevement",
+      "lignee": 36,
+      "zone": 10,
+      "part": 8.90333849716544e-7
+     },
+     {
+      "type": "prelevement",
+      "lignee": 57,
+      "zone": 10,
+      "part": 0.00003127323305134981
+     }
+    ],
+    "vecu": {
+     "33:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "36:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "57:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     }
+    },
+    "duree_ms": 214133,
+    "duree_cycles_ms": 209080,
+    "cycles_ms": [
+     9504,
+     8323,
+     59775,
+     8740,
+     7605,
+     7696,
+     7598,
+     7963,
+     7923,
+     7828,
+     7930,
+     8095,
+     57679
+    ],
+    "coeurs": 4,
+    "memoire_mo": 1414
+   }
+  },
+  {
+   "j": 20,
+   "panne": "saute",
+   "code": "pas passé",
+   "cycle": 2260
+  },
+  {
+   "j": 21,
+   "panne": null,
+   "code": 0,
+   "sortie": "orvane-v2 · cycles 2261 à 2286 (2 jours de 13) · 1 lot(s), 1 message(s), 0 événement(s) écarté(s) · 234 taxons, 1869 plantes · 55.5 Mo publiés · 323 s, 1446 Mo de mémoire au plus",
+   "s": 323,
+   "lots": 6,
+   "cycle": 2286,
+   "journal": {
+    "date": "2026-12-23T03:30:00.000Z",
+    "de": 2260,
+    "a": 2286,
+    "jours": 2,
+    "cycles": 26,
+    "avant": "7b7bfefe6b7a9630",
+    "apres": "4385654b2d4bf5fd",
+    "lots": 1,
+    "messages": 1,
+    "ecartes": 0,
+    "pressions": [
+     {
+      "type": "prelevement",
+      "lignee": 33,
+      "zone": 10,
+      "part": 0.000004372741603763977
+     },
+     {
+      "type": "prelevement",
+      "lignee": 36,
+      "zone": 10,
+      "part": 9.786191722590184e-7
+     },
+     {
+      "type": "prelevement",
+      "lignee": 57,
+      "zone": 10,
+      "part": 0.00003777867314496307
+     }
+    ],
+    "vecu": {
+     "33:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "36:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "57:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     }
+    },
+    "duree_ms": 322748,
+    "duree_cycles_ms": 317177,
+    "cycles_ms": [
+     9557,
+     8041,
+     7975,
+     7030,
+     7476,
+     7082,
+     7594,
+     7333,
+     7561,
+     8322,
+     7564,
+     7661,
+     7846,
+     7740,
+     60313,
+     9004,
+     8907,
+     8701,
+     8762,
+     8885,
+     9202,
+     8837,
+     8857,
+     8329,
+     8306,
+     57933
+    ],
+    "coeurs": 4,
+    "memoire_mo": 1446
+   }
+  },
+  {
+   "j": 22,
+   "panne": null,
+   "code": 0,
+   "sortie": "orvane-v2 · cycles 2287 à 2299 (1 jour de 13) · 1 lot(s), 1 message(s), 0 événement(s) écarté(s) · 235 taxons, 1873 plantes · 54.9 Mo publiés · 174 s, 1418 Mo de mémoire au plus",
+   "s": 174,
+   "lots": 6,
+   "cycle": 2299,
+   "journal": {
+    "date": "2026-12-24T03:30:00.000Z",
+    "de": 2286,
+    "a": 2299,
+    "jours": 1,
+    "cycles": 13,
+    "avant": "4385654b2d4bf5fd",
+    "apres": "dc9a40fefea9f4b3",
+    "lots": 1,
+    "messages": 1,
+    "ecartes": 0,
+    "pressions": [
+     {
+      "type": "prelevement",
+      "lignee": 33,
+      "zone": 10,
+      "part": 0.000003887132813130364
+     },
+     {
+      "type": "prelevement",
+      "lignee": 36,
+      "zone": 10,
+      "part": 0.0000012534929516635765
+     },
+     {
+      "type": "prelevement",
+      "lignee": 57,
+      "zone": 10,
+      "part": 0.00004994469252530769
+     }
+    ],
+    "vecu": {
+     "33:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "36:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "57:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     }
+    },
+    "duree_ms": 173770,
+    "duree_cycles_ms": 168236,
+    "cycles_ms": [
+     11219,
+     8851,
+     8323,
+     8526,
+     8159,
+     8504,
+     8556,
+     8356,
+     8221,
+     8114,
+     8076,
+     7917,
+     62868
+    ],
+    "coeurs": 4,
+    "memoire_mo": 1418
+   }
+  },
+  {
+   "j": 23,
+   "panne": null,
+   "code": 0,
+   "sortie": "orvane-v2 · cycles 2300 à 2312 (1 jour de 13) · 1 lot(s), 1 message(s), 0 événement(s) écarté(s) · 236 taxons, 1884 plantes · 55.3 Mo publiés · 241 s, 1420 Mo de mémoire au plus",
+   "s": 241,
+   "lots": 6,
+   "cycle": 2312,
+   "journal": {
+    "date": "2026-12-25T03:30:00.000Z",
+    "de": 2299,
+    "a": 2312,
+    "jours": 1,
+    "cycles": 13,
+    "avant": "dc9a40fefea9f4b3",
+    "apres": "b0a228a7546e0f9c",
+    "lots": 1,
+    "messages": 1,
+    "ecartes": 0,
+    "pressions": [
+     {
+      "type": "prelevement",
+      "lignee": 33,
+      "zone": 10,
+      "part": 0.000003926169033892666
+     },
+     {
+      "type": "prelevement",
+      "lignee": 36,
+      "zone": 10,
+      "part": 0.0000013956090106686922
+     },
+     {
+      "type": "prelevement",
+      "lignee": 57,
+      "zone": 10,
+      "part": 0.00001760379049478757
+     }
+    ],
+    "vecu": {
+     "33:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "36:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "57:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     }
+    },
+    "duree_ms": 241322,
+    "duree_cycles_ms": 235837,
+    "cycles_ms": [
+     70379,
+     9972,
+     9355,
+     9168,
+     8609,
+     8592,
+     9424,
+     9251,
+     8802,
+     8741,
+     8519,
+     8873,
+     63538
+    ],
+    "coeurs": 4,
+    "memoire_mo": 1420
+   }
+  },
+  {
+   "j": 24,
+   "panne": null,
+   "code": 0,
+   "sortie": "orvane-v2 · cycles 2313 à 2325 (1 jour de 13) · 1 lot(s), 1 message(s), 0 événement(s) écarté(s) · 236 taxons, 1893 plantes · 56.9 Mo publiés · 180 s, 1442 Mo de mémoire au plus",
+   "s": 180,
+   "lots": 6,
+   "cycle": 2325,
+   "journal": {
+    "date": "2026-12-26T03:30:00.000Z",
+    "de": 2312,
+    "a": 2325,
+    "jours": 1,
+    "cycles": 13,
+    "avant": "b0a228a7546e0f9c",
+    "apres": "ce7a9e969221452b",
+    "lots": 1,
+    "messages": 1,
+    "ecartes": 0,
+    "pressions": [
+     {
+      "type": "prelevement",
+      "lignee": 33,
+      "zone": 10,
+      "part": 0.000002895923683774908
+     },
+     {
+      "type": "prelevement",
+      "lignee": 36,
+      "zone": 10,
+      "part": 0.0000011145916767122433
+     },
+     {
+      "type": "prelevement",
+      "lignee": 57,
+      "zone": 10,
+      "part": 0.0000018919696183104922
+     }
+    ],
+    "vecu": {
+     "33:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "36:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "57:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     }
+    },
+    "duree_ms": 179727,
+    "duree_cycles_ms": 174181,
+    "cycles_ms": [
+     10158,
+     8762,
+     8527,
+     8536,
+     9086,
+     8506,
+     9110,
+     8573,
+     8413,
+     8391,
+     8803,
+     8649,
+     66185
+    ],
+    "coeurs": 4,
+    "memoire_mo": 1442
+   }
+  },
+  {
+   "j": 25,
+   "panne": null,
+   "code": 0,
+   "sortie": "orvane-v2 · cycles 2326 à 2338 (1 jour de 13) · 1 lot(s), 1 message(s), 0 événement(s) écarté(s) · 237 taxons, 1906 plantes · 57.2 Mo publiés · 163 s, 1430 Mo de mémoire au plus",
+   "s": 164,
+   "lots": 6,
+   "cycle": 2338,
+   "journal": {
+    "date": "2026-12-27T03:30:00.000Z",
+    "de": 2325,
+    "a": 2338,
+    "jours": 1,
+    "cycles": 13,
+    "avant": "ce7a9e969221452b",
+    "apres": "41403ee0a3859b1f",
+    "lots": 1,
+    "messages": 1,
+    "ecartes": 0,
+    "pressions": [
+     {
+      "type": "prelevement",
+      "lignee": 33,
+      "zone": 10,
+      "part": 0.0000015147608865363
+     },
+     {
+      "type": "prelevement",
+      "lignee": 36,
+      "zone": 10,
+      "part": 6.406302038386627e-7
+     },
+     {
+      "type": "prelevement",
+      "lignee": 57,
+      "zone": 10,
+      "part": 3.2097813396822447e-7
+     }
+    ],
+    "vecu": {
+     "33:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "36:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "57:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     }
+    },
+    "duree_ms": 163382,
+    "duree_cycles_ms": 157994,
+    "cycles_ms": [
+     10424,
+     8484,
+     7860,
+     8141,
+     8109,
+     8633,
+     8138,
+     7526,
+     7615,
+     7723,
+     7113,
+     7426,
+     58270
+    ],
+    "coeurs": 4,
+    "memoire_mo": 1430
+   }
+  },
+  {
+   "j": 26,
+   "panne": null,
+   "code": 0,
+   "sortie": "orvane-v2 · cycles 2339 à 2351 (1 jour de 13) · 1 lot(s), 1 message(s), 0 événement(s) écarté(s) · 237 taxons, 1919 plantes · 57.6 Mo publiés · 215 s, 1432 Mo de mémoire au plus",
+   "s": 216,
+   "lots": 6,
+   "cycle": 2351,
+   "journal": {
+    "date": "2026-12-28T03:30:00.000Z",
+    "de": 2338,
+    "a": 2351,
+    "jours": 1,
+    "cycles": 13,
+    "avant": "41403ee0a3859b1f",
+    "apres": "dfb9ca368ccd1da0",
+    "lots": 1,
+    "messages": 1,
+    "ecartes": 0,
+    "pressions": [
+     {
+      "type": "prelevement",
+      "lignee": 33,
+      "zone": 10,
+      "part": 0.0000010835783565248395
+     },
+     {
+      "type": "prelevement",
+      "lignee": 36,
+      "zone": 10,
+      "part": 5.034655493977788e-7
+     },
+     {
+      "type": "prelevement",
+      "lignee": 57,
+      "zone": 10,
+      "part": 0.000005629968697272744
+     }
+    ],
+    "vecu": {
+     "33:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "36:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "57:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     }
+    },
+    "duree_ms": 215427,
+    "duree_cycles_ms": 210139,
+    "cycles_ms": [
+     9989,
+     8447,
+     7847,
+     8402,
+     7834,
+     7694,
+     8115,
+     7980,
+     7642,
+     7161,
+     6931,
+     60883,
+     58817
+    ],
+    "coeurs": 4,
+    "memoire_mo": 1432
+   }
+  },
+  {
+   "j": 27,
+   "panne": null,
+   "code": 0,
+   "sortie": "orvane-v2 · cycles 2352 à 2364 (1 jour de 13) · 1 lot(s), 1 message(s), 0 événement(s) écarté(s) · 238 taxons, 1929 plantes · 57.6 Mo publiés · 160 s, 1441 Mo de mémoire au plus",
+   "s": 160,
+   "lots": 6,
+   "cycle": 2364,
+   "journal": {
+    "date": "2026-12-29T03:30:00.000Z",
+    "de": 2351,
+    "a": 2364,
+    "jours": 1,
+    "cycles": 13,
+    "avant": "dfb9ca368ccd1da0",
+    "apres": "d911811f8b9b9ac8",
+    "lots": 1,
+    "messages": 1,
+    "ecartes": 0,
+    "pressions": [
+     {
+      "type": "prelevement",
+      "lignee": 33,
+      "zone": 10,
+      "part": 8.945826286626339e-7
+     },
+     {
+      "type": "prelevement",
+      "lignee": 36,
+      "zone": 10,
+      "part": 4.876330472275892e-7
+     },
+     {
+      "type": "prelevement",
+      "lignee": 57,
+      "zone": 10,
+      "part": 0.0000032572317231700007
+     }
+    ],
+    "vecu": {
+     "33:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "36:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "57:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     }
+    },
+    "duree_ms": 159694,
+    "duree_cycles_ms": 153987,
+    "cycles_ms": [
+     9564,
+     7898,
+     8044,
+     8368,
+     7679,
+     7723,
+     7634,
+     7372,
+     7149,
+     7067,
+     7147,
+     7230,
+     58708
+    ],
+    "coeurs": 4,
+    "memoire_mo": 1441
+   }
+  },
+  {
+   "j": 28,
+   "panne": null,
+   "code": 0,
+   "sortie": "orvane-v2 · cycles 2365 à 2377 (1 jour de 13) · 1 lot(s), 1 message(s), 0 événement(s) écarté(s) · 238 taxons, 1942 plantes · 57.9 Mo publiés · 214 s, 1469 Mo de mémoire au plus",
+   "s": 214,
+   "lots": 6,
+   "cycle": 2377,
+   "journal": {
+    "date": "2026-12-30T03:30:00.000Z",
+    "de": 2364,
+    "a": 2377,
+    "jours": 1,
+    "cycles": 13,
+    "avant": "d911811f8b9b9ac8",
+    "apres": "aa1172a26c161d16",
+    "lots": 1,
+    "messages": 1,
+    "ecartes": 0,
+    "pressions": [
+     {
+      "type": "prelevement",
+      "lignee": 33,
+      "zone": 10,
+      "part": 8.26396552826281e-7
+     },
+     {
+      "type": "prelevement",
+      "lignee": 36,
+      "zone": 10,
+      "part": 4.6725111664295346e-7
+     },
+     {
+      "type": "prelevement",
+      "lignee": 57,
+      "zone": 10,
+      "part": 0.000007010535411585707
+     }
+    ],
+    "vecu": {
+     "33:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "36:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "57:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     }
+    },
+    "duree_ms": 214107,
+    "duree_cycles_ms": 208891,
+    "cycles_ms": [
+     10214,
+     8245,
+     8285,
+     8525,
+     8225,
+     8309,
+     8584,
+     7567,
+     7806,
+     7575,
+     60373,
+     8384,
+     54196
+    ],
+    "coeurs": 4,
+    "memoire_mo": 1469
+   }
+  },
+  {
+   "j": 29,
+   "panne": null,
+   "code": 0,
+   "sortie": "orvane-v2 · cycles 2378 à 2390 (1 jour de 13) · 1 lot(s), 1 message(s), 0 événement(s) écarté(s) · 238 taxons, 1946 plantes · 57.7 Mo publiés · 162 s, 1458 Mo de mémoire au plus",
+   "s": 162,
+   "lots": 6,
+   "cycle": 2390,
+   "journal": {
+    "date": "2026-12-31T03:30:00.000Z",
+    "de": 2377,
+    "a": 2390,
+    "jours": 1,
+    "cycles": 13,
+    "avant": "aa1172a26c161d16",
+    "apres": "2199d189c4386919",
+    "lots": 1,
+    "messages": 1,
+    "ecartes": 0,
+    "pressions": [
+     {
+      "type": "prelevement",
+      "lignee": 33,
+      "zone": 10,
+      "part": 9.448246695902559e-7
+     },
+     {
+      "type": "prelevement",
+      "lignee": 36,
+      "zone": 10,
+      "part": 4.486067630444284e-7
+     },
+     {
+      "type": "prelevement",
+      "lignee": 57,
+      "zone": 10,
+      "part": 0.000009676530072515092
+     }
+    ],
+    "vecu": {
+     "33:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "36:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "57:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     }
+    },
+    "duree_ms": 162324,
+    "duree_cycles_ms": 156896,
+    "cycles_ms": [
+     10113,
+     8945,
+     8051,
+     7821,
+     7671,
+     7903,
+     7381,
+     7063,
+     7149,
+     7140,
+     7436,
+     7666,
+     60077
+    ],
+    "coeurs": 4,
+    "memoire_mo": 1458
+   }
+  },
+  {
+   "j": 30,
+   "panne": null,
+   "code": 0,
+   "sortie": "orvane-v2 · cycles 2391 à 2403 (1 jour de 13) · 1 lot(s), 1 message(s), 0 événement(s) écarté(s) · 238 taxons, 1956 plantes · 58.6 Mo publiés · 203 s, 1464 Mo de mémoire au plus",
+   "s": 203,
+   "lots": 6,
+   "cycle": 2403,
+   "journal": {
+    "date": "2027-01-01T03:30:00.000Z",
+    "de": 2390,
+    "a": 2403,
+    "jours": 1,
+    "cycles": 13,
+    "avant": "2199d189c4386919",
+    "apres": "d3d129e8ee6b9595",
+    "lots": 1,
+    "messages": 1,
+    "ecartes": 0,
+    "pressions": [
+     {
+      "type": "prelevement",
+      "lignee": 33,
+      "zone": 10,
+      "part": 0.000001294112555805496
+     },
+     {
+      "type": "prelevement",
+      "lignee": 36,
+      "zone": 10,
+      "part": 6.275622163353185e-7
+     },
+     {
+      "type": "prelevement",
+      "lignee": 57,
+      "zone": 10,
+      "part": 0.000010388221077298073
+     }
+    ],
+    "vecu": {
+     "33:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "36:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     },
+     "57:10": {
+      "rencontres": 5,
+      "prises": 4,
+      "blessures": 0,
+      "dispositif": 0,
+      "distance": 4,
+      "effarouchements": 0,
+      "nourrissages": 0,
+      "pillages": 0,
+      "attaques": 0,
+      "tombes": 0,
+      "comptes": 1,
+      "jeux": 1
+     }
+    },
+    "duree_ms": 202738,
+    "duree_cycles_ms": 197297,
+    "cycles_ms": [
+     10324,
+     8907,
+     8028,
+     7986,
+     7781,
+     6954,
+     6968,
+     7238,
+     7396,
+     55997,
+     8674,
+     8433,
+     50123
+    ],
+    "coeurs": 4,
+    "memoire_mo": 1464
+   }
+  }
+ ],
+ "journal": [
+  {
+   "de": 2000,
+   "a": 2013,
+   "avant": "006a74facf57314f",
+   "apres": "a0d3c85c04d6823a",
+   "lots": 0,
+   "duree_ms": 154819
+  },
+  {
+   "de": 2013,
+   "a": 2026,
+   "avant": "a0d3c85c04d6823a",
+   "apres": "4ce1348c9e459a50",
+   "lots": 1,
+   "duree_ms": 189065
+  },
+  {
+   "de": 2026,
+   "a": 2039,
+   "avant": "4ce1348c9e459a50",
+   "apres": "21fba8de91c21ab4",
+   "lots": 1,
+   "duree_ms": 149669
+  },
+  {
+   "de": 2039,
+   "a": 2052,
+   "avant": "21fba8de91c21ab4",
+   "apres": "e665d1d332925edd",
+   "lots": 1,
+   "duree_ms": 203486
+  },
+  {
+   "de": 2052,
+   "a": 2065,
+   "avant": "e665d1d332925edd",
+   "apres": "e5611f35d32bb20a",
+   "lots": 1,
+   "duree_ms": 151721
+  },
+  {
+   "de": 2065,
+   "a": 2091,
+   "avant": "e5611f35d32bb20a",
+   "apres": "d586c4b83f773ab9",
+   "lots": 2,
+   "duree_ms": 296115
+  },
+  {
+   "de": 2091,
+   "a": 2104,
+   "avant": "d586c4b83f773ab9",
+   "apres": "6811907407ae5b0d",
+   "lots": 1,
+   "duree_ms": 196931
+  },
+  {
+   "de": 2104,
+   "a": 2117,
+   "avant": "6811907407ae5b0d",
+   "apres": "8a544ac87f59737d",
+   "lots": 1,
+   "duree_ms": 148353
+  },
+  {
+   "de": 2117,
+   "a": 2130,
+   "avant": "8a544ac87f59737d",
+   "apres": "81338c0c9f63b0fd",
+   "lots": 1,
+   "duree_ms": 198949
+  },
+  {
+   "de": 2130,
+   "a": 2143,
+   "avant": "81338c0c9f63b0fd",
+   "apres": "ee2f6dcb48b36d08",
+   "lots": 1,
+   "duree_ms": 152433
+  },
+  {
+   "de": 2143,
+   "a": 2156,
+   "avant": "ee2f6dcb48b36d08",
+   "apres": "b932062cbe02f6db",
+   "lots": 1,
+   "duree_ms": 215293
+  },
+  {
+   "de": 2156,
+   "a": 2169,
+   "avant": "b932062cbe02f6db",
+   "apres": "03208484017cc7c8",
+   "lots": 1,
+   "duree_ms": 157393
+  },
+  {
+   "de": 2169,
+   "a": 2182,
+   "avant": "03208484017cc7c8",
+   "apres": "9b1c262ad506b4a3",
+   "lots": 1,
+   "duree_ms": 202560
+  },
+  {
+   "de": 2182,
+   "a": 2208,
+   "avant": "9b1c262ad506b4a3",
+   "apres": "05e1046d21855a6f",
+   "lots": 1,
+   "duree_ms": 311535
+  },
+  {
+   "de": 2208,
+   "a": 2221,
+   "avant": "05e1046d21855a6f",
+   "apres": "b76a30770028749c",
+   "lots": 1,
+   "duree_ms": 167938
+  },
+  {
+   "de": 2221,
+   "a": 2234,
+   "avant": "b76a30770028749c",
+   "apres": "fc3802a9a39dc4e8",
+   "lots": 1,
+   "duree_ms": 214547
+  },
+  {
+   "de": 2234,
+   "a": 2247,
+   "avant": "fc3802a9a39dc4e8",
+   "apres": "6af1c4c3e6410f39",
+   "lots": 1,
+   "duree_ms": 162703
+  },
+  {
+   "de": 2247,
+   "a": 2260,
+   "avant": "6af1c4c3e6410f39",
+   "apres": "7b7bfefe6b7a9630",
+   "lots": 1,
+   "duree_ms": 214133
+  },
+  {
+   "de": 2260,
+   "a": 2286,
+   "avant": "7b7bfefe6b7a9630",
+   "apres": "4385654b2d4bf5fd",
+   "lots": 1,
+   "duree_ms": 322748
+  },
+  {
+   "de": 2286,
+   "a": 2299,
+   "avant": "4385654b2d4bf5fd",
+   "apres": "dc9a40fefea9f4b3",
+   "lots": 1,
+   "duree_ms": 173770
+  },
+  {
+   "de": 2299,
+   "a": 2312,
+   "avant": "dc9a40fefea9f4b3",
+   "apres": "b0a228a7546e0f9c",
+   "lots": 1,
+   "duree_ms": 241322
+  },
+  {
+   "de": 2312,
+   "a": 2325,
+   "avant": "b0a228a7546e0f9c",
+   "apres": "ce7a9e969221452b",
+   "lots": 1,
+   "duree_ms": 179727
+  },
+  {
+   "de": 2325,
+   "a": 2338,
+   "avant": "ce7a9e969221452b",
+   "apres": "41403ee0a3859b1f",
+   "lots": 1,
+   "duree_ms": 163382
+  },
+  {
+   "de": 2338,
+   "a": 2351,
+   "avant": "41403ee0a3859b1f",
+   "apres": "dfb9ca368ccd1da0",
+   "lots": 1,
+   "duree_ms": 215427
+  },
+  {
+   "de": 2351,
+   "a": 2364,
+   "avant": "dfb9ca368ccd1da0",
+   "apres": "d911811f8b9b9ac8",
+   "lots": 1,
+   "duree_ms": 159694
+  },
+  {
+   "de": 2364,
+   "a": 2377,
+   "avant": "d911811f8b9b9ac8",
+   "apres": "aa1172a26c161d16",
+   "lots": 1,
+   "duree_ms": 214107
+  },
+  {
+   "de": 2377,
+   "a": 2390,
+   "avant": "aa1172a26c161d16",
+   "apres": "2199d189c4386919",
+   "lots": 1,
+   "duree_ms": 162324
+  },
+  {
+   "de": 2390,
+   "a": 2403,
+   "avant": "2199d189c4386919",
+   "apres": "d3d129e8ee6b9595",
+   "lots": 1,
+   "duree_ms": 202738
+  }
+ ]
+}
