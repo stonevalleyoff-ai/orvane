@@ -2,7 +2,7 @@
 
 ## Amorcer le monde
 
-Le monde d'Orvane est déjà là, et tous les jeux s'y branchent (`hebergement/LISEZ-MOI.md`) : ce chapitre sert à faire **un autre monde**, pour essayer son jeu à part ou pour une autre histoire. Avant le premier cycle, il lui faut une **amorce** : un instantané de génération 0. Deux façons :
+Le monde d'Orvane est déjà là, et tous les jeux s'y branchent (`hebergement/LISEZ-MOI.md`) : ce chapitre sert à faire **un autre monde**, pour essayer son jeu à part ou pour une autre histoire. Chez soi, pour essayer, la licence le permet ; un autre monde ouvert à des joueurs demande l'accord écrit de StoneValley ([LICENSE](../LICENSE), articles 3.2 et 5). Avant le premier cycle, il lui faut une **amorce** : un instantané de génération 0. Deux façons :
 
 - **depuis votre bestiaire** : un script qui lit vos espèces et en fait des taxons (`traducteurs/stone-valley/generer-generation-0.js` est l'exemple : masse depuis la taille, régime, longévité et maturité depuis vos valeurs, niche depuis vos biomes, populations proportionnelles à votre densité). Les variantes rares de votre jeu étaient des *taux par naissance* : posez-les comme des fréquences installées réalistes (0,4 % par robe, 0,1 % par forme) et laissez le profil les rendre rares à l'écran ;
 - **à la main** : un bestiaire d'auteur, écrit directement dans le format de l'instantané ;

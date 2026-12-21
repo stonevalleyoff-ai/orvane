@@ -13,7 +13,7 @@ npm install github:stonevalleyoff-ai/orvane#v1.1.0
 
 ## [À venir]
 
-Rien encore.
+- **La licence change** : Orvane passe de PolyForm Shield 1.0.0 à la **licence de branchement Orvane** (`LICENSE`). Brancher un jeu, même commercial ou au code fermé, reste gratuit, ainsi que copier dans le jeu les pièces de branchement ; en échange, un jeu branché renvoie les pressions de ses joueurs au monde qu'il lit. Le reste du code ne se réutilise plus sans accord écrit. La page d'inscription demande d'accepter la licence. Ce qui a été publié avant, dont les versions 1.0.0 et 1.1.0, reste sous PolyForm Shield 1.0.0. Les données du monde réel (l'Europe, Isle Royale) et les polices gardent la licence de leur source.
 
 ## [1.1.0] — 2026-11-27
 

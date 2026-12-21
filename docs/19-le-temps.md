@@ -33,6 +33,8 @@ Seule, l'action ferait donc tourner le monde d'Orvane chaque jour vers 03:17 UTC
 
 `moteur/solo.js`. Le monde solo vit dans le jeu même : le navigateur du joueur, son téléphone, un serveur de jeu. Il part d'un instantané publié, le monde d'Orvane tel qu'il est ce jour-là, ou d'un monde à soi. C'est ensuite une copie qui vit sa vie, et rien n'en part vers le monde partagé.
 
+La licence le permet à un jeu branché, celui qui renvoie par ailleurs les pressions de ses joueurs. Un jeu qui n'aurait que son monde solo, sans rien renvoyer, ou qui partirait d'un monde à soi, demande l'accord écrit de StoneValley ([LICENSE](../LICENSE), articles 3.2 et 4).
+
 ```js
 const S = OrvaneSolo.creer(instantane, { periode: '10m' });     // un monde solo, parti de l'instantané publié
 OrvaneSolo.noter(S, { taxon, biome, action: 'prelevement', n: 1 });   // ce que fait le joueur (le format des lots, docs/4)
