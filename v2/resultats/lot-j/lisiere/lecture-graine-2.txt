@@ -1,0 +1,3 @@
+publié : {"agressivite":0,"attitude":null,"attrait":0,"cycle":2010,"epreuves":96,"exposition":0.13,"habitat":"savane","habituation":0,"jeune":{"mefiance":0.011},"mefiance":0.022,"neophobie":0.461,"traque":0,"zone":9}
+contrat orvane-v2/1.5 ; le monde annonce sa mémoire : true ; habitat savane
+lieu savane : dispositions {"agressivite":0,"attitude":"","attrait":0,"habituation":0,"mefiance":0.022,"neophobie":0.461,"traque":0} ; populations ["?:0.022"] ; neutres ? false

@@ -30,7 +30,7 @@ function creer(source, opt = {}) {
   etat.monde = { ...etat.monde, id, nom: opt.nom || `${source.monde?.nom || id} (solo)`, ne: new Date(maintenant).toISOString(), solo: { depuis: source.monde?.id || null, cycle: source.cycle?.n ?? 0 } };
   if (opt.graine != null) etat.monde.graine = opt.graine;
   // un instantané publié est par biome : ce qu'il garde des parcelles n'est qu'un décompte, que le monde solo n'a pas à porter
-  if (!etat.monde.parcelles?.types) { delete etat.monde.parcelles; delete etat.parcelles; if (etat.monde.mere) delete etat.monde.mere.parcelle; etat.taxons.forEach(t => t.populations.forEach(p => delete p.parcelles)); }
+  if (!etat.monde.parcelles?.types) { delete etat.monde.parcelles; delete etat.parcelles; if (etat.monde.mere) delete etat.monde.mere.parcelle; etat.taxons.forEach(t => t.populations.forEach(p => { delete p.parcelles; delete p.infection_par_parcelle; })); }
   // (docs/17) les plantes sont publiées à part : avec flore.json (opt.flore), le monde solo a sa flore ; sans, il tourne sans elle
   if (opt.flore?.taxons?.length) { const ids = new Set(etat.taxons.map(t => t.id)); etat.taxons.push(...clone(opt.flore.taxons).filter(t => !ids.has(t.id))); etat.catalogue = { ...etat.catalogue, flore: opt.flore.catalogue?.flore || etat.catalogue?.flore }; }
   else if (!etat.taxons.some(t => t.plan?.regime === 'vegetal')) { delete etat.monde.flore; etat.taxons.forEach(t => t.populations.forEach(p => { delete p.nourriture; delete p.recouvrement; })); }
@@ -49,7 +49,10 @@ function un(S, ms) {
   const lots = S.notes.length ? [{ monde: S.etat.monde.id, source: { jeu: 'solo', compte: 'joueur' }, familles: ['animale', 'synthetique', 'vegetale'], evenements: S.notes }] : [];
   const vue = Parcelles.regrouper(S.etat), r = Tampon.agreger(lots, vue, S.profil, S.tampon);
   S.tampon = r.etat; S.notes = [];
-  S.etat = Orvane.cycle(S.etat, Parcelles.repartir(r.pressions, S.etat, Parcelles.localiser(lots, S.etat)), { duree_ms: ms });
+  // (docs/52) un monde au calendrier vit ses jours : chaque cycle avance sa date d'un jour (de monde.temps.jours), quelle que soit la
+  // période réelle d'un cycle solo ; l'accéléré ne change que le nombre de jours qui passent par minute
+  const cal = S.etat.monde?.calendrier && S.etat.monde?.temps?.jours > 0 ? S.etat.monde.temps.jours * 864e5 : null;
+  S.etat = Orvane.cycle(S.etat, Parcelles.repartir(r.pressions, S.etat, Parcelles.localiser(lots, S.etat)), { duree_ms: cal ?? ms });
   return S.etat.evenements || [];
 }
 function cycles(S, n) { const ev = []; for (let k = 0; k < Math.max(0, n | 0); k++) ev.push(...un(S, S.periode)); return ev; }

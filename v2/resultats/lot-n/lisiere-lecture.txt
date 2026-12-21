@@ -1,0 +1,16 @@
+# Lisière (68b2259, Godot 4.3) lit la mémoire publiée par lisierej.js (graine 1, cycle 2 010, lignée 332, zone 89) : resultats/lot-j/diagnostic/lit-dispositions.gd
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+publié : {"agressivite":0.034,"attitude":null,"attrait":0,"cycle":2010,"epreuves":96,"exposition":0.13,"habitat":"marais","habituation":0,"jeune":{"mefiance":0},"mefiance":0.001,"neophobie":0.513,"traque":0,"zone":89}
+contrat orvane-v2/1.5 ; le monde annonce sa mémoire : true ; habitat marais
+lieu foret : dispositions {"agressivite":0,"attitude":"","attrait":0,"habituation":0,"mefiance":0,"neophobie":0.5,"traque":0} ; populations ["?:0"] ; neutres ? true
+lieu desert : dispositions {"agressivite":0,"attitude":"","attrait":0,"habituation":0,"mefiance":0,"neophobie":0.5,"traque":0} ; populations ["?:0"] ; neutres ? true
+lieu lande : dispositions {"agressivite":0,"attitude":"","attrait":0,"habituation":0,"mefiance":0,"neophobie":0.5,"traque":0} ; populations ["?:0"] ; neutres ? true
+lieu grotte : dispositions {"agressivite":0,"attitude":"","attrait":0,"habituation":0,"mefiance":0,"neophobie":0.5,"traque":0} ; populations ["?:0"] ; neutres ? true
+lieu montagne : dispositions {"agressivite":0,"attitude":"","attrait":0,"habituation":0,"mefiance":0,"neophobie":0.5,"traque":0} ; populations ["?:0"] ; neutres ? true
+lieu banquise : dispositions {"agressivite":0,"attitude":"","attrait":0,"habituation":0,"mefiance":0,"neophobie":0.5,"traque":0} ; populations ["?:0"] ; neutres ? true
+lieu marais : dispositions {"agressivite":0.034,"attitude":"","attrait":0,"habituation":0,"mefiance":0.001,"neophobie":0.513,"traque":0} ; populations ["?:0.001"] ; neutres ? false
+lieu maquis : dispositions {"agressivite":0,"attitude":"","attrait":0,"habituation":0,"mefiance":0,"neophobie":0.5,"traque":0} ; populations ["?:0"] ; neutres ? true
+lieu prairie : dispositions {"agressivite":0,"attitude":"","attrait":0,"habituation":0,"mefiance":0,"neophobie":0.5,"traque":0} ; populations ["?:0"] ; neutres ? true
+lieu steppe : dispositions {"agressivite":0,"attitude":"","attrait":0,"habituation":0,"mefiance":0,"neophobie":0.5,"traque":0} ; populations ["?:0"] ; neutres ? true
+lieu taiga : dispositions {"agressivite":0,"attitude":"","attrait":0,"habituation":0,"mefiance":0,"neophobie":0.5,"traque":0} ; populations ["?:0"] ; neutres ? true
+lieu desert-froid : dispositions {"agressivite":0,"attitude":"","attrait":0,"habituation":0,"mefiance":0,"neophobie":0.5,"traque":0} ; populations ["?:0"] ; neutres ? true

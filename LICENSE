@@ -1,4 +1,4 @@
-Licence de branchement Orvane — version 1.0, du 18 novembre 2026
+Licence de branchement Orvane — version 1.0, du 21 décembre 2026
 Copyright © StoneValley. Tous droits réservés, sauf ce que cette licence permet.
 
 Orvane est publié pour qu'on puisse le lire et y brancher un jeu, pas pour être réutilisé. En échange du
@@ -7,9 +7,9 @@ monde qu'il reçoit, chaque jeu branché renvoie ce que ses joueurs y font.
 
 1. Les mots de cette licence
 
-« Orvane » : le logiciel de ce dépôt (le moteur, le tampon, les outils, l'hébergement, l'observatoire,
-les bancs, la documentation) et tout ce qu'il publie (le site, les mondes, leurs instantanés, leurs
-morceaux, leurs planches, leur herbier).
+« Orvane » : le logiciel de ce dépôt (le moteur, sa V2 comprise, le tampon, les outils, l'hébergement,
+l'observatoire, les bancs, la documentation) et tout ce qu'il publie (le site, les mondes, leurs
+instantanés, leurs morceaux, leurs planches, leur herbier).
 
 « le Monde » : un monde qu'Orvane héberge et publie, d'abord le monde d'Orvane, tel qu'il est publié à
 l'adresse https://stonevalleyoff-ai.github.io/orvane/.
@@ -18,14 +18,16 @@ l'adresse https://stonevalleyoff-ai.github.io/orvane/.
 de jeu), qui tire ses créatures du Monde et qui respecte l'article 4.
 
 « les Pièces de branchement » : les dossiers schemas/, types/, tampon/, kits/ et traducteurs/exemple/ ;
-les fichiers index.js, outils/verifier.js, outils/banc-traducteur.js, outils/types.js,
-monde/silhouette.js et monde/herbier.js ; et la documentation qui explique comment brancher un jeu
-(BRANCHER-UN-JEU.md, CONNECT-A-GAME.md, docs/).
+les fichiers index.js, outils/verifier.js, outils/banc-traducteur.js, outils/types.js, outils/fiches.js,
+monde/silhouette.js, monde/herbier.js et monde/fiche.js ; le contrat de la V2 (v2/contrat/ et
+v2/contrat.js) ; et la documentation qui explique comment brancher un jeu (BRANCHER-UN-JEU.md,
+CONNECT-A-GAME.md, docs/, v2/CONTRAT.md).
 
 « les Contenus du Monde » : ce que le Monde publie : ses lignées, leurs noms, leurs valeurs, leurs
 silhouettes, ses planches, son herbier, sa chronique, son muséum.
 
-« les Pressions » : les lots que décrivent schemas/pression.schema.json, docs/4 et docs/50.
+« les Pressions » : les lots que décrivent schemas/pression.schema.json, docs/4 et docs/50 ou, pour un
+monde de la V2, v2/CONTRAT.md.
 
 
 2. Le principe
@@ -50,7 +52,9 @@ Orvane et vérifier ce qu'il fait.
   d) utiliser dans le jeu le paquet orvane (index.js et ce qu'il charge, le moteur compris), y compris
      pour y faire vivre une copie du Monde (le monde solo, moteur/solo.js), à condition de ne pas
      modifier le moteur, de ne pas l'extraire du jeu et de ne pas le proposer séparément ;
-  e) développer et essayer le jeu en déposant ses lots dans le monde d'essai (« essai »).
+  e) développer et essayer le jeu : déposer ses lots dans le monde d'essai (« essai »), et faire tourner
+     les outils du dépôt sur ses propres machines, le moteur et l'hébergement compris, par exemple pour
+     rejouer ses lots sur une copie du Monde (docs/5). Rien de cela n'est ouvert à des joueurs.
 
 
 4. La contrepartie : renvoyer les Pressions
@@ -80,7 +84,7 @@ Sauf accord écrit de StoneValley :
      Orvane, ou une partie d'Orvane, en dehors de l'article 3 : notamment le moteur, la genèse, la
      fusion, l'hébergement, l'observatoire, les bancs et les mondes ;
   b) faire tourner le moteur hors d'un Jeu branché, ou y faire vivre un autre monde qu'une copie du
-     Monde ;
+     Monde, sauf pour les essais de l'article 3.2 e) ;
   c) se servir d'Orvane, de son code ou des Contenus du Monde pour créer ou fournir un produit qui lui
      fait concurrence : un autre moteur d'écosystème ou d'évolution, un autre monde partagé où brancher
      des jeux, une copie d'Orvane sous un autre nom ;
@@ -105,8 +109,9 @@ l'article 5 met fin à la licence sans délai.
 
 8. Les versions d'avant
 
-Ce qui a été publié avant le 18 novembre 2026 l'a été sous la licence PolyForm Shield 1.0.0 ; les copies
-obtenues avant cette date restent sous cette licence. Tout ce qui est publié depuis l'est sous celle-ci.
+Ce qui a été publié avant que ce fichier ne porte cette licence, sur la branche main du dépôt, l'a été
+sous la licence PolyForm Shield 1.0.0, dont les versions 1.0.0 et 1.1.0 d'Orvane : les copies obtenues
+sous cette licence y restent. Tout ce qui est publié depuis l'est sous celle-ci.
 StoneValley peut publier une version nouvelle de cette licence : elle vaut pour ce qui est publié
 ensuite.
 
@@ -136,28 +141,32 @@ aide à le lire et n'a pas de valeur juridique.
 Pour tout usage que cette licence ne permet pas, demandez l'accord de StoneValley :
 https://github.com/stonevalleyoff-ai/orvane/issues
 
-Les éléments de tiers gardent leur licence : les polices de jeux/lisiere/polices/ sont sous la SIL Open
-Font License 1.1.
+Les éléments de tiers gardent leur licence, et celle-ci n'y ajoute aucune restriction : les polices de
+jeux/lisiere/polices/ sont sous la SIL Open Font License 1.1 ; les données du monde réel (mondes/europe/,
+v2/europe/, etalon/experiences/) sont sous la licence de leur source, que donnent leurs fichiers et
+mondes/europe/sources.json. Un jeu qui montre ces données crédite leurs sources.
 
 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-Orvane Connection Licence — version 1.0, 18 November 2026 (English translation, not legally binding;
+Orvane Connection Licence — version 1.0, 21 December 2026 (English translation, not legally binding;
 only the French text above is)
 Copyright © StoneValley. All rights reserved, except what this licence allows.
 
 Orvane is published so that people can read it and connect a game to it, not to be reused. In return for
 the world it receives, each connected game sends back what its players do in it.
 
-1. Terms. "Orvane": the software in this repository and everything it publishes (site, worlds,
-snapshots, pieces, plates, herbarium). "The World": a world Orvane hosts and publishes, first of all the
-world of Orvane at https://stonevalleyoff-ai.github.io/orvane/. "A Connected Game": a game, app or
-interactive service registered on Orvane (it has a game key), that draws its creatures from the World
-and complies with section 4. "The Connection Pieces": schemas/, types/, tampon/, kits/,
+1. Terms. "Orvane": the software in this repository (its V2 engine included) and everything it publishes
+(site, worlds, snapshots, pieces, plates, herbarium). "The World": a world Orvane hosts and publishes,
+first of all the world of Orvane at https://stonevalleyoff-ai.github.io/orvane/. "A Connected Game": a
+game, app or interactive service registered on Orvane (it has a game key), that draws its creatures from
+the World and complies with section 4. "The Connection Pieces": schemas/, types/, tampon/, kits/,
 traducteurs/exemple/, index.js, outils/verifier.js, outils/banc-traducteur.js, outils/types.js,
-monde/silhouette.js, monde/herbier.js, and the documentation on connecting a game. "World Content":
+outils/fiches.js, monde/silhouette.js, monde/herbier.js, monde/fiche.js, the V2 contract (v2/contrat/,
+v2/contrat.js), and the documentation on connecting a game (v2/CONTRAT.md included). "World Content":
 what the World publishes (lineages, names, values, silhouettes, plates, herbarium, chronicle, museum).
-"Pressures": the batches described in schemas/pression.schema.json, docs/4 and docs/50.
+"Pressures": the batches described in schemas/pression.schema.json, docs/4 and docs/50 or, for a V2
+world, v2/CONTRAT.md.
 
 2. Principle. Orvane belongs to StoneValley. Anything this licence does not expressly allow requires
 StoneValley's written consent.
@@ -171,7 +180,9 @@ show players the lineages and what happens to them; (c) copy the Connection Piec
 them and ship them with it, as source or compiled; (d) use the orvane package (index.js and what it
 loads, engine included) in the game, including to run a copy of the World (the solo world,
 moteur/solo.js), provided the engine is not modified, not extracted from the game and not offered
-separately; (e) develop and test the game by depositing its batches in the test world ("essai").
+separately; (e) develop and test the game: deposit its batches in the test world ("essai"), and run the
+repository's tools on its own machines, engine and hosting included, for instance to replay its batches
+on a copy of the World (docs/5). None of this is open to players.
 
 4. In return: send the Pressures back. The World is shared: every game that uses it gives back what its
 players do in it. A Connected Game: (a) deposits, with its own game key and into the World it reads, its
@@ -190,9 +201,10 @@ World, needs StoneValley's written consent.
 translating, adapting, redistributing, selling, renting or sublicensing Orvane or any part of it outside
 section 3, in particular the engine, the genesis, the fusion, the hosting, the observatory, the benches
 and the worlds; (b) running the engine outside a Connected Game, or running any world in it other than a
-copy of the World; (c) using Orvane, its code or World Content to create or provide a competing product:
-another ecosystem or evolution engine, another shared world for games to connect to, a renamed copy of
-Orvane; (d) removing or altering StoneValley's and this licence's notices.
+copy of the World, except for the tests of section 3.2 (e); (c) using Orvane, its code or World Content
+to create or provide a competing product: another ecosystem or evolution engine, another shared world
+for games to connect to, a renamed copy of Orvane; (d) removing or altering StoneValley's and this
+licence's notices.
 
 6. Notices. Each Connection Piece copied into a game keeps, or is given, at its top or next to it:
 "Copyright StoneValley — Orvane Connection Licence
@@ -204,21 +216,24 @@ within 30 days, the licence ends for that game: it stops reading the World and d
 Connection Pieces and the package, and StoneValley may suspend its key. A deliberate breach of section 5
 ends the licence at once.
 
-8. Earlier versions. What was published before 18 November 2026 was published under PolyForm Shield
-1.0.0; copies obtained before that date remain under it. Everything published since is under this
-licence. StoneValley may publish a new version of this licence; it applies to what is published after it.
+8. Earlier versions. What was published before this file carried this licence, on the repository's main
+branch, was published under PolyForm Shield 1.0.0, including Orvane versions 1.0.0 and 1.1.0: copies
+obtained under that licence remain under it. Everything published since is under this licence.
+StoneValley may publish a new version of this licence; it applies to what is published after it.
 
 9. Statutory rights. Nothing here removes what the law grants a lawful user of software (in France,
 article L122-6-1 of the Intellectual Property Code).
 
-10. No warranty. Orvane and the World are provided as is, without warranty, to the extent the law allows.
-StoneValley is not liable for damage arising from their use, within the limits the law allows. The World
-may change, pause or stop.
+10. No warranty. Orvane and the World are provided as is, without warranty, to the extent the law
+allows. StoneValley is not liable for damage arising from their use, within the limits the law allows.
+The World may change, pause or stop.
 
 11. Governing law. French law. The French text is the binding one.
 
 12. Other uses. For any use this licence does not allow, ask StoneValley:
 https://github.com/stonevalleyoff-ai/orvane/issues
 
-Third-party elements keep their own licence: the fonts in jeux/lisiere/polices/ are under the SIL Open
-Font License 1.1.
+Third-party elements keep their own licence, and this one adds no restriction to them: the fonts in
+jeux/lisiere/polices/ are under the SIL Open Font License 1.1; real-world data (mondes/europe/,
+v2/europe/, etalon/experiences/) is under the licence of its source, given in those files and in
+mondes/europe/sources.json. A game that shows this data credits its sources.

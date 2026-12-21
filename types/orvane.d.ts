@@ -1,12 +1,46 @@
 // Orvane — les types du contrat. Fichier ÉCRIT par outils/types.js d'après schemas/*.schema.json : ne pas le modifier à la main.
-// Un traducteur TypeScript : import type { Instantane, Lot, Profil } from './orvane';  — en JavaScript : /** @type {import('./orvane').Instantane} */
+// Un traducteur TypeScript : import type { Instantane, Lot, Profil, Bilan } from './orvane';  — en JavaScript : /** @type {import('./orvane').Instantane} */
 // Chaque champ porte la description de son schéma. Les noms restent ceux du contrat (en français) ; docs/glossary.md les traduit.
 
 export type InstantaneUnite = number;
 
+/** (docs/52) Où est ce lieu sur la Terre, dans un monde réel (outils/terre/) : sa position, son pays, son fuseau horaire (l'heure locale d'un joueur qui le joue), son altitude, sa surface. */
+export type InstantaneLieuReel = {
+  lat?: number;
+  lon?: number;
+  /** La cellule H3 dont il est une part. */
+  h3?: string;
+  pays?: string;
+  region?: string;
+  /** Le fuseau horaire IANA (Europe/Paris). */
+  fuseau?: string;
+  altitude_m?: number;
+  relief_m?: number;
+  surface_km2?: number;
+  couvert_arbre?: number;
+  profondeur_m?: number;
+};
+
+/** (docs/52) La saison d'un lieu ce jour : la phase de SON année (0 : le cœur de son hiver), son nom, sa production du jour (1 en moyenne sur l'année). */
+export type InstantaneSaisonLieu = {
+  phase: InstantaneUnite;
+  nom: "hiver" | "printemps" | "été" | "automne";
+  production?: number;
+};
+
+/** (docs/52) Le soleil d'un lieu ce jour : la durée du jour (heures), le midi, le lever et le coucher en heure UTC (« HH:MM ») ; nuit_polaire ou soleil_de_minuit quand il ne se lève ou ne se couche pas. */
+export type InstantaneSoleil = {
+  jour_h?: number;
+  midi_utc?: string;
+  lever_utc?: string;
+  coucher_utc?: string;
+  nuit_polaire?: boolean;
+  soleil_de_minuit?: boolean;
+};
+
 /** Orvane — instantané (sortie du moteur) — L'état du vivant d'un monde à un cycle donné. Orvane ne connaît aucun jeu : tout est biologie abstraite. Le traducteur du jeu lit ce fichier et en fait des données jouables. */
 export interface Instantane {
-  /** Version du contrat, MAJEUR.MINEUR : « 1.0 » depuis le 7 novembre 2026 (« 0.1 » avant ; docs/43). Même majeur, rien ne casse : un jeu ignore ce qu'il ne connaît pas. */
+  /** Version du contrat, MAJEUR.MINEUR : « 1.1 » depuis le 27 novembre 2026 (« 1.0 » depuis le 7 novembre, « 0.1 » avant ; docs/43). Même majeur, rien ne casse : un jeu ignore ce qu'il ne connaît pas. */
   orvane: string;
   monde: {
     /** Un monde par jeu : identifiant stable du monde. */
@@ -26,7 +60,7 @@ export interface Instantane {
     };
     /** La naissance du monde (le premier cycle, posé par hebergement/cycle.js). Avec l'id, c'est l'identité d'un monde : un monde refait de zéro garde son id mais change de date — les traducteurs repartent alors de sa nouvelle génération 0. */
     ne?: string;
-    /** Les règles du moteur propres à ce monde (REGLES de moteur/orvane.js), choisies par sa genèse : elles valent pour chacun de ses cycles, où qu'il tourne. */
+    /** Les règles du moteur propres à ce monde (REGLES de moteur/orvane.js), choisies par sa genèse : elles valent pour chacun de ses cycles, où qu'il tourne. Sous le nom d'un mécanisme (climat, meteo, flore, dietes, memoire…, celui de son module), les règles de ce mécanisme dans ce monde : elles complètent, d'un niveau, celles du module (docs/59). */
     regles?: {
       [cle: string]: unknown;
     };
@@ -159,6 +193,27 @@ export interface Instantane {
     climat?: {
       [cle: string]: unknown;
     };
+    /** (docs/52) Le pas de temps d'un monde au jour : un cycle vaut « jours » jours ; le moteur met ses constantes à l'échelle (pas = jours / reference, 120 par défaut). Les durées d'un plan restent en cycles. */
+    temps?: {
+      jours?: number;
+      reference?: number;
+    };
+    /** (docs/52) Un monde au calendrier : chaque cycle a sa date, chaque lieu sa saison (celle de son climat ou de sa latitude), son soleil ; la lune passe. */
+    calendrier?: {
+      hemisphere?: "nord" | "sud";
+    };
+    /** (docs/56) Les hommes d'un monde réel : pour chaque espèce chassée, sa saison (deux dates MM-JJ, qui peuvent passer le 1er janvier) et la part de son effectif que la chasse prend sur la saison, pays par pays (lieu.pays). Le moteur l'ôte jour après jour, comme le retrait d'un jeu. */
+    hommes?: {
+      especes?: {
+        [cle: string]: {
+          saison?: string[];
+          taux?: {
+            [cle: string]: number;
+          };
+        };
+      };
+      sources?: string[];
+    };
     /** (docs/45) La météo : depuis quand chaque lieu a son temps du cycle. */
     meteo?: {
       depuis?: number;
@@ -201,6 +256,14 @@ export interface Instantane {
     date: string;
     /** Nombre d'événements de pression intégrés dans ce cycle. */
     pressions_recues?: number;
+    /** (docs/52) Dans un monde au calendrier : le jour que ce cycle a vécu (AAAA-MM-JJ, UTC). */
+    jour?: string;
+    /** (docs/52) La lune ce jour : sa phase (0 nouvelle, 0,5 pleine), la part éclairée, son nom. */
+    lune?: {
+      phase?: InstantaneUnite;
+      eclairee?: InstantaneUnite;
+      nom?: string;
+    };
     saison?: {
       phase: InstantaneUnite;
       nom: "hiver" | "printemps" | "été" | "automne";
@@ -236,6 +299,17 @@ export interface Instantane {
       humidite?: number;
       capacite?: number;
     };
+    lieu?: InstantaneLieuReel;
+    /** (docs/52) Les normales mensuelles d'un lieu réel (1991–2020) : 12 températures (°C ; la surface de la mer pour un lieu marin), 12 pluies (mm), 12 évapotranspirations (mm) ; sa saison en vient, jour après jour. */
+    normales?: {
+      t?: number[];
+      p?: number[];
+      etp?: number[];
+      rad?: number[];
+      npp?: number;
+    };
+    saison?: InstantaneSaisonLieu;
+    soleil?: InstantaneSoleil;
     /** Les axes tels qu’ils sont en cette saison (axes reste la valeur annuelle, stable : c’est elle qu’un traducteur fait correspondre). */
     axes_saison?: {
       [cle: string]: InstantaneUnite;
@@ -566,6 +640,24 @@ export interface Instantane {
     id: string;
     /** Nom donné par le moteur (ou gardé si le jeu en a proposé un). */
     nom?: string;
+    /** (docs/52) Dans un monde réel : l'espèce (ou le groupe) de la Terre que porte cette lignée. */
+    reel?: {
+      nom_scientifique?: string;
+      gbif?: number;
+      classe?: string;
+      ordre?: string;
+      famille?: string;
+      wikidata?: string;
+      estime?: boolean;
+    };
+    /** (docs/52) Une guilde : plusieurs espèces réelles semblables, simulées ensemble (especes dit lesquelles). */
+    guilde?: boolean;
+    /** (docs/52) Les espèces réelles d'une guilde, et leur part : ce qu'un jeu montre d'elle. */
+    especes?: {
+      nom_scientifique?: string;
+      nom?: string;
+      part?: InstantaneUnite;
+    }[];
     /** Le nom commun que lui a donné le premier joueur qui l'a décrite (docs/37). Le nom du moteur (nom) reste ; un jeu montre celui qu'il préfère. */
     nom_commun?: string;
     /** Qui a nommé la lignée (docs/37) : le nom public du joueur s'il l'a donné, son jeu, le cycle où le nom a été retenu, la date de la proposition. */
@@ -608,6 +700,25 @@ export interface Instantane {
       longevite: number;
       /** Âge de reproduction, en cycles. */
       maturite: number;
+      /** (docs/52) Dans un monde réel : les petits qui survivent à leur première année, par tête et par an. Avec elle, la croissance ne se déduit plus de la portée. */
+      natalite?: number;
+      /** (docs/52) Dans un monde réel : la part de la capacité d'un lieu que trouve l'espèce, rapportée à ce que sa bande de masse lui donnerait (1). Calée à l'assemblage, pour que ses effectifs comptés soient son équilibre. */
+      place?: number;
+      /** (docs/52, docs/53) Dans un monde réel : ce que l'espèce porte loin ses jeunes, rapporté à la règle du monde (1). Elle fonde d'autant plus vite un lieu voisin où elle n'est pas : le loup bien plus que le chevreuil. */
+      dispersion?: number;
+      /** (docs/53) Dans un monde réel : l'adresse d'un chasseur, rapportée à celle du moteur (1) : sa part des proies devant ses concurrents. Calée à l'assemblage. */
+      efficacite?: number;
+      /** (docs/52) Dans un monde réel : la part de charogne dans ce que mange la bête (EltonTraits) — le vautour 1, le milan 0,7, le glouton 0,4. Elle vit d'autant des morts du lieu, quand le monde le dit (regles.charognes). */
+      charogne?: number;
+      /** (docs/52) Dans un monde réel : ce que la bête brûle, rapporté à un mammifère de sa masse (1 ; un poisson, un reptile, un insecte ~0,15). Elle mange d'autant moins, et fait d'autant plus de petits de ce qu'elle mange. */
+      metabolisme?: number;
+      /** (docs/52) Un chasseur en meute : la taille du groupe qui chasse (le loup, ~6). La meute abat ce qu'une bête seule n'abattrait pas. */
+      meute?: number;
+      /** (docs/52) La saison de ses naissances, dans un monde au calendrier : le centre (la phase de l'année, 0 : le cœur de l'hiver) et la largeur de la fenêtre. */
+      naissances?: {
+        centre?: InstantaneUnite;
+        largeur?: number;
+      };
       /** Descendants par reproduction (moyenne). */
       portee?: number;
       /** 0 solitaire, 1 grégaire. */
@@ -824,6 +935,15 @@ export interface Instantane {
           r?: number;
         };
       };
+      /** (monde à parcelles, docs/15, 18) L'infection de la population dans chacune des parcelles de son biome où une souche circule, au même format que infection : { parcelle: { souche: { i, r } } }. infection en est la moyenne, pesée par l'effectif de chaque parcelle (parcelles). Une parcelle absente n'a ni malade ni immunisé. */
+      infection_par_parcelle?: {
+        [cle: string]: {
+          [cle: string]: {
+            i?: number;
+            r?: number;
+          };
+        };
+      };
       /** (docs/47) Une plante qu'une catastrophe vient de toucher, dans un monde à la succession éveillée : laquelle (type : incendie, crue, secheresse), à quel cycle, et la part de ses pieds qu'elle y a perdue. Elle le dit douze cycles. */
       sinistre?: {
         type?: string;
@@ -908,6 +1028,18 @@ export interface Instantane {
     type: "apparition" | "extinction" | "separation" | "migration" | "effondrement" | "explosion" | "nouveau_trait" | "epidemie" | "remission" | "catastrophe" | "hybridation" | "mefiance" | "eveil" | "conception" | "transfert" | "transformation" | "invention" | "nature" | "climat" | "meteo" | "savoir" | "memoire";
     taxon: string;
     biome?: string;
+    /** (docs/18) Un événement de souche (epidemie, remission) : l'identifiant de la souche (une clé de monde.pathogenes.souches). Pour une mutation, celle du mutant ; sa mère est son parent. Une souche éteinte n'est plus dans monde.pathogenes.souches. */
+    souche?: string;
+    /** (docs/18, 29) Ce qui arrive à la souche : naissance (elle naît chez taxon, dans biome), saut_hote (elle prend chez une lignée de plus, taxon), mutation (un mutant naît chez taxon), vecteur (un mutant porté par un insecte, monde.pathogenes.souches[souche].vecteur), extinction (elle s'éteint dans le monde ; taxon : sa lignée d'origine). D'autres pourront venir : un jeu ignore celles qu'il ne connaît pas. */
+    nature?: "naissance" | "saut_hote" | "mutation" | "vecteur" | "extinction";
+    /** (docs/18) Une souche qui s'éteint : son nom (elle n'est plus dans monde.pathogenes.souches). */
+    nom?: string;
+    /** (docs/18) Une souche qui s'éteint : les biomes où elle avait encore des malades au début du cycle, triés. */
+    lieux?: string[];
+    /** (docs/18) Une souche qui s'éteint : les lignées où elle avait pris. */
+    hotes?: string[];
+    /** (monde à parcelles, docs/15) La parcelle où l'événement est né ; biome est alors le biome dont elle est une part. */
+    parcelle?: string;
     detail?: string;
   }[];
   /** Le cycle d'avant, allégé (effectifs par biome, fréquences des phénotypes), joint à l'instantané publié : tous les traducteurs interpolent entre les deux de la même façon. */
@@ -919,6 +1051,13 @@ export interface Instantane {
       phenotypes?: unknown[];
     }[];
   };
+  /** (docs/52) D'où viennent les données d'un monde réel, et sous quelle licence : un jeu qui montre ce monde les crédite. */
+  attributions?: {
+    source?: string;
+    licence?: string;
+    url?: string;
+    usage?: string;
+  }[];
   /** Les parcelles du monde (docs/15), s'il en a : leur biome (type), leur capacité, leurs voisines. Les populations des taxons sont données par biome, avec leur répartition par parcelle. */
   parcelles?: {
     id: string;
@@ -931,15 +1070,20 @@ export interface Instantane {
     meteo?: {
       [cle: string]: unknown;
     };
+    lieu?: InstantaneLieuReel;
+    saison?: InstantaneSaisonLieu;
+    soleil?: InstantaneSoleil;
   }[];
 }
 
 /** Orvane — lot de pressions (entrée, envoyé par le traducteur) — Ce qu'un jeu renvoie à Orvane : des comptes bruts, jamais des conclusions. Le tampon rapporte ces comptes à l'exposition (rencontres), les dénormalise selon la rareté affichée par le jeu et les plafonne avant de les donner au moteur. */
 export interface Lot {
-  /** Version du contrat que suit le lot, MAJEUR.MINEUR (« 1.0 » ; docs/43). Orvane accepte les lots des versions 0.x et 1.x. */
+  /** Version du contrat que suit le lot, MAJEUR.MINEUR (« 1.1 », ou « 1.0 » ; docs/43). Orvane accepte les lots des versions 0.x et 1.x. */
   orvane: string;
   /** Doit être l'id du monde de l'instantané lu. */
   monde: string;
+  /** Facultatif : l'identifiant du lot, donné par le jeu, au hasard (un UUID, 32 chiffres hexadécimaux). Le jeu le garde avec le lot tant qu'il n'est pas accepté : un lot renvoyé avec le même id (la réponse d'un dépôt s'est perdue) n'est compté qu'une fois, et orvane_deposer répond { ok: true, deja: true } sans rien consommer des quotas. 1 à 64 lettres, chiffres ou « . _ : - », pas au début ; propre à chaque jeu. */
+  id?: string;
   /** Les familles de lignées que ce jeu joue (animale seule si rien n'est dit, ni ici ni dans son exposition). Le tampon ne lit pas ses événements sur les autres : une nouveauté du monde (les machines, docs/16) ne compte pour un jeu que s'il la demande. */
   familles?: Array<"animale" | "synthetique" | "vegetale">;
   /** Numéro du cycle que le jeu utilisait quand ces événements ont eu lieu (sert à dénormaliser avec les bonnes fréquences). */
@@ -998,7 +1142,7 @@ export interface Lot {
 
 /** Orvane — profil d'un monde (réglage du tampon) — Un fichier par monde. Il règle le tampon dans le sens jeu → Orvane : comment les actes des joueurs de tous les jeux branchés pèsent sur le monde. Ce que chaque jeu montre du monde (exposition) est réglé par le jeu lui-même dans le Supabase d'Orvane (orvane_regler_jeu, hebergement/LISEZ-MOI.md) et publié dans jeux.json ; l'exposition d'un profil de monde ne sert plus qu'aux lots sans jeu (et aux mondes d'avant, comme sv-1). Rien ici ne touche à la biologie elle-même. */
 export interface Profil {
-  /** Version du contrat que suit le profil, MAJEUR.MINEUR (« 1.0 » ; docs/43). Orvane accepte les profils des versions 0.x et 1.x. */
+  /** Version du contrat que suit le profil, MAJEUR.MINEUR (« 1.1 », ou « 1.0 » ; docs/43). Orvane accepte les profils des versions 0.x et 1.x. */
   orvane: string;
   /** Le jeu pour lequel le monde a été fait (mondes d'avant, comme sv-1). Un monde universel n'en a pas. */
   jeu?: string;
@@ -1050,7 +1194,7 @@ export interface Profil {
     memoire?: boolean;
     /** (docs/41) Le genre du jeu qui fait vivre ce monde : ses règles du moteur (moteur/genres.js) passent sur celles de la genèse, celles de monde.regles par-dessus ; ses poids des joueurs passent dans l'influence. « neutre » : le moteur tel qu'il est. */
     genre?: "neutre" | "horreur" | "cozy" | "collection" | "voxel" | "survie" | "strategie" | "mmo";
-    /** Des règles du moteur (REGLES de moteur/orvane.js) réglées pour ce monde vivant : elles complètent, d'un niveau, celles de sa genèse (monde.regles de l'instantané) et ne valent que pour ce qui arrive ensuite. Exemple : { "derive": { "tolerance": 0.35, "formes": 1 } } laisse la largeur de la niche dériver à la séparation, et fait naître les formes nouvelles du monde à la séparation (docs/33). ; { "hivernage": { "actif": 1, "rude": 0.85 } } fait partir pour de bon les bêtes dont l'hiver est rude (docs/38). */
+    /** Des règles du moteur (REGLES de moteur/orvane.js) réglées pour ce monde vivant : elles complètent, d'un niveau, celles de sa genèse (monde.regles de l'instantané) et ne valent que pour ce qui arrive ensuite. Exemple : { "derive": { "tolerance": 0.35, "formes": 1 } } laisse la largeur de la niche dériver à la séparation, et fait naître les formes nouvelles du monde à la séparation (docs/33). ; { "hivernage": { "actif": 1, "rude": 0.85 } } fait partir pour de bon les bêtes dont l'hiver est rude (docs/38). Sous le nom d'un mécanisme, ses règles dans ce monde : { "climat": { "vitesse": 2 } } fait aller son climat deux fois plus vite (docs/59). */
     regles?: {
       [cle: string]: unknown;
     };
@@ -1140,6 +1284,8 @@ export interface Profil {
     traits_rendus?: string[];
     /** Effectif Orvane sous lequel le jeu cesse de faire apparaître le taxon (avant l'extinction réelle). */
     seuil_extinction_jeu?: number;
+    /** Sens jeu → Orvane, dit par le jeu (orvane_regler_jeu) : un plafond plus bas que celui du monde (influence.plafonds.part_max_population_jeu) pour ce que CE jeu ôte à une population en un cycle. C'est le plus bas des deux qui vaut : un jeu peut baisser son plafond, jamais le relever. 0 : le jeu lit le monde sans jamais rien lui ôter. */
+    part_max_population_jeu?: number;
     /** Un taxon éteint peut-il revenir par recolonisation d'un biome voisin ? */
     retour_apres_extinction?: boolean;
     /** compression : la fréquence réelle d'un phénotype passe par la compression (sur la cote). relatif : le jeu garde ses propres taux (taux_jeu) à la génération 0, et ne suit que l'ÉCART d'Orvane depuis elle — une variante deux fois plus répandue qu'à la génération 0 l'est deux fois plus dans le jeu (sur la cote). Le jour un, le jeu est exactement ce qu'il était. */
@@ -1192,12 +1338,176 @@ export interface Profil {
       part_max_population?: number;
       /** Part maximale de la pression totale d'un taxon venant d'un seul jeu, quand plusieurs jeux en montrent le taxon (comptée avant ce plafond, comme part_max_compte) : un jeu de mille joueurs ne fait pas seul l'histoire d'une espèce. */
       part_max_jeu?: number;
+      /** Le plafond d'un jeu, même seul : la part de l'effectif d'une population qu'un seul jeu peut lui ôter en un cycle (prélèvements, captures, déplacements). Ce qu'il lui rend (libérations, nourrissages, bêtes d'élevage) n'a pas de plafond de jeu : seulement part_max_population. Appliqué avant le lissage, après part_max_compte et part_max_jeu, avant part_max_population ; il tient aussi parcelle par parcelle (docs/15). Un jeu peut le baisser pour lui (exposition.part_max_population_jeu), jamais le relever. 0,05 dans le monde d'Orvane ; absent, pas de plafond par jeu. */
+      part_max_population_jeu?: number;
     };
     /** Les pressions sont lissées sur autant de cycles (une chasse ponctuelle pèse peu, une chasse soutenue pèse). */
     memoire_cycles?: number;
     /** Lissage de la dénormalisation : autant de prélèvements fictifs répartis selon les fréquences exposées sont ajoutés aux comptes observés, pour qu’une seule bête rare tuée ne vaille pas une persécution (20 par défaut). */
     pseudo_comptes?: number;
   };
+}
+
+/** Un nombre de bêtes, au millième. */
+export type BilanBete = number;
+
+/** Ce que chaque étape a ôté à la demande, dans l'ordre où le tampon les applique (docs/4, docs/5). Une étape qui n'a rien raboté n'est pas dite. */
+export type BilanRabote = {
+  /** L'activité d'un compte ramenée à une activité normale (influence.exposition_ref rencontres par cycle). */
+  activite?: BilanBete;
+  /** Le plafond par compte (plafonds.par_compte_cycle, par lignée et par cycle). */
+  compte?: BilanBete;
+  /** La part maximale d'un seul compte dans une population (plafonds.part_max_compte). */
+  part_compte?: BilanBete;
+  /** La part maximale d'un seul jeu, quand plusieurs jeux montrent la population (plafonds.part_max_jeu). */
+  part_jeu?: BilanBete;
+  /** Le plafond d'un jeu, même seul (plafonds.part_max_population_jeu, ou celui, plus bas, de son exposition) : ce qu'il ôte seulement. */
+  plafond_jeu?: BilanBete;
+  /** La part maximale d'une population, tous jeux confondus (plafonds.part_max_population). */
+  population?: BilanBete;
+};
+
+export type BilanTotal = {
+  /** Ce que les lots du jeu demandaient : ses comptes pesés (poids, âge) et rapportés aux fréquences réelles (son exposition), avant tout plafond. */
+  demande: BilanBete;
+  /** Ce qu'il en reste après tous les plafonds : ce que le jeu ajoute à la pression du monde. */
+  applique: BilanBete;
+  rabote: BilanRabote;
+};
+
+export type BilanCote = {
+  demande: BilanBete;
+  applique: BilanBete;
+  rabote: BilanRabote;
+  /** applique rapporté à effectif_moyen : la part de l'effectif que le jeu a ôtée (ou rendue) sur la saison. Peut dépasser 1 : les naissances remplacent ce qui est pris. */
+  part: number | null;
+  /** (ôté seulement) La part la plus forte ôtée en un seul cycle, rapportée à l'effectif de ce cycle : jamais plus que le plafond du jeu. */
+  part_max_cycle?: number;
+  /** (ôté seulement) Le cycle de cette part la plus forte. */
+  cycle_max?: number | null;
+};
+
+/** Une population (une lignée dans un biome, toutes ses parcelles) que le jeu a touchée. */
+export type BilanLignee = {
+  /** L'id de la lignée (taxons[].id de l'instantané). */
+  taxon: string;
+  /** Son nom (taxons[].nom). */
+  nom?: string | null;
+  /** Le biome (celui de l'instantané : par biome, même dans un monde à parcelles). */
+  biome: string;
+  /** Les cycles de la saison où le jeu l'a touchée. */
+  cycles: number;
+  /** L'effectif de la population au début de chacun de ces cycles (celui sur lequel les plafonds se comptent), en moyenne. */
+  effectif_moyen: number;
+  /** Ce qui est ôté : prélèvements, captures, déplacements vers un autre biome. */
+  ote: BilanCote;
+  /** Ce qui est rendu : libérations, nourrissages, bêtes d'élevage relâchées (docs/36). */
+  rendu: BilanCote;
+};
+
+export type BilanJeu = {
+  /** L'id du jeu (jeux.json). */
+  id: string;
+  /** Son nom public (jeux.json) ; null pour un jeu qui n'y figure pas. */
+  nom: string | null;
+  /** Son plafond par population et par cycle (le plus bas de celui du monde et de son exposition) ; null s'il n'en a pas. */
+  plafond: number | null;
+  /** Les lots lus pendant la saison (un lot renvoyé compte une fois). */
+  lots: number;
+  /** Les événements comptés. */
+  evenements: number;
+  /** Les cycles où au moins un de ses lots a été lu. */
+  cycles: number;
+  /** Tout ce qu'il a ôté, toutes lignées confondues. */
+  ote: BilanTotal;
+  /** Tout ce qu'il a rendu. */
+  rendu: BilanTotal;
+  /** La part la plus forte qu'il a ôtée à une population en un cycle, et où. */
+  part_max_cycle?: {
+    part?: number;
+    cycle?: number | null;
+    taxon?: string;
+    biome?: string;
+  } | null;
+  /** Population par population, la part de l'effectif ôtée la plus forte d'abord. */
+  lignees: BilanLignee[];
+};
+
+/** Orvane — bilan de saison (publié par le cycle) — Ce que chaque jeu a ôté et rendu à chaque population pendant une saison, et la part de l'effectif que cela représente (docs/4). Publié par le cycle de nuit dans mondes/<id>/bilans/ : <saison>.json pour une saison finie (écrit une fois, jamais réécrit), en-cours.json pour la saison en cours (refait à chaque cycle) ; l'index est bilans/index.json (bilan-index.schema.json). En bêtes : celles que le moteur retire ou ajoute (un adulte prélevé en compte 1,2, un jeune 0,8, un œuf 0,3 ; un nourrissage rend 0,2 bête). Chaque nombre est compté au cycle où les lots sont lus, plafonds compris, avant le lissage (memoire_cycles), qui étale ensuite ce poids sur les cycles suivants sans rien y ajouter. Aucune donnée de joueur : ni compte, ni pseudonyme ; seulement chaque jeu. */
+export interface Bilan {
+  /** Version du contrat, MAJEUR.MINEUR (« 1.1 » ; docs/43). */
+  orvane: string | null;
+  monde: {
+    /** L'id du monde. */
+    id: string | null;
+    /** La naissance du monde (monde.ne de l'instantané). Un monde né à nouveau repart de bilans neufs : ceux de l'autre monde ne sont plus publiés. */
+    ne: string | null;
+  };
+  /** La saison. Un monde qui a une année (monde.annee) : ses saisons, telles que le moteur les nomme (cycle.saison.nom de l'instantané) ; dans le monde d'Orvane (120 cycles), quatre saisons de 30 cycles, et l'hiver, centré sur le début de l'année, commence 15 cycles avant elle. Un monde sans année : des tranches de 30 cycles, comptées depuis le cycle 0. */
+  saison: {
+    /** « an-<année>-<saison> » (an-0-ete, an-1-hiver…), ou « tranche-<k> » dans un monde sans année. C'est aussi le nom du fichier d'une saison finie (bilans/<id>.json). */
+    id: string;
+    /** L'année du monde (celle que l'hiver ouvre). */
+    an: number | null;
+    nom: "hiver" | "printemps" | "été" | "automne" | null;
+    /** Le premier cycle de la saison. */
+    de: number;
+    /** Son dernier cycle. */
+    a: number;
+  };
+  /** Vrai : la saison n'est pas finie, ce bilan change à chaque cycle (en-cours.json). Faux : la saison est finie, ce bilan ne change plus. */
+  en_cours: boolean;
+  /** Les cycles comptés dans ce bilan. Moins que la saison quand le bilan a commencé en cours de saison (le premier cycle publié avec lui), ou pour la saison en cours. */
+  compte: {
+    de: number;
+    a: number;
+    cycles: number;
+    date_de?: string | null;
+    date_a?: string | null;
+  };
+  /** Les plafonds du monde au dernier cycle compté (profil.influence.plafonds, docs/5). */
+  plafonds?: {
+    [cle: string]: number;
+  } | null;
+  /** Le lissage du monde (profil.influence.memoire_cycles). */
+  memoire_cycles?: number | null;
+  /** Chaque jeu dont un lot a été lu pendant la saison, par id (« » : des lots sans jeu, déposés à la main, en dernier). Un jeu suspendu depuis garde ce qu'il a fait, et son nom. */
+  jeux: BilanJeu[];
+}
+
+export type BilanIndexEntree = {
+  /** L'id de la saison (an-0-ete, tranche-3…). */
+  id: string;
+  an: number | null;
+  nom: string | null;
+  /** Le premier cycle de la saison. */
+  de: number;
+  /** Son dernier cycle. */
+  a: number;
+  /** Les cycles comptés dans le bilan. */
+  compte: {
+    de: number;
+    a: number;
+    cycles: number;
+  };
+  /** Le fichier du bilan, dans bilans/ (en-cours.json pour la saison en cours). */
+  fichier: string;
+  /** Les ids des jeux qu'il porte. */
+  jeux: string[];
+};
+
+/** Orvane — index des bilans de saison (publié par le cycle) — mondes/<id>/bilans/index.json : chaque bilan de saison fini du monde, le plus récent d'abord, et celui de la saison en cours (bilan.schema.json, docs/4). Refait à chaque cycle. */
+export interface BilanIndex {
+  /** Version du contrat, MAJEUR.MINEUR (docs/43). */
+  orvane: string | null;
+  monde: {
+    id?: string | null;
+    ne?: string | null;
+  } | null;
+  /** Les saisons finies, la plus récente d'abord : leur bilan ne change plus. */
+  saisons: BilanIndexEntree[];
+  /** La saison en cours (en-cours.json). */
+  en_cours: BilanIndexEntree | null;
 }
 
 /** Une lignée de l'instantané. */

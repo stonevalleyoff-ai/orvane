@@ -1,0 +1,20 @@
+{
+ "orvane": "1.1",
+ "monde": {
+  "id": "orvane-v2",
+  "moteur": "v2",
+  "nom": "Orvane V2",
+  "heure": "03:00",
+  "cycle": "24h",
+  "cycles_par_jour": 13,
+  "rattrapage": 3,
+  "amorce": "mondes/orvane-v2/amorce.v2.gz",
+  "historique": 30,
+  "pressions": {
+   "comme": "orvane"
+  },
+  "lois": {
+   "digestion_chasseur": {}
+  }
+ }
+}

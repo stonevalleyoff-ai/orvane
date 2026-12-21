@@ -1,0 +1,25 @@
+{
+ "graine": 1,
+ "cycle": 2010,
+ "nuits": 10,
+ "lignee": 332,
+ "zone": 89,
+ "exposition": 0.13,
+ "mefiance": 0.001,
+ "echappe": {
+  "troupeau": 16,
+  "temoin": 17,
+  "ecart": -0.01,
+  "erreur": 0.01
+ },
+ "decouvert": {
+  "troupeau": 0.455,
+  "temoin": 0.455,
+  "ecart": 0,
+  "erreur": 0
+ },
+ "attitude": null,
+ "publie": true,
+ "valide": true,
+ "ok": false
+}
