@@ -3,6 +3,15 @@
  "monde": "orvane",
  "rapports": [
   {
+   "fichier": "2026-12-21.json",
+   "date": "2026-12-21",
+   "cycle": 91,
+   "titre": "Une semaine sans joueurs, une souche qui fauche Musilnou",
+   "resume": "Sept cycles depuis le 14 décembre, un chaque nuit, sans trou. La production est passée sous 1 au cycle 91 et le monde a perdu 4,9 millions de bêtes en une semaine (−4,1 %), plus vite que les deux semaines d'avant. Kéverose a fait perdre à Musilnou tondeur de prairie près d'un tiers de ses bêtes en prairie ; les omnivores de la genèse 7 reculent toujours de 2 % par cycle. Phénouel brouteur de montagne s'est éteint, et aucun joueur n'a envoyé de lot depuis le cycle 84.",
+   "alertes": 1,
+   "a_surveiller": 9
+  },
+  {
    "fichier": "2026-12-14.json",
    "date": "2026-12-14",
    "cycle": 84,
