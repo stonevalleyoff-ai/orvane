@@ -1,0 +1,11 @@
+{
+ "graine": 3,
+ "depuis": 2000,
+ "cycles": 50,
+ "s_par_cycle": 22.957,
+ "s_max": 270.81,
+ "memoire_max_mo": 1005,
+ "lignees": 226,
+ "variantes": 909,
+ "troupeaux": 50
+}

@@ -1,0 +1,1525 @@
+{
+ "type": "object",
+ "properties": {
+  "contrat": {
+   "type": "string",
+   "description": "la version du contrat",
+   "pattern": "^orvane-v2/1\\.\\d+$"
+  },
+  "cycle": {
+   "type": "integer",
+   "description": "le cycle (un mois du monde)",
+   "minimum": 0
+  },
+  "graine": {
+   "type": "integer",
+   "description": "la graine du monde"
+  },
+  "mode": {
+   "type": "string",
+   "description": "complet, sans_apprentissage, cerveaux_figes, sans_evolution"
+  },
+  "lois": {
+   "type": "object",
+   "additionalProperties": {},
+   "description": "les lois du monde (la gravité, le son, la lumière…)"
+  },
+  "carte": {
+   "type": "object",
+   "properties": {
+    "larg": {
+     "type": "integer",
+     "description": "ses colonnes"
+    },
+    "haut": {
+     "type": "integer",
+     "description": "ses lignes"
+    },
+    "mois": {
+     "type": "integer",
+     "description": "le mois, de 0 à 11",
+     "minimum": 0,
+     "maximum": 11
+    },
+    "zones": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "integer",
+        "description": "son numéro"
+       },
+       "x": {
+        "type": "integer",
+        "description": "sa colonne"
+       },
+       "y": {
+        "type": "integer",
+        "description": "sa ligne"
+       },
+       "habitat": {
+        "type": "string",
+        "description": "plaine, foret, falaise, marais, grotte",
+        "enum": [
+         "plaine",
+         "foret",
+         "falaise",
+         "marais",
+         "grotte"
+        ]
+       },
+       "latitude": {
+        "type": "number",
+        "description": "en degrés"
+       },
+       "altitude_m": {
+        "type": "number",
+        "description": "en mètres"
+       },
+       "temperature": {
+        "type": "number",
+        "description": "en °C, ce mois"
+       },
+       "pluie_mm": {
+        "type": "number",
+        "description": "ce mois"
+       }
+      },
+      "required": [
+       "id",
+       "x",
+       "y",
+       "habitat"
+      ],
+      "description": "une zone de la carte (et bien d'autres mesures physiques)"
+     },
+     "description": "ses zones"
+    },
+    "bilans": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "additionalProperties": {},
+     "description": "les bilans de la carte"
+    }
+   },
+   "required": [
+    "larg",
+    "haut",
+    "mois",
+    "zones"
+   ],
+   "description": "la carte"
+  },
+  "conditions": {
+   "type": "object",
+   "additionalProperties": {},
+   "description": "les conditions de chaque habitat, ce mois"
+  },
+  "lignees": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "son numéro"
+     },
+     "nom": {
+      "type": "string",
+      "description": "son nom (inventé, sans sens)"
+     },
+     "epithete": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "ce que le compilateur l'appelle"
+     },
+     "famille": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "l'ancêtre dont elle descend : rampeur, brouteur ou chasseur"
+     },
+     "parent": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "la lignée dont elle s'est séparée"
+     },
+     "ne": {
+      "type": "integer",
+      "description": "le cycle de sa naissance"
+     },
+     "effectif": {
+      "type": "number",
+      "description": "ses bêtes"
+     },
+     "biomasse_kg": {
+      "type": "number",
+      "description": "sa biomasse"
+     },
+     "habitats": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number",
+       "description": "une part",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "description": "où elle vit"
+     },
+     "zones": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "description": "ses bêtes dans la zone"
+      },
+      "description": "zone par zone"
+     },
+     "variantes": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "id": {
+         "type": "integer",
+         "description": "le représentant"
+        },
+        "part": {
+         "type": "number",
+         "description": "sa part",
+         "minimum": 0,
+         "maximum": 1
+        }
+       },
+       "required": [
+        "id",
+        "part"
+       ],
+       "description": "un représentant"
+      },
+      "description": "ses représentants"
+     },
+     "capacites": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "integer",
+       "description": "le cycle où elle l'a montrée"
+      },
+      "description": "ses capacités au journal"
+     },
+     "comportements": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "integer",
+       "description": "un cycle"
+      },
+      "description": "ses comportements au journal"
+     },
+     "structures": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "integer",
+       "description": "un cycle"
+      },
+      "description": "ses structures au journal"
+     },
+     "dependances": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "integer",
+       "description": "un cycle"
+      },
+      "description": "ses dépendances au journal"
+     },
+     "strategies": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "integer",
+       "description": "un cycle"
+      },
+      "description": "ses stratégies au journal"
+     },
+     "fiches": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "variante": {
+         "type": "integer",
+         "description": "le représentant éprouvé"
+        },
+        "lignee": {
+         "type": "integer",
+         "description": "sa lignée"
+        },
+        "habitat": {
+         "type": "string",
+         "description": "l'habitat où elle est éprouvée"
+        },
+        "part": {
+         "type": "number",
+         "description": "la part de sa lignée qu'elle représente",
+         "minimum": 0,
+         "maximum": 1
+        },
+        "effectif": {
+         "type": "number",
+         "description": "ses bêtes"
+        },
+        "anatomie": {
+         "type": "object",
+         "properties": {
+          "masse_kg": {
+           "type": "number",
+           "description": "la masse de l'adulte, en kilogrammes",
+           "minimum": 0
+          },
+          "rayon_m": {
+           "type": "number",
+           "description": "son rayon, en mètres"
+          },
+          "appendices": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "longueur": {
+              "type": "number",
+              "description": "rapportée à celle du corps"
+             },
+             "muscle": {
+              "type": "number",
+              "description": "le muscle",
+              "minimum": 0,
+              "maximum": 1
+             },
+             "accroche": {
+              "type": "number",
+              "description": "l'accroche",
+              "minimum": 0,
+              "maximum": 1
+             },
+             "membrane": {
+              "type": "number",
+              "description": "la membrane",
+              "minimum": 0,
+              "maximum": 1
+             },
+             "fourche": {
+              "type": "boolean",
+              "description": "une fourche"
+             }
+            },
+            "required": [
+             "longueur",
+             "muscle",
+             "accroche",
+             "membrane"
+            ],
+            "description": "un membre ou une fourche"
+           },
+           "description": "les membres, résumés"
+          },
+          "carapace": {
+           "type": "number",
+           "description": "la carapace",
+           "minimum": 0,
+           "maximum": 1
+          },
+          "isolation": {
+           "type": "number",
+           "description": "l'isolation",
+           "minimum": 0,
+           "maximum": 1
+          },
+          "yeux": {
+           "type": "number",
+           "description": "les yeux",
+           "minimum": 0,
+           "maximum": 1
+          },
+          "oreilles": {
+           "type": "number",
+           "description": "les oreilles",
+           "minimum": 0,
+           "maximum": 1
+          },
+          "emetteur": {
+           "type": "object",
+           "properties": {
+            "puissance": {
+             "type": "number",
+             "description": "en watts"
+            },
+            "frequence": {
+             "type": "number",
+             "description": "aiguë près de 1",
+             "minimum": 0,
+             "maximum": 1
+            }
+           },
+           "required": [
+            "puissance",
+            "frequence"
+           ],
+           "description": "ce qu'elle émet"
+          },
+          "force_N": {
+           "type": "number",
+           "description": "sa force, en newtons"
+          },
+          "accroche_N": {
+           "type": "number",
+           "description": "ce que tient son accroche, en newtons"
+          },
+          "tenir_N": {
+           "type": "number",
+           "description": "ce que tient sa prise, en newtons"
+          },
+          "poids_N": {
+           "type": "number",
+           "description": "son poids, en newtons"
+          },
+          "vitesse_max": {
+           "type": "number",
+           "description": "en mètres par seconde"
+          },
+          "digestion": {
+           "type": "object",
+           "properties": {
+            "plantes": {
+             "type": "number",
+             "description": "ce qu'elle tire des plantes",
+             "minimum": 0,
+             "maximum": 1
+            },
+            "chair": {
+             "type": "number",
+             "description": "ce qu'elle tire de la chair",
+             "minimum": 0,
+             "maximum": 1
+            }
+           },
+           "required": [
+            "plantes",
+            "chair"
+           ],
+           "description": "sa digestion"
+          },
+          "metabolisme": {
+           "type": "number",
+           "description": "le coût de son métabolisme (0,5 : celui des ancêtres)"
+          },
+          "fecondite": {
+           "type": "number",
+           "description": "sa portée, relative"
+          },
+          "sexe": {
+           "type": "number",
+           "description": "la part des petits nés de deux parents",
+           "minimum": 0,
+           "maximum": 1
+          },
+          "detox": {
+           "type": "number",
+           "description": "ce qu'elle détoxifie des plantes défendues",
+           "minimum": 0,
+           "maximum": 1
+          },
+          "toxine": {
+           "type": "number",
+           "description": "sa toxine",
+           "minimum": 0,
+           "maximum": 1
+          },
+          "contraste": {
+           "type": "number",
+           "description": "sa couleur contre son milieu (1 : celle des ancêtres ; moins : un camouflage ; plus : une couleur vive)"
+          },
+          "panse": {
+           "type": "number",
+           "description": "sa panse",
+           "minimum": 0,
+           "maximum": 1
+          },
+          "reserve": {
+           "type": "number",
+           "description": "sa réserve de graisse",
+           "minimum": 0,
+           "maximum": 1
+          },
+          "neurones": {
+           "type": "integer",
+           "description": "les neurones cachés de son cerveau (les ancêtres : 10)"
+          },
+          "plasticite": {
+           "type": "number",
+           "description": "combien son corps change avec le milieu où il grandit (0 : pas du tout)"
+          },
+          "apprendre": {
+           "type": "object",
+           "additionalProperties": {
+            "type": "number",
+            "description": "un gène"
+           },
+           "description": "sa façon d'apprendre : apprentissage, exploration, imitation, et ce qui la récompense (appetit, douleur, paresse)"
+          },
+          "plan": {
+           "type": "object",
+           "properties": {
+            "segments": {
+             "type": "integer",
+             "description": "ses segments"
+            },
+            "regulateurs": {
+             "type": "integer",
+             "description": "ses gènes régulateurs"
+            },
+            "metamorphose": {
+             "type": "number",
+             "description": "combien le jeune diffère de l'adulte (0 : un adulte en petit)"
+            }
+           },
+           "required": [
+            "segments",
+            "regulateurs",
+            "metamorphose"
+           ],
+           "description": "son plan de corps"
+          },
+          "graphe": {
+           "type": "object",
+           "properties": {
+            "adulte": {
+             "type": "object",
+             "properties": {
+              "stade": {
+               "type": "string",
+               "description": "adulte ou jeune",
+               "enum": [
+                "adulte",
+                "jeune"
+               ]
+              },
+              "longueur_m": {
+               "type": "number",
+               "description": "la longueur du corps, en mètres",
+               "minimum": 0
+              },
+              "segments": {
+               "type": "integer",
+               "description": "le nombre de segments",
+               "minimum": 1
+              },
+              "noeuds": {
+               "type": "array",
+               "items": {
+                "type": "object",
+                "properties": {
+                 "id": {
+                  "type": "integer",
+                  "description": "son numéro dans le graphe",
+                  "minimum": 0
+                 },
+                 "type": {
+                  "type": "string",
+                  "description": "segment (le tronc, le long de l'axe), membre (attaché à un segment), fourche (au bout d'un membre)",
+                  "enum": [
+                   "segment",
+                   "membre",
+                   "fourche"
+                  ]
+                 },
+                 "parent": {
+                  "type": [
+                   "integer",
+                   "null"
+                  ],
+                  "description": "le nœud qui le porte (null pour le premier segment)"
+                 },
+                 "position": {
+                  "type": "number",
+                  "description": "pour un segment : sa place le long de l'axe, en mètres depuis la tête"
+                 },
+                 "cote": {
+                  "type": "string",
+                  "description": "pour un membre : gauche, droite ou milieu (un membre seul) ; pour une fourche : a ou b",
+                  "enum": [
+                   "gauche",
+                   "droite",
+                   "milieu",
+                   "a",
+                   "b"
+                  ]
+                 },
+                 "longueur_m": {
+                  "type": "number",
+                  "description": "sa longueur, en mètres",
+                  "minimum": 0
+                 },
+                 "rayon_m": {
+                  "type": "number",
+                  "description": "son rayon, en mètres",
+                  "minimum": 0
+                 },
+                 "masse_kg": {
+                  "type": "number",
+                  "description": "sa masse, en kilogrammes",
+                  "minimum": 0
+                 },
+                 "tissus": {
+                  "type": "object",
+                  "additionalProperties": {
+                   "type": "number",
+                   "description": "une quantité, de 0 à 1 (le pigment, de −1, un camouflage, à +1, une couleur vive)"
+                  },
+                  "description": "ce dont il est fait : muscle (la force), accroche (tenir à une paroi), membrane (émettre), plaque (une carapace) ; pour un segment, aussi pigment, cavite (une panse), reserve (de la graisse), glande (une toxine)"
+                 },
+                 "capteurs": {
+                  "type": "object",
+                  "properties": {
+                   "lumiere": {
+                    "type": "number",
+                    "description": "un œil",
+                    "minimum": 0,
+                    "maximum": 1
+                   },
+                   "son": {
+                    "type": "number",
+                    "description": "une oreille",
+                    "minimum": 0,
+                    "maximum": 1
+                   }
+                  },
+                  "required": [],
+                  "description": "ce qu'il perçoit, s'il porte des yeux ou des oreilles"
+                 }
+                },
+                "required": [
+                 "id",
+                 "type",
+                 "parent",
+                 "longueur_m",
+                 "rayon_m",
+                 "masse_kg",
+                 "tissus"
+                ],
+                "description": "un nœud du graphe anatomique"
+               },
+               "description": "les segments, les membres et les fourches"
+              },
+              "articulations": {
+               "type": "array",
+               "items": {
+                "type": "object",
+                "properties": {
+                 "de": {
+                  "type": "integer",
+                  "description": "le nœud porteur"
+                 },
+                 "a": {
+                  "type": "integer",
+                  "description": "le nœud porté"
+                 },
+                 "type": {
+                  "type": "string",
+                  "description": "soudee, souple, rotule, charniere"
+                 },
+                 "ddl": {
+                  "type": "integer",
+                  "description": "ses degrés de liberté (publiés, pas simulés)",
+                  "minimum": 0,
+                  "maximum": 3
+                 }
+                },
+                "required": [
+                 "de",
+                 "a",
+                 "type",
+                 "ddl"
+                ],
+                "description": "une articulation"
+               },
+               "description": "ce qui relie les nœuds"
+              }
+             },
+             "required": [
+              "stade",
+              "longueur_m",
+              "segments",
+              "noeuds",
+              "articulations"
+             ],
+             "description": "un corps, à un âge"
+            },
+            "jeune": {
+             "type": "object",
+             "properties": {
+              "stade": {
+               "type": "string",
+               "description": "adulte ou jeune",
+               "enum": [
+                "adulte",
+                "jeune"
+               ]
+              },
+              "longueur_m": {
+               "type": "number",
+               "description": "la longueur du corps, en mètres",
+               "minimum": 0
+              },
+              "segments": {
+               "type": "integer",
+               "description": "le nombre de segments",
+               "minimum": 1
+              },
+              "noeuds": {
+               "type": "array",
+               "items": {
+                "type": "object",
+                "properties": {
+                 "id": {
+                  "type": "integer",
+                  "description": "son numéro dans le graphe",
+                  "minimum": 0
+                 },
+                 "type": {
+                  "type": "string",
+                  "description": "segment (le tronc, le long de l'axe), membre (attaché à un segment), fourche (au bout d'un membre)",
+                  "enum": [
+                   "segment",
+                   "membre",
+                   "fourche"
+                  ]
+                 },
+                 "parent": {
+                  "type": [
+                   "integer",
+                   "null"
+                  ],
+                  "description": "le nœud qui le porte (null pour le premier segment)"
+                 },
+                 "position": {
+                  "type": "number",
+                  "description": "pour un segment : sa place le long de l'axe, en mètres depuis la tête"
+                 },
+                 "cote": {
+                  "type": "string",
+                  "description": "pour un membre : gauche, droite ou milieu (un membre seul) ; pour une fourche : a ou b",
+                  "enum": [
+                   "gauche",
+                   "droite",
+                   "milieu",
+                   "a",
+                   "b"
+                  ]
+                 },
+                 "longueur_m": {
+                  "type": "number",
+                  "description": "sa longueur, en mètres",
+                  "minimum": 0
+                 },
+                 "rayon_m": {
+                  "type": "number",
+                  "description": "son rayon, en mètres",
+                  "minimum": 0
+                 },
+                 "masse_kg": {
+                  "type": "number",
+                  "description": "sa masse, en kilogrammes",
+                  "minimum": 0
+                 },
+                 "tissus": {
+                  "type": "object",
+                  "additionalProperties": {
+                   "type": "number",
+                   "description": "une quantité, de 0 à 1 (le pigment, de −1, un camouflage, à +1, une couleur vive)"
+                  },
+                  "description": "ce dont il est fait : muscle (la force), accroche (tenir à une paroi), membrane (émettre), plaque (une carapace) ; pour un segment, aussi pigment, cavite (une panse), reserve (de la graisse), glande (une toxine)"
+                 },
+                 "capteurs": {
+                  "type": "object",
+                  "properties": {
+                   "lumiere": {
+                    "type": "number",
+                    "description": "un œil",
+                    "minimum": 0,
+                    "maximum": 1
+                   },
+                   "son": {
+                    "type": "number",
+                    "description": "une oreille",
+                    "minimum": 0,
+                    "maximum": 1
+                   }
+                  },
+                  "required": [],
+                  "description": "ce qu'il perçoit, s'il porte des yeux ou des oreilles"
+                 }
+                },
+                "required": [
+                 "id",
+                 "type",
+                 "parent",
+                 "longueur_m",
+                 "rayon_m",
+                 "masse_kg",
+                 "tissus"
+                ],
+                "description": "un nœud du graphe anatomique"
+               },
+               "description": "les segments, les membres et les fourches"
+              },
+              "articulations": {
+               "type": "array",
+               "items": {
+                "type": "object",
+                "properties": {
+                 "de": {
+                  "type": "integer",
+                  "description": "le nœud porteur"
+                 },
+                 "a": {
+                  "type": "integer",
+                  "description": "le nœud porté"
+                 },
+                 "type": {
+                  "type": "string",
+                  "description": "soudee, souple, rotule, charniere"
+                 },
+                 "ddl": {
+                  "type": "integer",
+                  "description": "ses degrés de liberté (publiés, pas simulés)",
+                  "minimum": 0,
+                  "maximum": 3
+                 }
+                },
+                "required": [
+                 "de",
+                 "a",
+                 "type",
+                 "ddl"
+                ],
+                "description": "une articulation"
+               },
+               "description": "ce qui relie les nœuds"
+              }
+             },
+             "required": [
+              "stade",
+              "longueur_m",
+              "segments",
+              "noeuds",
+              "articulations"
+             ],
+             "description": "un corps, à un âge"
+            }
+           },
+           "required": [
+            "adulte",
+            "jeune"
+           ],
+           "description": "LE PAQUET ANATOMIQUE : le corps adulte et le corps jeune, en graphe"
+          }
+         },
+         "required": [
+          "masse_kg",
+          "rayon_m",
+          "appendices",
+          "carapace",
+          "yeux",
+          "oreilles",
+          "emetteur",
+          "force_N",
+          "accroche_N",
+          "poids_N",
+          "vitesse_max",
+          "digestion"
+         ],
+         "description": "le corps (le plan et le graphe manquent seulement dans l'ablation du génome plat)"
+        },
+        "regime": {
+         "type": "object",
+         "properties": {
+          "plantes": {
+           "type": "number",
+           "description": "la part des plantes",
+           "minimum": 0,
+           "maximum": 1
+          },
+          "insectes": {
+           "type": "number",
+           "description": "la part des insectes",
+           "minimum": 0,
+           "maximum": 1
+          },
+          "proies": {
+           "type": "number",
+           "description": "la part des proies",
+           "minimum": 0,
+           "maximum": 1
+          }
+         },
+         "required": [
+          "plantes",
+          "insectes",
+          "proies"
+         ],
+         "description": "ce qu'elle mange"
+        },
+        "regime_principal": {
+         "type": "string",
+         "description": "plantes, insectes ou proies",
+         "enum": [
+          "plantes",
+          "insectes",
+          "proies"
+         ]
+        },
+        "comportement": {
+         "type": "object",
+         "additionalProperties": {
+          "type": [
+           "number",
+           "object"
+          ],
+          "additionalProperties": {
+           "type": "number",
+           "description": "un compte"
+          }
+         },
+         "description": "des mesures de ce qu'elle fait dans l'arène (des parts de temps, des vitesses, des comptes ; casses : les noix cassées par une chute, une pierre, son corps)"
+        },
+        "epithete": {
+         "type": "string",
+         "description": "ce que le compilateur l'appelle (d'après le catalogue)"
+        },
+        "phrase": {
+         "type": "string",
+         "description": "une phrase qui la dit, d'après ce qui se réplique"
+        },
+        "capacites": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "nom": {
+            "type": "string",
+            "description": "un nom du catalogue"
+           },
+           "primitives": {
+            "type": "array",
+            "items": {
+             "type": "string",
+             "description": "une primitive : exercer_force, adherer, emettre(son), recevoir(son), orienter(force), emettre(onde), immobilite, manipuler_matiere(saisir), manipuler_matiere(creuser), transferer_energie(chute), transferer_energie(impact), exercer_force(vers le haut)…"
+            },
+            "description": "ce dont elle est faite : un traducteur joue une capacité dont il connaît toutes les primitives"
+           },
+           "contexte": {
+            "type": "object",
+            "additionalProperties": {},
+            "description": "où et quand"
+           },
+           "effet": {
+            "type": "object",
+            "additionalProperties": {},
+            "description": "son effet mesuré"
+           },
+           "preuve": {
+            "type": "string",
+            "description": "la preuve, en clair"
+           },
+           "origine": {
+            "type": "string",
+            "description": "innée, apprise ou transmise"
+           },
+           "replique": {
+            "type": [
+             "boolean",
+             "null"
+            ],
+            "description": "éprouvée de nouveau sur huit scénarios neufs : true elle se réplique, false non, null pas éprouvée"
+           }
+          },
+          "required": [
+           "nom",
+           "primitives",
+           "preuve"
+          ],
+          "description": "une capacité révélée"
+         },
+         "description": "ses capacités"
+        },
+        "comportements": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "motif": {
+            "type": "string",
+            "description": "ce qui est observé, sans nom"
+           },
+           "cle": {
+            "type": "string",
+            "description": "sa clé"
+           },
+           "preuve": {
+            "type": "string",
+            "description": "la preuve"
+           },
+           "replique": {
+            "type": [
+             "boolean",
+             "null"
+            ],
+            "description": "éprouvée de nouveau sur huit scénarios neufs : true elle se réplique, false non, null pas éprouvée"
+           }
+          },
+          "required": [
+           "motif",
+           "cle",
+           "preuve"
+          ],
+          "description": "un comportement observé"
+         },
+         "description": "ce que le compilateur observe sans le nommer"
+        },
+        "signature": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "cle": {
+            "type": "string",
+            "description": "contrefactuel@moment"
+           },
+           "cf": {
+            "type": "string",
+            "description": "le contrefactuel"
+           },
+           "geste": {
+            "type": "string",
+            "description": "le geste ou le sens retiré"
+           },
+           "quand": {
+            "type": "string",
+            "description": "jour, nuit ou morts",
+            "enum": [
+             "jour",
+             "nuit",
+             "morts"
+            ]
+           },
+           "sens": {
+            "type": "string",
+            "description": "sert, dessert, protège, expose",
+            "enum": [
+             "sert",
+             "dessert",
+             "protège",
+             "expose"
+            ]
+           },
+           "effet": {
+            "type": "number",
+            "description": "l'effet relatif sur ce qu'elle prend"
+           },
+           "morts": {
+            "type": "object",
+            "additionalProperties": {
+             "type": "integer",
+             "description": "des morts"
+            },
+            "description": "avec et sans"
+           },
+           "preuve": {
+            "type": "string",
+            "description": "la preuve"
+           },
+           "nouvelle": {
+            "type": [
+             "boolean",
+             "null"
+            ],
+            "description": "son ancêtre ne l'a pas"
+           },
+           "nommee": {
+            "type": "boolean",
+            "description": "le catalogue la nomme"
+           },
+           "observee": {
+            "type": "boolean",
+            "description": "un comportement la décrit déjà"
+           },
+           "replique": {
+            "type": [
+             "boolean",
+             "null"
+            ],
+            "description": "éprouvée de nouveau sur huit scénarios neufs : true elle se réplique, false non, null pas éprouvée"
+           }
+          },
+          "required": [
+           "cle",
+           "cf",
+           "geste",
+           "quand",
+           "sens",
+           "preuve"
+          ],
+          "description": "une dépendance"
+         },
+         "description": "LA SIGNATURE : ce que lui coûte chacun de ses gestes et de ses sens"
+        },
+        "strategies": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "cle": {
+            "type": "string",
+            "description": "sa clé"
+           },
+           "actes": {
+            "type": "string",
+            "description": "les actes enchaînés, séparés par « → » : bondir, courir, s'accrocher, émettre, creuser, saisir, attendre"
+           },
+           "longueur": {
+            "type": "integer",
+            "description": "deux ou trois",
+            "minimum": 2,
+            "maximum": 3
+           },
+           "fois": {
+            "type": "integer",
+            "description": "combien de fois"
+           },
+           "avant_prise": {
+            "type": "integer",
+            "description": "combien de fois juste avant une prise"
+           },
+           "rapport": {
+            "type": "number",
+            "description": "combien de fois plus souvent que le hasard"
+           },
+           "ancetre": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "description": "le même rapport chez l'ancêtre"
+           },
+           "nouvelle": {
+            "type": [
+             "boolean",
+             "null"
+            ],
+            "description": "l'ancêtre ne l'enchaîne pas ainsi"
+           },
+           "preuve": {
+            "type": "string",
+            "description": "la preuve"
+           },
+           "replique": {
+            "type": [
+             "boolean",
+             "null"
+            ],
+            "description": "éprouvée de nouveau sur huit scénarios neufs : true elle se réplique, false non, null pas éprouvée"
+           }
+          },
+          "required": [
+           "cle",
+           "actes",
+           "longueur",
+           "rapport",
+           "preuve"
+          ],
+          "description": "une stratégie"
+         },
+         "description": "ses enchaînements d'actes"
+        },
+        "arbre": {
+         "type": "object",
+         "properties": {
+          "feuilles": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "si": {
+              "type": "string",
+              "description": "la condition, en clair"
+             },
+             "part": {
+              "type": "number",
+              "description": "la part du temps",
+              "minimum": 0,
+              "maximum": 1
+             },
+             "fait": {
+              "type": "string",
+              "description": "ce qu'elle fait, en clair"
+             },
+             "gestes": {
+              "type": "array",
+              "items": {
+               "type": "number",
+               "description": "un geste"
+              },
+              "description": "les gestes de la feuille",
+              "minItems": 6,
+              "maxItems": 6
+             }
+            },
+            "required": [
+             "si",
+             "part",
+             "fait",
+             "gestes"
+            ],
+            "description": "une feuille"
+           },
+           "description": "huit au plus",
+           "maxItems": 8
+          },
+          "explique": {
+           "type": "number",
+           "description": "la part de la variation des gestes que l'arbre explique",
+           "minimum": 0,
+           "maximum": 1
+          },
+          "fidelite": {
+           "type": "object",
+           "additionalProperties": {},
+           "description": "ce que l'arbre prend, rejoué à la place du cerveau, comparé au cerveau et à la table"
+          }
+         },
+         "required": [
+          "feuilles",
+          "explique",
+          "fidelite"
+         ],
+         "description": "L'ARBRE DE DÉCISION : la table, en clair"
+        },
+        "replication": {
+         "type": "object",
+         "properties": {
+          "pretentions": {
+           "type": "integer",
+           "description": "éprouvées hors échantillon"
+          },
+          "repliquees": {
+           "type": "integer",
+           "description": "qui se répliquent"
+          },
+          "scenarios": {
+           "type": "integer",
+           "description": "les scénarios neufs"
+          }
+         },
+         "required": [
+          "pretentions",
+          "repliquees",
+          "scenarios"
+         ],
+         "description": "le bilan des épreuves hors échantillon"
+        },
+        "structures": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "cle": {
+            "type": "string",
+            "description": "sa clé"
+           },
+           "quoi": {
+            "type": "string",
+            "description": "ce qu'elle est"
+           },
+           "nouvelle": {
+            "type": "boolean",
+            "description": "l'ancêtre ne l'a pas"
+           },
+           "sert": {
+            "type": [
+             "boolean",
+             "null"
+            ],
+            "description": "elle sert (null : l'arène ne l'éprouve pas)"
+           },
+           "effet": {
+            "type": "number",
+            "description": "son effet"
+           },
+           "preuve": {
+            "type": "string",
+            "description": "la preuve"
+           },
+           "tissu": {
+            "type": "string",
+            "description": "le tissu"
+           },
+           "replique": {
+            "type": [
+             "boolean",
+             "null"
+            ],
+            "description": "éprouvée de nouveau sur huit scénarios neufs : true elle se réplique, false non, null pas éprouvée"
+           }
+          },
+          "required": [
+           "cle",
+           "quoi",
+           "preuve"
+          ],
+          "description": "une structure du corps éprouvée"
+         },
+         "description": "ce que chaque structure lui rapporte"
+        },
+        "stades": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "properties": {
+          "metamorphose": {
+           "type": "number",
+           "description": "combien le jeune diffère"
+          },
+          "jeune": {
+           "type": "object",
+           "additionalProperties": {},
+           "description": "le jeune : sa masse, ses membres"
+          },
+          "diete_jeune": {
+           "type": [
+            "object",
+            "null"
+           ],
+           "additionalProperties": {
+            "type": "number",
+            "description": "une part"
+           },
+           "description": "ce que mange le jeune"
+          }
+         },
+         "required": [
+          "metamorphose",
+          "jeune"
+         ],
+         "description": "les âges"
+        },
+        "regles": {
+         "type": "object",
+         "properties": {
+          "situations": {
+           "type": "string",
+           "description": "comment se lit l'indice d'une situation : k = (((contact × 2 + sombre) × 2 + danger) × 5 + (attrait + 1)) × 2 + tient, avec contact 0 sol, 1 paroi, 2 air, 3 enfoui ; attrait −1 aucune, 0 droite, 1 haut, 2 gauche, 3 bas"
+          },
+          "gestes": {
+           "type": "array",
+           "items": {
+            "type": "string",
+            "description": "un geste"
+           },
+           "description": "les six gestes, dans l'ordre des vecteurs",
+           "minItems": 6,
+           "maxItems": 6
+          },
+          "table": {
+           "type": "object",
+           "propertyNames": {
+            "pattern": "^\\d+$"
+           },
+           "additionalProperties": {
+            "type": "array",
+            "items": {
+             "type": "number",
+             "description": "un geste"
+            },
+            "description": "les gestes moyens du cerveau dans cette situation",
+            "minItems": 6,
+            "maxItems": 6
+           },
+           "description": "situation (son indice) → gestes : force_x et force_y de −1 à 1 (une part de sa force), accroche, creuser, saisir (à faire au-delà de 0,5), émission de 0 à 1"
+          },
+          "defaut": {
+           "type": "array",
+           "items": {
+            "type": "number",
+            "description": "un geste"
+           },
+           "description": "les gestes d'une situation absente de la table",
+           "minItems": 6,
+           "maxItems": 6
+          }
+         },
+         "required": [
+          "situations",
+          "gestes",
+          "table",
+          "defaut"
+         ],
+         "description": "la table de règles"
+        },
+        "fidelite": {
+         "type": "object",
+         "additionalProperties": {},
+         "description": "ce que prennent les règles, comparé au cerveau"
+        },
+        "approximations": {
+         "type": "array",
+         "items": {
+          "type": "string",
+          "description": "une approximation, signalée"
+         },
+         "description": "ce que les règles perdent"
+        },
+        "apprentissage": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "additionalProperties": {},
+         "description": "ce qu'elle doit à sa vie : l'adulte, la même naïve, grandie sans tradition"
+        },
+        "changements": {
+         "type": [
+          "array",
+          "null"
+         ],
+         "items": {
+          "type": "object",
+          "properties": {
+           "trait": {
+            "type": "string",
+            "description": "le trait"
+           },
+           "ancetre": {
+            "type": "number",
+            "description": "chez l'ancêtre"
+           },
+           "elle": {
+            "type": "number",
+            "description": "chez elle"
+           },
+           "texte": {
+            "type": "string",
+            "description": "en clair"
+           }
+          },
+          "required": [
+           "trait",
+           "texte"
+          ],
+          "description": "un changement"
+         },
+         "description": "ce qui a changé depuis l'ancêtre"
+        }
+       },
+       "required": [
+        "variante",
+        "lignee",
+        "habitat",
+        "anatomie",
+        "regime",
+        "regime_principal",
+        "capacites",
+        "comportements",
+        "epithete",
+        "phrase",
+        "signature",
+        "strategies",
+        "arbre",
+        "replication",
+        "structures",
+        "regles",
+        "fidelite",
+        "approximations"
+       ],
+       "description": "LA FICHE d'un représentant"
+      },
+      "description": "ses fiches (un ou deux représentants)"
+     }
+    },
+    "required": [
+     "id",
+     "nom",
+     "famille",
+     "ne",
+     "effectif",
+     "biomasse_kg",
+     "habitats",
+     "zones",
+     "variantes",
+     "capacites",
+     "fiches"
+    ],
+    "description": "une lignée vivante"
+   },
+   "description": "les lignées vivantes"
+  },
+  "eteintes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "son numéro"
+     },
+     "nom": {
+      "type": "string",
+      "description": "son nom"
+     },
+     "ne": {
+      "type": "integer",
+      "description": "sa naissance"
+     },
+     "eteinte": {
+      "type": "integer",
+      "description": "son extinction"
+     }
+    },
+    "required": [
+     "id",
+     "nom",
+     "eteinte"
+    ],
+    "description": "une lignée éteinte"
+   },
+   "description": "les lignées éteintes"
+  },
+  "revelees": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "integer",
+    "description": "le cycle"
+   },
+   "description": "chaque capacité, et le cycle où le monde l'a vue la première fois"
+  }
+ },
+ "required": [
+  "contrat",
+  "cycle",
+  "graine",
+  "mode",
+  "carte",
+  "lignees",
+  "eteintes",
+  "revelees"
+ ],
+ "description": "L'INSTANTANÉ : ce que le monde publie pour les jeux",
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "orvane-v2/instantane/1.0",
+ "title": "Orvane V2 — l'instantané (contrat orvane-v2/1.0)"
+}
