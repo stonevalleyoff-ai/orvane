@@ -3,6 +3,15 @@
  "monde": "orvane",
  "rapports": [
   {
+   "fichier": "2026-12-28.json",
+   "date": "2026-12-28",
+   "cycle": 98,
+   "titre": "Les insectes sèment les maladies, les machines découvrent l'hiver",
+   "resume": "Sept cycles depuis le 21 décembre, un chaque nuit, sans trou. Les maladies touchent deux fois plus de lignées qu'il y a une semaine (86, contre 43), portées par des insectes qui piquent tout le monde. Le monde a perdu 7,0 millions de bêtes (−6,0 %), plus que la semaine d'avant : la production baisse avec l'automne et l'hiver commence le 4 janvier. Les machines reculent à leur tour, faute de lumière, les omnivores de la genèse 7 perdent toujours plus de 2 % par cycle, et aucun joueur n'a envoyé de lot depuis deux semaines.",
+   "alertes": 1,
+   "a_surveiller": 12
+  },
+  {
    "fichier": "2026-12-21.json",
    "date": "2026-12-21",
    "cycle": 91,
