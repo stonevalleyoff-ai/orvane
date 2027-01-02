@@ -1,0 +1,366 @@
+[
+ {
+  "fichier": "resultats/graine-1.json",
+  "octets": 2089828
+ },
+ {
+  "fichier": "resultats/graine-2.json",
+  "octets": 1922751
+ },
+ {
+  "fichier": "resultats/graine-3.json",
+  "octets": 2064795
+ },
+ {
+  "fichier": "resultats/lot-e/graine-1.json",
+  "octets": 2135582
+ },
+ {
+  "fichier": "resultats/lot-e/graine-2.json",
+  "octets": 2110006
+ },
+ {
+  "fichier": "resultats/lot-e/graine-3.json",
+  "octets": 2151611
+ },
+ {
+  "fichier": "resultats/lot-g/ablations/carte-petite-graine-1.json",
+  "octets": 1253485
+ },
+ {
+  "fichier": "resultats/lot-g/ablations/carte-petite-graine-2.json",
+  "octets": 1183978
+ },
+ {
+  "fichier": "resultats/lot-g/ablations/carte-petite-graine-3.json",
+  "octets": 1163335
+ },
+ {
+  "fichier": "resultats/lot-g/ablations/cinq-habitats-graine-1.json",
+  "octets": 1217893
+ },
+ {
+  "fichier": "resultats/lot-g/ablations/cinq-habitats-graine-2.json",
+  "octets": 1219985
+ },
+ {
+  "fichier": "resultats/lot-g/ablations/cinq-habitats-graine-3.json",
+  "octets": 1274146
+ },
+ {
+  "fichier": "resultats/lot-g/ablations/sans-barrieres-graine-1.json",
+  "octets": 1411129
+ },
+ {
+  "fichier": "resultats/lot-g/ablations/sans-barrieres-graine-2.json",
+  "octets": 1453605
+ },
+ {
+  "fichier": "resultats/lot-g/ablations/sans-barrieres-graine-3.json",
+  "octets": 1362814
+ },
+ {
+  "fichier": "resultats/lot-g/graine-1.json",
+  "octets": 2666732
+ },
+ {
+  "fichier": "resultats/lot-g/graine-2.json",
+  "octets": 2580215
+ },
+ {
+  "fichier": "resultats/lot-g/graine-3.json",
+  "octets": 2538522
+ },
+ {
+  "fichier": "resultats/lot-h/ablations/chaines-courtes-graine-1.json",
+  "octets": 1865276
+ },
+ {
+  "fichier": "resultats/lot-h/ablations/chaines-courtes-graine-2.json",
+  "octets": 1924195
+ },
+ {
+  "fichier": "resultats/lot-h/ablations/chaines-courtes-graine-3.json",
+  "octets": 2172056
+ },
+ {
+  "fichier": "resultats/lot-h/ablations/plantes-fixes-graine-1.json",
+  "octets": 1588495
+ },
+ {
+  "fichier": "resultats/lot-h/ablations/plantes-fixes-graine-2.json",
+  "octets": 1612686
+ },
+ {
+  "fichier": "resultats/lot-h/ablations/plantes-fixes-graine-3.json",
+  "octets": 1725895
+ },
+ {
+  "fichier": "resultats/lot-h/ablations/production-graine-1.json",
+  "octets": 1511621
+ },
+ {
+  "fichier": "resultats/lot-h/ablations/production-graine-2.json",
+  "octets": 1348126
+ },
+ {
+  "fichier": "resultats/lot-h/ablations/production-graine-3.json",
+  "octets": 1596609
+ },
+ {
+  "fichier": "resultats/lot-h/ablations/sans-feu-graine-1.json",
+  "octets": 1923416
+ },
+ {
+  "fichier": "resultats/lot-h/ablations/sans-feu-graine-2.json",
+  "octets": 2090977
+ },
+ {
+  "fichier": "resultats/lot-h/ablations/sans-feu-graine-3.json",
+  "octets": 2026549
+ },
+ {
+  "fichier": "resultats/lot-h/graine-1.json",
+  "octets": 3263219
+ },
+ {
+  "fichier": "resultats/lot-h/graine-2.json",
+  "octets": 3371021
+ },
+ {
+  "fichier": "resultats/lot-h/graine-3.json",
+  "octets": 3527755
+ },
+ {
+  "fichier": "resultats/lot-i/ablations/avant-i4-graine-1.json",
+  "octets": 14005270
+ },
+ {
+  "fichier": "resultats/lot-i/ablations/avant-i4-graine-2.json",
+  "octets": 14438738
+ },
+ {
+  "fichier": "resultats/lot-i/ablations/avant-i4-graine-3.json",
+  "octets": 13567501
+ },
+ {
+  "fichier": "resultats/lot-i/ablations/communaute-6-graine-1.json",
+  "octets": 14785255
+ },
+ {
+  "fichier": "resultats/lot-i/ablations/communaute-6-graine-2.json",
+  "octets": 15060009
+ },
+ {
+  "fichier": "resultats/lot-i/ablations/communaute-6-graine-3.json",
+  "octets": 13907122
+ },
+ {
+  "fichier": "resultats/lot-i/ablations/diete-arene-graine-1.json",
+  "octets": 11972120
+ },
+ {
+  "fichier": "resultats/lot-i/ablations/diete-arene-graine-2.json",
+  "octets": 11049105
+ },
+ {
+  "fichier": "resultats/lot-i/ablations/diete-arene-graine-3.json",
+  "octets": 8876112
+ },
+ {
+  "fichier": "resultats/lot-i/ablations/sans-ordonnanceur-graine-1.json",
+  "octets": 10907091
+ },
+ {
+  "fichier": "resultats/lot-i/ablations/sans-ordonnanceur-graine-2.json",
+  "octets": 11286742
+ },
+ {
+  "fichier": "resultats/lot-i/ablations/sans-ordonnanceur-graine-3.json",
+  "octets": 8912496
+ },
+ {
+  "fichier": "resultats/lot-i/graine-1.json",
+  "octets": 16900351
+ },
+ {
+  "fichier": "resultats/lot-i/graine-2.json",
+  "octets": 20196102
+ },
+ {
+  "fichier": "resultats/lot-i/graine-3.json",
+  "octets": 13796118
+ },
+ {
+  "fichier": "resultats/lot-i/lisiere/graine-1.json",
+  "octets": 3661722
+ },
+ {
+  "fichier": "resultats/lot-j/ablations/sans-joueur-graine-1.json",
+  "octets": 11986370
+ },
+ {
+  "fichier": "resultats/lot-j/ablations/sans-joueur-graine-2.json",
+  "octets": 14333467
+ },
+ {
+  "fichier": "resultats/lot-j/ablations/sans-joueur-graine-3.json",
+  "octets": 10411418
+ },
+ {
+  "fichier": "resultats/lot-j/ablations/sans-peur-graine-1.json",
+  "octets": 11622006
+ },
+ {
+  "fichier": "resultats/lot-j/ablations/sans-peur-graine-2.json",
+  "octets": 13187614
+ },
+ {
+  "fichier": "resultats/lot-j/ablations/sans-peur-graine-3.json",
+  "octets": 9853504
+ },
+ {
+  "fichier": "resultats/lot-j/graine-1.json",
+  "octets": 17873628
+ },
+ {
+  "fichier": "resultats/lot-j/graine-2.json",
+  "octets": 21212745
+ },
+ {
+  "fichier": "resultats/lot-j/graine-3.json",
+  "octets": 15180405
+ },
+ {
+  "fichier": "resultats/lot-m/ablations/avant-m0-graine-1.json",
+  "octets": 3234929
+ },
+ {
+  "fichier": "resultats/lot-m/ablations/avant-m0-graine-2.json",
+  "octets": 2426722
+ },
+ {
+  "fichier": "resultats/lot-m/ablations/avant-m0-graine-3.json",
+  "octets": 2673196
+ },
+ {
+  "fichier": "resultats/lot-m/ablations/corps-sans-eau-graine-1.json",
+  "octets": 2652208
+ },
+ {
+  "fichier": "resultats/lot-m/ablations/corps-sans-eau-graine-2.json",
+  "octets": 2625614
+ },
+ {
+  "fichier": "resultats/lot-m/ablations/corps-sans-eau-graine-3.json",
+  "octets": 2988998
+ },
+ {
+  "fichier": "resultats/lot-m/ablations/mer-bord-graine-1.json",
+  "octets": 1932600
+ },
+ {
+  "fichier": "resultats/lot-m/ablations/mer-bord-graine-2.json",
+  "octets": 1805839
+ },
+ {
+  "fichier": "resultats/lot-m/ablations/mer-bord-graine-3.json",
+  "octets": 2667978
+ },
+ {
+  "fichier": "resultats/lot-m/ablations/sans-fondateurs-eau-graine-1.json",
+  "octets": 1996048
+ },
+ {
+  "fichier": "resultats/lot-m/ablations/sans-fondateurs-eau-graine-2.json",
+  "octets": 2032330
+ },
+ {
+  "fichier": "resultats/lot-m/ablations/sans-fondateurs-eau-graine-3.json",
+  "octets": 2140239
+ },
+ {
+  "fichier": "resultats/lot-m/graine-1.json",
+  "octets": 3892115
+ },
+ {
+  "fichier": "resultats/lot-m/graine-2.json",
+  "octets": 4367948
+ },
+ {
+  "fichier": "resultats/lot-m/graine-3.json",
+  "octets": 3944938
+ },
+ {
+  "fichier": "resultats/lot-n/ablations/communaute-40-graine-1.json",
+  "octets": 11778738
+ },
+ {
+  "fichier": "resultats/quete/graine-1.json",
+  "octets": 2112092
+ },
+ {
+  "fichier": "resultats/quete/graine-2.json",
+  "octets": 2090369
+ },
+ {
+  "fichier": "resultats/quete/graine-3.json",
+  "octets": 2126831
+ },
+ {
+  "fichier": "resultats/lot-n/ablations/communaute-40-graine-2.json",
+  "octets": 12165473
+ },
+ {
+  "fichier": "resultats/lot-n/ablations/communaute-40-graine-3.json",
+  "octets": 10763588
+ },
+ {
+  "fichier": "resultats/lot-n/ablations/fidelite-entiere-graine-1.json",
+  "octets": 14803125
+ },
+ {
+  "fichier": "resultats/lot-n/ablations/fidelite-entiere-graine-2.json",
+  "octets": 13870303
+ },
+ {
+  "fichier": "resultats/lot-n/ablations/fidelite-entiere-graine-3.json",
+  "octets": 14486925
+ },
+ {
+  "fichier": "resultats/lot-n/ablations/sans-chasse-graine-1.json",
+  "octets": 14316041
+ },
+ {
+  "fichier": "resultats/lot-n/ablations/sans-chasse-graine-2.json",
+  "octets": 14463403
+ },
+ {
+  "fichier": "resultats/lot-n/ablations/sans-chasse-graine-3.json",
+  "octets": 13066688
+ },
+ {
+  "fichier": "resultats/lot-n/ablations/sans-gestes-graine-1.json",
+  "octets": 14925501
+ },
+ {
+  "fichier": "resultats/lot-n/ablations/sans-gestes-graine-2.json",
+  "octets": 15186473
+ },
+ {
+  "fichier": "resultats/lot-n/ablations/sans-gestes-graine-3.json",
+  "octets": 13227275
+ },
+ {
+  "fichier": "resultats/lot-n/graine-1.json",
+  "octets": 21192452
+ },
+ {
+  "fichier": "resultats/lot-n/graine-2.json",
+  "octets": 21297933
+ },
+ {
+  "fichier": "resultats/lot-n/graine-3.json",
+  "octets": 20721194
+ }
+]

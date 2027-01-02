@@ -1,0 +1,1066 @@
+{
+ "source": "stonevalleyoff-ai/orvane, 357df091336f, mondes/orvane/instantane.json",
+ "cycle": 67,
+ "biomes": [
+  {
+   "id": "banquise",
+   "nom": "Banquise",
+   "milieu": "terrestre",
+   "axes": {
+    "temperature": 0.029646,
+    "humidite": 0.287385,
+    "altitude": 0.061292,
+    "lumiere": 0.699258,
+    "couvert": 0.007297
+   },
+   "capacite": 8000,
+   "voisins": [
+    "toundra",
+    "mer-froide"
+   ],
+   "saisons": {
+    "temperature": 0.2,
+    "lumiere": 0.25
+   }
+  },
+  {
+   "id": "toundra",
+   "nom": "Toundra",
+   "milieu": "terrestre",
+   "axes": {
+    "temperature": 0.122195,
+    "humidite": 0.450588,
+    "altitude": 0.268697,
+    "lumiere": 0.623293,
+    "couvert": 0.047156
+   },
+   "capacite": 150676.84,
+   "voisins": [
+    "banquise",
+    "taiga",
+    "desert-froid",
+    "sommets",
+    "cote",
+    "lac"
+   ],
+   "saisons": {
+    "temperature": 0.2,
+    "lumiere": 0.2,
+    "capacite": 0.4
+   }
+  },
+  {
+   "id": "taiga",
+   "nom": "Taïga",
+   "milieu": "terrestre",
+   "axes": {
+    "temperature": 0.253524,
+    "humidite": 0.587462,
+    "altitude": 0.289627,
+    "lumiere": 0.418325,
+    "couvert": 0.749856
+   },
+   "capacite": 674854.12,
+   "voisins": [
+    "toundra",
+    "foret",
+    "montagne",
+    "lac",
+    "riviere"
+   ],
+   "saisons": {
+    "temperature": 0.2,
+    "lumiere": 0.15,
+    "capacite": 0.35
+   }
+  },
+  {
+   "id": "steppe",
+   "nom": "Steppe",
+   "milieu": "terrestre",
+   "axes": {
+    "temperature": 0.475658,
+    "humidite": 0.214653,
+    "altitude": 0.384054,
+    "lumiere": 0.911643,
+    "couvert": 0.099175
+   },
+   "capacite": 599809.86,
+   "voisins": [
+    "prairie",
+    "desert-froid",
+    "savane",
+    "desert",
+    "montagne"
+   ]
+  },
+  {
+   "id": "prairie",
+   "nom": "Prairie",
+   "milieu": "terrestre",
+   "axes": {
+    "temperature": 0.559308,
+    "humidite": 0.52873,
+    "altitude": 0.216186,
+    "lumiere": 0.87037,
+    "couvert": 0.184533
+   },
+   "capacite": 4674916.76,
+   "voisins": [
+    "steppe",
+    "foret",
+    "marais",
+    "riviere",
+    "maquis",
+    "cote",
+    "savane",
+    "rivage",
+    "bois",
+    "lande",
+    "tourbiere",
+    "cerisaie"
+   ]
+  },
+  {
+   "id": "foret",
+   "nom": "Forêt",
+   "milieu": "terrestre",
+   "axes": {
+    "temperature": 0.494734,
+    "humidite": 0.659851,
+    "altitude": 0.28202,
+    "lumiere": 0.439018,
+    "couvert": 0.842236
+   },
+   "capacite": 1316445.72,
+   "voisins": [
+    "taiga",
+    "prairie",
+    "montagne",
+    "grotte",
+    "riviere",
+    "lac",
+    "marais",
+    "bois"
+   ]
+  },
+  {
+   "id": "jungle",
+   "nom": "Jungle",
+   "milieu": "terrestre",
+   "axes": {
+    "temperature": 0.888632,
+    "humidite": 0.972502,
+    "altitude": 0.164284,
+    "lumiere": 0.300921,
+    "couvert": 0.932169
+   },
+   "capacite": 2499968.34,
+   "voisins": [
+    "savane",
+    "mangrove",
+    "riviere",
+    "marais",
+    "volcan"
+   ],
+   "saisons": {
+    "temperature": 0.03,
+    "lumiere": 0.03,
+    "humidite": 0.06,
+    "capacite": 0.08
+   }
+  },
+  {
+   "id": "savane",
+   "nom": "Savane",
+   "milieu": "terrestre",
+   "axes": {
+    "temperature": 0.797443,
+    "humidite": 0.319239,
+    "altitude": 0.29568,
+    "lumiere": 0.939571,
+    "couvert": 0.224848
+   },
+   "capacite": 1562991.92,
+   "voisins": [
+    "steppe",
+    "prairie",
+    "jungle",
+    "desert",
+    "maquis"
+   ],
+   "saisons": {
+    "temperature": 0.05,
+    "humidite": 0.15,
+    "capacite": 0.3
+   }
+  },
+  {
+   "id": "desert",
+   "nom": "Désert",
+   "milieu": "terrestre",
+   "axes": {
+    "temperature": 0.969745,
+    "humidite": 0.070749,
+    "altitude": 0.295954,
+    "lumiere": 0.987145,
+    "couvert": 0.042607
+   },
+   "capacite": 30078.58,
+   "voisins": [
+    "steppe",
+    "savane",
+    "maquis",
+    "volcan",
+    "cote"
+   ],
+   "saisons": {
+    "temperature": 0.1,
+    "capacite": 0.15
+   }
+  },
+  {
+   "id": "desert-froid",
+   "nom": "Désert froid",
+   "milieu": "terrestre",
+   "axes": {
+    "temperature": 0.31908,
+    "humidite": 0.107328,
+    "altitude": 0.592665,
+    "lumiere": 0.926493,
+    "couvert": 0.041738
+   },
+   "capacite": 20088.07,
+   "voisins": [
+    "toundra",
+    "steppe",
+    "montagne",
+    "sommets"
+   ],
+   "saisons": {
+    "temperature": 0.2
+   }
+  },
+  {
+   "id": "maquis",
+   "nom": "Maquis",
+   "milieu": "terrestre",
+   "axes": {
+    "temperature": 0.695023,
+    "humidite": 0.312975,
+    "altitude": 0.36008,
+    "lumiere": 0.856472,
+    "couvert": 0.473443
+   },
+   "capacite": 400276.71,
+   "voisins": [
+    "prairie",
+    "savane",
+    "desert",
+    "cote",
+    "montagne"
+   ]
+  },
+  {
+   "id": "montagne",
+   "nom": "Montagne",
+   "milieu": "terrestre",
+   "axes": {
+    "temperature": 0.286608,
+    "humidite": 0.507681,
+    "altitude": 0.755199,
+    "lumiere": 0.66877,
+    "couvert": 0.345451
+   },
+   "capacite": 250770.09,
+   "voisins": [
+    "taiga",
+    "foret",
+    "steppe",
+    "desert-froid",
+    "maquis",
+    "sommets",
+    "volcan",
+    "grotte",
+    "lac",
+    "riviere"
+   ]
+  },
+  {
+   "id": "sommets",
+   "nom": "Sommets",
+   "milieu": "terrestre",
+   "axes": {
+    "temperature": 0.07723,
+    "humidite": 0.38837,
+    "altitude": 0.963187,
+    "lumiere": 0.854569,
+    "couvert": 0.024996
+   },
+   "capacite": 9978.59,
+   "voisins": [
+    "toundra",
+    "desert-froid",
+    "montagne",
+    "volcan",
+    "neige"
+   ],
+   "saisons": {
+    "temperature": 0.15
+   }
+  },
+  {
+   "id": "volcan",
+   "nom": "Volcan",
+   "milieu": "terrestre",
+   "axes": {
+    "temperature": 0.897563,
+    "humidite": 0.159148,
+    "altitude": 0.689205,
+    "lumiere": 0.695089,
+    "couvert": 0.049527
+   },
+   "capacite": 4656.92,
+   "voisins": [
+    "jungle",
+    "desert",
+    "montagne",
+    "sommets",
+    "grotte"
+   ],
+   "saisons": false
+  },
+  {
+   "id": "grotte",
+   "nom": "Grotte",
+   "milieu": "souterrain",
+   "axes": {
+    "temperature": 0.429412,
+    "humidite": 0.739281,
+    "altitude": 0.295302,
+    "lumiere": 0.029149,
+    "couvert": 0.98929
+   },
+   "capacite": 15090.95,
+   "voisins": [
+    "foret",
+    "montagne",
+    "volcan"
+   ],
+   "saisons": false
+  },
+  {
+   "id": "marais",
+   "nom": "Marais",
+   "milieu": "amphibie",
+   "axes": {
+    "temperature": 0.558735,
+    "humidite": 0.950345,
+    "altitude": 0.091131,
+    "lumiere": 0.501933,
+    "couvert": 0.538915
+   },
+   "capacite": 940548.73,
+   "voisins": [
+    "prairie",
+    "foret",
+    "jungle",
+    "mangrove",
+    "lac",
+    "riviere",
+    "etang",
+    "roseliere",
+    "delta"
+   ]
+  },
+  {
+   "id": "mangrove",
+   "nom": "Mangrove",
+   "milieu": "amphibie",
+   "axes": {
+    "temperature": 0.851401,
+    "humidite": 0.952679,
+    "altitude": 0.024058,
+    "lumiere": 0.553621,
+    "couvert": 0.706725
+   },
+   "capacite": 600231.97,
+   "voisins": [
+    "jungle",
+    "marais",
+    "cote",
+    "recif"
+   ],
+   "saisons": {
+    "temperature": 0.03,
+    "lumiere": 0.03,
+    "capacite": 0.08
+   }
+  },
+  {
+   "id": "cote",
+   "nom": "Côte",
+   "milieu": "amphibie",
+   "axes": {
+    "temperature": 0.561556,
+    "humidite": 0.67506,
+    "altitude": 0.019507,
+    "lumiere": 0.898858,
+    "couvert": 0.100473
+   },
+   "capacite": 120025.05,
+   "voisins": [
+    "toundra",
+    "prairie",
+    "desert",
+    "maquis",
+    "mangrove",
+    "riviere",
+    "recif",
+    "large",
+    "mer-froide"
+   ]
+  },
+  {
+   "id": "lac",
+   "nom": "Lac",
+   "milieu": "aquatique",
+   "axes": {
+    "temperature": 0.493986,
+    "humidite": 0.979988,
+    "altitude": 0.243421,
+    "lumiere": 0.60169,
+    "couvert": 0.093863
+   },
+   "capacite": 798942.18,
+   "voisins": [
+    "toundra",
+    "taiga",
+    "foret",
+    "montagne",
+    "marais",
+    "riviere",
+    "lac-profond",
+    "etang",
+    "roseliere"
+   ]
+  },
+  {
+   "id": "riviere",
+   "nom": "Rivière",
+   "milieu": "aquatique",
+   "axes": {
+    "temperature": 0.504022,
+    "humidite": 0.987716,
+    "altitude": 0.35668,
+    "lumiere": 0.705287,
+    "couvert": 0.189708
+   },
+   "capacite": 597716.75,
+   "voisins": [
+    "taiga",
+    "prairie",
+    "foret",
+    "jungle",
+    "montagne",
+    "marais",
+    "lac",
+    "cote",
+    "torrent",
+    "etang",
+    "delta",
+    "grotte-inondee"
+   ]
+  },
+  {
+   "id": "recif",
+   "nom": "Récif",
+   "milieu": "marin",
+   "axes": {
+    "temperature": 0.845978,
+    "humidite": 0.998916,
+    "altitude": 0.014067,
+    "lumiere": 0.850074,
+    "couvert": 0.480448
+   },
+   "capacite": 1499999.96,
+   "voisins": [
+    "mangrove",
+    "cote",
+    "large"
+   ],
+   "saisons": {
+    "temperature": 0.03,
+    "lumiere": 0.03,
+    "capacite": 0.08
+   }
+  },
+  {
+   "id": "large",
+   "nom": "Haute mer",
+   "milieu": "marin",
+   "axes": {
+    "temperature": 0.490841,
+    "humidite": 1,
+    "altitude": 0.017021,
+    "lumiere": 0.726265,
+    "couvert": 0.040494
+   },
+   "capacite": 1168848.41,
+   "voisins": [
+    "cote",
+    "recif",
+    "mer-froide",
+    "abysses"
+   ],
+   "saisons": {
+    "temperature": 0.06,
+    "humidite": 0,
+    "capacite": 0.15
+   }
+  },
+  {
+   "id": "mer-froide",
+   "nom": "Mer froide",
+   "milieu": "marin",
+   "axes": {
+    "temperature": 0.107323,
+    "humidite": 0.993598,
+    "altitude": 0.003123,
+    "lumiere": 0.503157,
+    "couvert": 0.02813
+   },
+   "capacite": 899089.22,
+   "voisins": [
+    "banquise",
+    "cote",
+    "large",
+    "abysses"
+   ],
+   "saisons": {
+    "temperature": 0.08,
+    "lumiere": 0.25,
+    "humidite": 0,
+    "capacite": 0.4
+   }
+  },
+  {
+   "id": "abysses",
+   "nom": "Abysses",
+   "milieu": "marin",
+   "axes": {
+    "temperature": 0.065668,
+    "humidite": 0.991889,
+    "altitude": 0.006337,
+    "lumiere": 0.004597,
+    "couvert": 0.092533
+   },
+   "capacite": 60000.01,
+   "voisins": [
+    "large",
+    "mer-froide"
+   ],
+   "saisons": false
+  },
+  {
+   "id": "rivage",
+   "nom": "Rivage",
+   "milieu": "amphibie",
+   "axes": {
+    "temperature": 0.536959,
+    "humidite": 0.592417,
+    "altitude": 0.046671,
+    "lumiere": 0.895193,
+    "couvert": 0.08421
+   },
+   "capacite": 63777.65,
+   "voisins": [
+    "prairie"
+   ]
+  },
+  {
+   "id": "bois",
+   "nom": "Bois",
+   "milieu": "terrestre",
+   "axes": {
+    "temperature": 0.512335,
+    "humidite": 0.63537,
+    "altitude": 0.290461,
+    "lumiere": 0.375948,
+    "couvert": 0.814045
+   },
+   "capacite": 1229334.7,
+   "voisins": [
+    "prairie",
+    "lande",
+    "tourbiere",
+    "sylve",
+    "cerisaie",
+    "foret"
+   ]
+  },
+  {
+   "id": "lande",
+   "nom": "Lande",
+   "milieu": "terrestre",
+   "axes": {
+    "temperature": 0.503623,
+    "humidite": 0.303811,
+    "altitude": 0.40486,
+    "lumiere": 0.789448,
+    "couvert": 0.271138
+   },
+   "capacite": 591600.28,
+   "voisins": [
+    "prairie",
+    "bois",
+    "falaise",
+    "canyon",
+    "cristal",
+    "ossuaire"
+   ]
+  },
+  {
+   "id": "falaise",
+   "nom": "Falaise",
+   "milieu": "terrestre",
+   "axes": {
+    "temperature": 0.442631,
+    "humidite": 0.281677,
+    "altitude": 0.697675,
+    "lumiere": 0.81853,
+    "couvert": 0.059606
+   },
+   "capacite": 51971.47,
+   "voisins": [
+    "lande",
+    "pierre"
+   ]
+  },
+  {
+   "id": "pierre",
+   "nom": "Pierre",
+   "milieu": "terrestre",
+   "axes": {
+    "temperature": 0.409867,
+    "humidite": 0.205666,
+    "altitude": 0.724329,
+    "lumiere": 0.777487,
+    "couvert": 0.07044
+   },
+   "capacite": 18766.24,
+   "voisins": [
+    "falaise",
+    "neige",
+    "canyon",
+    "cristal",
+    "caldeira"
+   ]
+  },
+  {
+   "id": "neige",
+   "nom": "Neige",
+   "milieu": "terrestre",
+   "axes": {
+    "temperature": 0.090769,
+    "humidite": 0.401255,
+    "altitude": 0.903499,
+    "lumiere": 0.881118,
+    "couvert": 0.060222
+   },
+   "capacite": 6245.2,
+   "voisins": [
+    "pierre",
+    "sommets"
+   ]
+  },
+  {
+   "id": "tourbiere",
+   "nom": "Tourbière",
+   "milieu": "amphibie",
+   "axes": {
+    "temperature": 0.479219,
+    "humidite": 0.930435,
+    "altitude": 0.077811,
+    "lumiere": 0.592947,
+    "couvert": 0.490052
+   },
+   "capacite": 347129.43,
+   "voisins": [
+    "prairie",
+    "bois"
+   ]
+  },
+  {
+   "id": "canyon",
+   "nom": "Canyon d'ocre",
+   "milieu": "terrestre",
+   "axes": {
+    "temperature": 0.84305,
+    "humidite": 0.104314,
+    "altitude": 0.387238,
+    "lumiere": 0.978045,
+    "couvert": 0.093959
+   },
+   "capacite": 22766.71,
+   "voisins": [
+    "lande",
+    "pierre"
+   ]
+  },
+  {
+   "id": "sylve",
+   "nom": "Sylve fongique",
+   "milieu": "terrestre",
+   "axes": {
+    "temperature": 0.561847,
+    "humidite": 0.800301,
+    "altitude": 0.3167,
+    "lumiere": 0.189571,
+    "couvert": 0.913527
+   },
+   "capacite": 88649.02,
+   "voisins": [
+    "bois"
+   ]
+  },
+  {
+   "id": "cristal",
+   "nom": "Champs de cristal",
+   "milieu": "terrestre",
+   "axes": {
+    "temperature": 0.395623,
+    "humidite": 0.303833,
+    "altitude": 0.614367,
+    "lumiere": 0.880561,
+    "couvert": 0.193932
+   },
+   "capacite": 25199.19,
+   "voisins": [
+    "lande",
+    "pierre"
+   ]
+  },
+  {
+   "id": "caldeira",
+   "nom": "Caldeira de cendre",
+   "milieu": "terrestre",
+   "axes": {
+    "temperature": 0.963527,
+    "humidite": 0.120904,
+    "altitude": 0.490204,
+    "lumiere": 0.703722,
+    "couvert": 0.047586
+   },
+   "capacite": 2066.32,
+   "voisins": [
+    "pierre",
+    "braises"
+   ]
+  },
+  {
+   "id": "braises",
+   "nom": "Braises",
+   "milieu": "terrestre",
+   "axes": {
+    "temperature": 0.992302,
+    "humidite": 0.050094,
+    "altitude": 0.482149,
+    "lumiere": 0.672694,
+    "couvert": 0.013248
+   },
+   "capacite": 1113.2,
+   "voisins": [
+    "caldeira"
+   ]
+  },
+  {
+   "id": "ossuaire",
+   "nom": "Ossuaire",
+   "milieu": "terrestre",
+   "axes": {
+    "temperature": 0.485877,
+    "humidite": 0.275831,
+    "altitude": 0.357627,
+    "lumiere": 0.72436,
+    "couvert": 0.12426
+   },
+   "capacite": 195.11,
+   "voisins": [
+    "lande",
+    "terres-creuses"
+   ]
+  },
+  {
+   "id": "terres-creuses",
+   "nom": "Terres creuses",
+   "milieu": "terrestre",
+   "axes": {
+    "temperature": 0.413225,
+    "humidite": 0.516494,
+    "altitude": 0.201563,
+    "lumiere": 0.19392,
+    "couvert": 0.322855
+   },
+   "capacite": 202.14,
+   "voisins": [
+    "ossuaire"
+   ]
+  },
+  {
+   "id": "cerisaie",
+   "nom": "Cerisaie",
+   "milieu": "terrestre",
+   "axes": {
+    "temperature": 0.597532,
+    "humidite": 0.620007,
+    "altitude": 0.235949,
+    "lumiere": 0.818699,
+    "couvert": 0.648505
+   },
+   "capacite": 213107.59,
+   "voisins": [
+    "prairie",
+    "bois"
+   ]
+  },
+  {
+   "id": "torrent",
+   "nom": "Torrent",
+   "milieu": "aquatique",
+   "axes": {
+    "temperature": 0.234419,
+    "humidite": 0.991484,
+    "altitude": 0.74491,
+    "lumiere": 0.723676,
+    "couvert": 0.093734
+   },
+   "capacite": 119999.99,
+   "voisins": [
+    "riviere",
+    "lac-profond",
+    "source-chaude"
+   ],
+   "saisons": {
+    "temperature": 0.2,
+    "capacite": 0.4
+   }
+  },
+  {
+   "id": "lac-profond",
+   "nom": "Lac profond",
+   "milieu": "aquatique",
+   "axes": {
+    "temperature": 0.32213,
+    "humidite": 1,
+    "altitude": 0.306124,
+    "lumiere": 0.243598,
+    "couvert": 0.017243
+   },
+   "capacite": 249999.99,
+   "voisins": [
+    "lac",
+    "torrent"
+   ],
+   "saisons": {
+    "temperature": 0.05,
+    "lumiere": 0.05,
+    "capacite": 0.1
+   }
+  },
+  {
+   "id": "etang",
+   "nom": "Étang",
+   "milieu": "aquatique",
+   "axes": {
+    "temperature": 0.624338,
+    "humidite": 0.985721,
+    "altitude": 0.177309,
+    "lumiere": 0.630442,
+    "couvert": 0.44227
+   },
+   "capacite": 195837.23,
+   "voisins": [
+    "riviere",
+    "lac",
+    "roseliere",
+    "marais"
+   ]
+  },
+  {
+   "id": "roseliere",
+   "nom": "Roselière",
+   "milieu": "amphibie",
+   "axes": {
+    "temperature": 0.50255,
+    "humidite": 0.907891,
+    "altitude": 0.125492,
+    "lumiere": 0.604171,
+    "couvert": 0.739667
+   },
+   "capacite": 300000.01,
+   "voisins": [
+    "lac",
+    "etang",
+    "marais",
+    "delta"
+   ]
+  },
+  {
+   "id": "delta",
+   "nom": "Delta",
+   "milieu": "amphibie",
+   "axes": {
+    "temperature": 0.636041,
+    "humidite": 0.946363,
+    "altitude": 0.035789,
+    "lumiere": 0.676753,
+    "couvert": 0.301651
+   },
+   "capacite": 499944.42,
+   "voisins": [
+    "riviere",
+    "marais",
+    "roseliere"
+   ]
+  },
+  {
+   "id": "source-chaude",
+   "nom": "Sources chaudes",
+   "milieu": "aquatique",
+   "axes": {
+    "temperature": 0.896248,
+    "humidite": 0.994326,
+    "altitude": 0.483016,
+    "lumiere": 0.583951,
+    "couvert": 0.087546
+   },
+   "capacite": 40000,
+   "voisins": [
+    "torrent",
+    "grotte-inondee"
+   ],
+   "saisons": false
+  },
+  {
+   "id": "grotte-inondee",
+   "nom": "Grotte inondée",
+   "milieu": "aquatique",
+   "axes": {
+    "temperature": 0.431572,
+    "humidite": 0.981975,
+    "altitude": 0.290382,
+    "lumiere": 0.022871,
+    "couvert": 0.980048
+   },
+   "capacite": 19027.51,
+   "voisins": [
+    "riviere",
+    "source-chaude"
+   ],
+   "saisons": false
+  },
+  {
+   "id": "ile-1",
+   "nom": "Île de cendre 1",
+   "milieu": "terrestre",
+   "axes": {
+    "temperature": 0.514,
+    "humidite": 0.65,
+    "altitude": 0.35,
+    "lumiere": 0.85,
+    "couvert": 0.05
+   },
+   "capacite": 976.69,
+   "voisins": [
+    "large",
+    "cote"
+   ]
+  }
+ ],
+ "memoire": {
+  "dispositions": {
+   "attrait": {
+    "nom": "l'attrait",
+    "neutre": 0,
+    "effet": "le joueur et son camp valent de la nourriture : elle approche, quémande, pille",
+    "presage": "elle tourne autour des réserves, sans s'enfuir"
+   },
+   "traque": {
+    "nom": "la traque",
+    "neutre": 0,
+    "effet": "le joueur est une proie : elle le suit, revient après un coup, ose davantage",
+    "presage": "la même bête, toujours au bord de la vue"
+   },
+   "neophobie": {
+    "nom": "la néophobie",
+    "neutre": 0.5,
+    "effet": "au-dessus de 0,5, elle craint le feu, la lumière, les pièges ; en dessous, elle s'y est accoutumée",
+    "presage": "elle flaire longtemps ce que les joueurs ont posé, ou n'y prend plus garde"
+   },
+   "agressivite": {
+    "nom": "l'agressivité",
+    "neutre": 0,
+    "effet": "face au joueur elle fait front : elle tient sa place, menace, charge qui l'approche",
+    "presage": "elle ne recule plus : tête basse, elle gratte le sol"
+   }
+  },
+  "attitudes": {
+   "traqueuse": {
+    "nom": "traqueuse",
+    "quand": "elle a appris que le joueur est une proie, et ne le craint pas"
+   },
+   "rodeuse": {
+    "nom": "rôdeuse",
+    "quand": "attirée par le joueur ou par ce qu'il porte, mais elle s'en méfie : elle tourne, de loin"
+   },
+   "quemandeuse": {
+    "nom": "quémandeuse",
+    "quand": "elle attend du joueur sa nourriture"
+   },
+   "agressive": {
+    "nom": "agressive",
+    "quand": "elle a appris à faire front, et ne craint pas le joueur : elle charge qui l'approche"
+   },
+   "defensive": {
+    "nom": "défensive",
+    "quand": "elle se méfie, et fait front quand même : elle tient sa place, et charge si on insiste"
+   },
+   "exigeante": {
+    "nom": "exigeante",
+    "quand": "elle attend du joueur sa nourriture, et s'en prend à qui ne donne rien"
+   },
+   "fuyante": {
+    "nom": "fuyante",
+    "quand": "elle se méfie, et fuit de loin"
+   },
+   "familiere": {
+    "nom": "familière",
+    "quand": "habituée aux joueurs, elle les laisse approcher"
+   }
+  },
+  "caractere": {
+   "hardiesse": {
+    "nom": "la hardiesse",
+    "bas": "craintive",
+    "haut": "hardie",
+    "effet": "craintive, elle apprend la peur vite, fuit de loin et ne devient jamais familière ; hardie, elle s'habitue vite et craint peu"
+   },
+   "combativite": {
+    "nom": "la combativité",
+    "bas": "fuyarde",
+    "haut": "combative",
+    "effet": "ce qu'elle fait du mal qu'on lui fait : fuyarde, elle apprend à fuir ; combative, à faire front et à charger"
+   },
+   "opportunisme": {
+    "nom": "l'opportunisme",
+    "bas": "difficile",
+    "haut": "opportuniste",
+    "effet": "opportuniste, elle prend vite le joueur pour une source de nourriture ; difficile, on la nourrit sans se l'attacher"
+   }
+  },
+  "individu": {
+   "ecart": 0.7
+  }
+ }
+}

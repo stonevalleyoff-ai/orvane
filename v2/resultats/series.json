@@ -1,0 +1,17 @@
+[
+  {"fichier": "lot-m/graine-1.json", "titre": "graine 1 · 2 000 cycles · lot M : les eaux (la mer et sa banquise, 264 lieux d'eau) ; des montagnes froides, 8,7 °C par km"},
+  {"fichier": "lot-m/graine-2.json", "titre": "graine 2 · 2 000 cycles · lot M : les eaux ; 20 lignées animales, dont 10 vivent surtout dans l'eau"},
+  {"fichier": "lot-m/graine-3.json", "titre": "graine 3 · 2 000 cycles · lot M : les eaux ; 1,06 Mt de bêtes dans l'eau, 469 lignées de plantes d'eau"},
+  {"fichier": "lot-h/graine-1.json", "titre": "graine 1 · 2 000 cycles · lot H : la flore (1 500 lignées de plantes, 3 421 feux) ; 29 paysages ouverts, la chaîne coupe le continent"},
+  {"fichier": "lot-h/graine-2.json", "titre": "graine 2 · 2 000 cycles · lot H : la flore ; 14 habitats, la forêt deux fois et demie moins étendue qu'au lot G"},
+  {"fichier": "lot-h/graine-3.json", "titre": "graine 3 · 2 000 cycles · lot H : la flore ; neuf lignées animales au cycle 2 000, dont six rampeurs"},
+  {"fichier": "lot-g/graine-1.json", "titre": "graine 1 · 2 000 cycles · lot G : le continent (198 zones, 13 habitats) ; la forêt gagne les steppes"},
+  {"fichier": "lot-g/graine-2.json", "titre": "graine 2 · 2 000 cycles · lot G : le continent (190 zones, 14 habitats) ; trois lignées séparées par la distance"},
+  {"fichier": "lot-g/graine-3.json", "titre": "graine 3 · 2 000 cycles · lot G : le continent (198 zones, 15 habitats) ; reprise deux fois, au bit près"},
+  {"fichier": "lot-e/graine-1.json", "titre": "graine 1 · 2 000 cycles · lot E : une troisième paire de membres sert ; des bêtes qui en viennent à se fier à la vue"},
+  {"fichier": "lot-e/graine-2.json", "titre": "graine 2 · 2 000 cycles · lot E : le chasseur chasse ; le rampeur vit"},
+  {"fichier": "lot-e/graine-3.json", "titre": "graine 3 · 2 000 cycles · lot E : un monde qui ne se peuple qu'au cycle 1 161"},
+  {"fichier": "graine-1.json", "titre": "graine 1 · 2 000 cycles · lot D, avant le correctif de la quête : le rampeur survit, et une panse le nourrit"},
+  {"fichier": "graine-2.json", "titre": "graine 2 · 2 000 cycles · lot D, avant le correctif de la quête : le chasseur broute ; la lignée du rampeur s'éteint"},
+  {"fichier": "graine-3.json", "titre": "graine 3 · 2 000 cycles · lot D, avant le correctif de la quête : la famille du rampeur se divise dix-huit fois, puis seize de ses lignées s'éteignent"}
+]

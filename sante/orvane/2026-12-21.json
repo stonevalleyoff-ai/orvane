@@ -1,0 +1,3703 @@
+{
+ "orvane_sante": 1,
+ "monde": "orvane",
+ "date": "2026-12-21",
+ "cycle": 91,
+ "titre": "Une semaine sans joueurs, une souche qui fauche Musilnou",
+ "resume": "Sept cycles depuis le 14 décembre, un chaque nuit, sans trou. La production est passée sous 1 au cycle 91 et le monde a perdu 4,9 millions de bêtes en une semaine (−4,1 %), plus vite que les deux semaines d'avant. Kéverose a fait perdre à Musilnou tondeur de prairie près d'un tiers de ses bêtes en prairie ; les omnivores de la genèse 7 reculent toujours de 2 % par cycle. Phénouel brouteur de montagne s'est éteint, et aucun joueur n'a envoyé de lot depuis le cycle 84.",
+ "chiffres": [
+  {
+   "valeur": "91",
+   "libelle": "cycles : 7 de plus qu'au dernier rapport, sans trou"
+  },
+  {
+   "valeur": "116,0 M",
+   "libelle": "bêtes, 4,9 millions de moins en une semaine"
+  },
+  {
+   "valeur": "2 197 620",
+   "libelle": "bêtes infectées, 646 388 de plus en une semaine"
+  },
+  {
+   "valeur": "0",
+   "libelle": "événement de joueur depuis le cycle 84"
+  }
+ ],
+ "constats": [
+  {
+   "niveau": "alerte",
+   "titre": "Les omnivores de la genèse 7 perdent toujours 2 % par cycle",
+   "texte": "37 lignées, de 9,4 à 8,1 millions de bêtes en une semaine (−14 %), −33 % depuis le cycle 72. La pente s'accentue un peu : −2,0 % au cycle 84, −2,3 % au cycle 91. Satiété 0,10. Comme annoncé, ils auront perdu la moitié de leurs bêtes du 14 décembre vers la mi-janvier."
+  },
+  {
+   "niveau": "surveiller",
+   "titre": "Kéverose fait chuter Musilnou",
+   "texte": "Musilnou tondeur de prairie, l'hôte de Kéverose, passe en une semaine de 2 478 007 à 1 709 516 bêtes en prairie (−31 %), de 386 816 à 234 929 en steppe (−39 %), de 175 655 à 93 433 en maquis (−47 %). En prairie, 22 % de ses bêtes sont malades et 37 % guéries. Kéverose tue 23 % de ses malades par cycle : la chute vient bien de la souche, pas d'une erreur."
+  },
+  {
+   "niveau": "surveiller",
+   "titre": "Les maladies continuent de s'étendre",
+   "texte": "2 197 620 bêtes infectées (+42 % en une semaine), 43 lignées touchées (35), 31 souches vivantes (24). Goteose α touche 17 lignées et 538 991 bêtes ; Ranuose passe de 13 872 à 163 026 malades sur 9 lignées. Une quatrième souche est portée par un insecte : Ridalose γ, née au cycle 89, par Soméne mangeur d'herbe de prairie."
+  },
+  {
+   "niveau": "surveiller",
+   "titre": "Les carnivores de la genèse 7 et les filtreurs d'Orvane reculent plus vite",
+   "texte": "Les carnivores de la genèse 7 perdent 1,1 % par cycle (0,8 % il y a une semaine) : 1 050 954 bêtes, −7 %, avec une satiété qui tient (0,40). Les filtreurs d'Orvane perdent 1,8 % par cycle : 1 069 209 bêtes, −12 % ; Phéva filtreur de lac, à elle seule, passe de 479 294 à 388 340 (−19 %)."
+  },
+  {
+   "niveau": "info",
+   "titre": "Phénouel brouteur de montagne s'éteint",
+   "texte": "La deuxième lignée animale éteinte depuis l'ouverture du monde, après Méki : au cycle 91, après 174 cycles, trop peu nombreuse pour tenir. Elle comptait 8 bêtes le 14 décembre, parmi les lignées menacées. Il en reste 27, dont Beltor tondeur de taïga et Phévaren glaneur de maquis, à 5 bêtes chacune."
+  },
+  {
+   "niveau": "info",
+   "titre": "Plus de joueurs depuis une semaine",
+   "texte": "Aucun lot depuis le cycle 84. Le tampon s'est presque vidé (0,095 bête retirée par cycle, en moyenne lissée, contre 1,811), et l'alerte des retraits « perdus » a disparu pour cette raison, pas parce que la mesure a été corrigée. Les marques des joueurs s'effacent : méfiance au plus 0,06 (0,14), agressivité au plus 0,17 (0,28)."
+  },
+  {
+   "niveau": "bon",
+   "titre": "Les machines cessent de croître, le rythme tient",
+   "texte": "6 055 machines sur 11 lignées : la croissance s'est arrêtée (6 070 aux cycles 89 et 90), une première depuis l'ouverture. La Mère a conçu Torkel-14 au cycle 89, comme annoncé, et l'a envoyé en Banquise 4. Sept cycles, sans trou ni doublon, vers 03:10."
+  }
+ ],
+ "notes": {
+  "vivant": "302 lignées animales (301), 11 lignées de machines (10), 770 lignées de plantes (734). 116 039 149 bêtes, 4 918 670 de moins qu'au cycle 84. La production baisse avec l'automne (1,077 au cycle 84, 0,987 au cycle 91) : les herbivores d'Orvane perdent 6 % en une semaine (47,0 millions). Les herbivores de la genèse 7 ont atteint leur sommet (20,4 millions) et commencent à baisser (−0,1 % au cycle 91). D'autres groupes reculent de près de 2 % par cycle : le détritivore des eaux douces (−24 % depuis le cycle 72) et les omnivores de la mer d'Orvane (−20 %, satiété 0,09). Les carnivores des eaux douces gagnent encore (+35 %), mais de moins en moins vite. 27 lignées menacées (28), 4 en déclin, 3 en croissance.",
+  "joueurs": "Aucun événement depuis le cycle 84 : sept nuits de silence. Sur les vingt derniers cycles, 100 événements en trois nuits (cycles 75, 78 et 84). Le dernier lot lu par le monde date du 13 décembre. Le tampon s'est presque vidé : 0,095 bête retirée par cycle en moyenne lissée. Cinq jeux actifs ; seul Stone Valley a réglé son exposition.",
+  "memoire": "163 populations portent une trace des joueurs (162) : 149 un peu d'habituation, 51 de la méfiance, 31 de l'agressivité. Sans lots, tout s'efface : la méfiance la plus forte tombe de 0,14 à 0,06, l'agressivité de 0,28 à 0,17, toutes deux chez Ouvaan guetteur de prairie. Toujours aucune attitude.",
+  "souches": "31 souches vivantes, 43 lignées infectées, 2 197 620 malades. Les plus grandes : Kéverose (550 210, 2 hôtes), Goteose α (538 991, 17 hôtes, portée par Orlingra), Ridalose (438 421), Tecalose (190 327), Ranuose (163 026, 9 hôtes), Goteose δ (152 259). Quatre souches sont portées par un insecte : Goteose α, Vergoose α, Goteose ζ et Ridalose γ. Deux souches différentes s'appellent toujours « Goteose δ » (nées aux cycles 75 et 82) : le défaut de nom signalé le 14 décembre n'est pas corrigé.",
+  "cycles": "Un cycle chaque nuit, sans trou ni doublon, entre 03:09 et 03:12 depuis que la V2 passe juste avant dans la même passe. La production est passée sous 1 au cycle 91 (×0,987). La Mère peut concevoir au cycle 101, le 31 décembre ; l'hiver commence au cycle 105, le 4 janvier ; la production touche son plus bas au cycle 120, le 19 janvier (×0,75). Le climat commence à refroidir (−0,0024 depuis le dernier rapport, écart +0,0022) ; les ponts de terre restent attendus vers fin mai 2027. Aucun changement dans main depuis le 11 décembre."
+ },
+ "actions": [
+  {
+   "titre": "Reprendre la faim des omnivores de la genèse 7.",
+   "texte": "Troisième rapport de suite : satiété 0,10, −2 % par cycle depuis vingt-sept cycles, et l'hiver commence le 4 janvier. Regarder ce qu'ils mangent et la part de plantes que leur laisse leur règle : moteur/dietes.js, regles du profil."
+  },
+  {
+   "titre": "Suivre Kéverose chez Musilnou.",
+   "texte": "Vérifier que les bêtes guéries (37 % en prairie) arrêtent la chute avant que la lignée ne s'effondre ailleurs. C'est aussi un récit tout prêt pour les jeux qui montrent les maladies."
+  },
+  {
+   "titre": "Donner un nom unique à chaque souche mutante.",
+   "texte": "Toujours à faire : moteur/derives.js (muter) choisit la lettre d'après les souches encore vivantes, et deux « Goteose δ » circulent. Garder un compteur par racine qui ne recule jamais."
+  },
+  {
+   "titre": "Corriger la mesure des retraits appliqués.",
+   "texte": "Toujours à faire : l'alerte a disparu parce que le tampon s'est vidé, pas parce que la mesure est juste. outils/sante.js doit lire etat.json par parcelle."
+  },
+  {
+   "titre": "Décider si ce rapport suit aussi Orvane V2.",
+   "texte": "Ses trente jours d'essai finissent vers le 10 janvier, avant la bascule. outils/sante.js ne lit que le format de la v1."
+  }
+ ],
+ "auteur": "rédigé par Claude",
+ "mesures": {
+  "monde": {
+   "id": "orvane",
+   "nom": "Le monde d'Orvane",
+   "ne": "2026-10-29T15:30:11.656Z",
+   "cycle": 91,
+   "date": "2026-12-21T03:10:19.432Z",
+   "annee": 120,
+   "saison": {
+    "phase": 0.7583,
+    "nom": "automne",
+    "production": 0.987
+   },
+   "duree_cycle_h": 24,
+   "contrat": "1.1"
+  },
+  "effectifs": {
+   "lignees_animales": 302,
+   "machines": 11,
+   "lignees_plantes": 770,
+   "betes": 116039149,
+   "lieux": 47,
+   "parcelles": 201,
+   "populations": 1949,
+   "statuts": {
+    "stable": 279,
+    "menace": 27,
+    "declin": 4,
+    "croissance": 3,
+    "eteint": 1
+   },
+   "menacees": [
+    {
+     "taxon": "beltor",
+     "nom": "Beltor tondeur de taïga",
+     "regime": "herbivore",
+     "origine": "Orvane",
+     "effectif": 5
+    },
+    {
+     "taxon": "phevaren",
+     "nom": "Phévaren glaneur de maquis",
+     "regime": "omnivore",
+     "origine": "Orvane",
+     "effectif": 5
+    },
+    {
+     "taxon": "mucorja",
+     "nom": "Mucorja rôdeur de mangrove",
+     "regime": "carnivore",
+     "origine": "La mer d'Orvane",
+     "effectif": 6
+    },
+    {
+     "taxon": "ferrailleur.volcan~1",
+     "nom": "Othka-5",
+     "regime": "synthetique",
+     "origine": "Orvane",
+     "effectif": 6
+    },
+    {
+     "taxon": "orjator",
+     "nom": "Orjator fureteur de côte",
+     "regime": "omnivore",
+     "origine": "Orvane",
+     "effectif": 7
+    },
+    {
+     "taxon": "talonou",
+     "nom": "Talonou fureteur de savane",
+     "regime": "omnivore",
+     "origine": "Orvane",
+     "effectif": 7
+    },
+    {
+     "taxon": "memu",
+     "nom": "Mému traqueur de steppe",
+     "regime": "carnivore",
+     "origine": "Orvane",
+     "effectif": 9
+    },
+    {
+     "taxon": "rokivi",
+     "nom": "Rokivi fureteur de jungle",
+     "regime": "omnivore",
+     "origine": "Orvane",
+     "effectif": 10
+    },
+    {
+     "taxon": "ysro",
+     "nom": "Ysro glaneur de côte",
+     "regime": "omnivore",
+     "origine": "Orvane",
+     "effectif": 11
+    },
+    {
+     "taxon": "noujays",
+     "nom": "Noujays chasseur d'abysses",
+     "regime": "carnivore",
+     "origine": "La mer d'Orvane",
+     "effectif": 11
+    },
+    {
+     "taxon": "visoka",
+     "nom": "Visoka rôdeur de marais",
+     "regime": "carnivore",
+     "origine": "Orvane",
+     "effectif": 12
+    },
+    {
+     "taxon": "solinel",
+     "nom": "Solinel tamiseur de côte",
+     "regime": "filtreur",
+     "origine": "La mer d'Orvane",
+     "effectif": 14
+    },
+    {
+     "taxon": "sogra",
+     "nom": "Sogra picoreur des fonds de torrent",
+     "regime": "carnivore",
+     "origine": "les eaux douces",
+     "effectif": 14
+    },
+    {
+     "taxon": "belta",
+     "nom": "Belta glaneur de montagne",
+     "regime": "omnivore",
+     "origine": "Orvane",
+     "effectif": 15
+    },
+    {
+     "taxon": "angraume.ossuaire",
+     "nom": "Angraume chasseur de bois (Ossuaire)",
+     "regime": "carnivore",
+     "origine": "la genèse 7",
+     "effectif": 16
+    },
+    {
+     "taxon": "vacor",
+     "nom": "Vacor chasseur de braises",
+     "regime": "carnivore",
+     "origine": "la genèse 7",
+     "effectif": 17
+    },
+    {
+     "taxon": "kafir",
+     "nom": "Kafir glaneur de delta",
+     "regime": "carnivore",
+     "origine": "les eaux douces",
+     "effectif": 17
+    },
+    {
+     "taxon": "vigie.volcan~3",
+     "nom": "Polrex-4",
+     "regime": "synthetique",
+     "origine": "Orvane",
+     "effectif": 23
+    },
+    {
+     "taxon": "vigie.volcan~1",
+     "nom": "Genpol-8",
+     "regime": "synthetique",
+     "origine": "Orvane",
+     "effectif": 28
+    },
+    {
+     "taxon": "rovava",
+     "nom": "Rovava brouteur de désert froid",
+     "regime": "herbivore",
+     "origine": "Orvane",
+     "effectif": 29
+    },
+    {
+     "taxon": "vigie.desert~1",
+     "nom": "Rexvin-10",
+     "regime": "synthetique",
+     "origine": "Orvane",
+     "effectif": 31
+    },
+    {
+     "taxon": "sonouan",
+     "nom": "Sonouan glaneur de récif",
+     "regime": "carnivore",
+     "origine": "La mer d'Orvane",
+     "effectif": 32
+    },
+    {
+     "taxon": "vigie.volcan~1-2",
+     "nom": "Othix-9",
+     "regime": "synthetique",
+     "origine": "Orvane",
+     "effectif": 32
+    },
+    {
+     "taxon": "nesil",
+     "nom": "Nesil glaneur de mangrove",
+     "regime": "carnivore",
+     "origine": "La mer d'Orvane",
+     "effectif": 38
+    },
+    {
+     "taxon": "neta",
+     "nom": "Neta filtreur de haute mer",
+     "regime": "filtreur",
+     "origine": "La mer d'Orvane",
+     "effectif": 40
+    },
+    {
+     "taxon": "nouou",
+     "nom": "Nouou picoreur des fonds de roselière",
+     "regime": "carnivore",
+     "origine": "les eaux douces",
+     "effectif": 40
+    },
+    {
+     "taxon": "kaorvi",
+     "nom": "Kaorvi picoreur des fonds de haute mer",
+     "regime": "carnivore",
+     "origine": "La mer d'Orvane",
+     "effectif": 48
+    }
+   ],
+   "eteintes": [
+    {
+     "taxon": "phenouel",
+     "nom": "Phénouel brouteur de montagne",
+     "cycle": 91,
+     "cause": "trop peu nombreuse pour tenir"
+    }
+   ]
+  },
+  "serie": [
+   {
+    "n": 72,
+    "date": "2026-12-02T03:06:15.182Z",
+    "evenements_joueurs": 0,
+    "saison": "été",
+    "production": 1.202,
+    "betes": 125208219,
+    "lignees": 309,
+    "evenements": {
+     "nouveau_trait": 6,
+     "epidemie": 1,
+     "transfert": 1,
+     "migration": 16,
+     "explosion": 14,
+     "invention": 1
+    },
+    "groupes": {
+     "herbivore|Orvane": 52732475,
+     "carnivore|Orvane": 242934,
+     "filtreur|Orvane": 1475201,
+     "omnivore|Orvane": 2774103,
+     "carnivore|La mer d'Orvane": 53176,
+     "herbivore|La mer d'Orvane": 1147187,
+     "filtreur|La mer d'Orvane": 16104447,
+     "omnivore|La mer d'Orvane": 1151030,
+     "herbivore|la genèse 7": 17751532,
+     "omnivore|la genèse 7": 12071315,
+     "filtreur|la genèse 7": 182718,
+     "carnivore|la genèse 7": 1207842,
+     "synthetique|Orvane": 4490,
+     "omnivore|les eaux douces": 8612325,
+     "carnivore|les eaux douces": 105071,
+     "herbivore|les eaux douces": 9171998,
+     "detritivore|les eaux douces": 420375
+    }
+   },
+   {
+    "n": 73,
+    "date": "2026-12-03T03:05:53.610Z",
+    "evenements_joueurs": 0,
+    "saison": "été",
+    "production": 1.194,
+    "betes": 124786836,
+    "lignees": 309,
+    "evenements": {
+     "nouveau_trait": 4,
+     "epidemie": 3,
+     "remission": 1,
+     "migration": 13,
+     "explosion": 22,
+     "savoir": 1
+    },
+    "groupes": {
+     "herbivore|Orvane": 52533733,
+     "carnivore|Orvane": 243871,
+     "filtreur|Orvane": 1445254,
+     "omnivore|Orvane": 2755058,
+     "carnivore|La mer d'Orvane": 53744,
+     "herbivore|La mer d'Orvane": 1153451,
+     "filtreur|La mer d'Orvane": 16087322,
+     "omnivore|La mer d'Orvane": 1141108,
+     "herbivore|la genèse 7": 17928546,
+     "omnivore|la genèse 7": 11799580,
+     "filtreur|la genèse 7": 185945,
+     "carnivore|la genèse 7": 1203361,
+     "synthetique|Orvane": 4623,
+     "omnivore|les eaux douces": 8591472,
+     "carnivore|les eaux douces": 107365,
+     "herbivore|les eaux douces": 9135027,
+     "detritivore|les eaux douces": 417376
+    }
+   },
+   {
+    "n": 74,
+    "date": "2026-12-04T03:05:55.404Z",
+    "evenements_joueurs": 0,
+    "saison": "été",
+    "production": 1.186,
+    "betes": 124311075,
+    "lignees": 309,
+    "evenements": {
+     "nouveau_trait": 8,
+     "epidemie": 1,
+     "transfert": 1,
+     "explosion": 31,
+     "migration": 24,
+     "hybridation": 2,
+     "savoir": 4
+    },
+    "groupes": {
+     "herbivore|Orvane": 52360024,
+     "carnivore|Orvane": 245046,
+     "filtreur|Orvane": 1418173,
+     "omnivore|Orvane": 2732412,
+     "carnivore|La mer d'Orvane": 54299,
+     "herbivore|La mer d'Orvane": 1157177,
+     "filtreur|La mer d'Orvane": 16043004,
+     "omnivore|La mer d'Orvane": 1131415,
+     "herbivore|la genèse 7": 18074216,
+     "omnivore|la genèse 7": 11513780,
+     "filtreur|la genèse 7": 190175,
+     "carnivore|la genèse 7": 1198125,
+     "synthetique|Orvane": 4747,
+     "omnivore|les eaux douces": 8559621,
+     "carnivore|les eaux douces": 109610,
+     "herbivore|les eaux douces": 9106017,
+     "detritivore|les eaux douces": 413234
+    }
+   },
+   {
+    "n": 75,
+    "date": "2026-12-05T03:06:09.435Z",
+    "evenements_joueurs": 3,
+    "saison": "automne",
+    "production": 1.177,
+    "betes": 124159643,
+    "lignees": 309,
+    "evenements": {
+     "nouveau_trait": 5,
+     "epidemie": 3,
+     "remission": 1,
+     "migration": 16,
+     "explosion": 21,
+     "hybridation": 1,
+     "savoir": 2
+    },
+    "groupes": {
+     "herbivore|Orvane": 52352447,
+     "carnivore|Orvane": 246143,
+     "filtreur|Orvane": 1394267,
+     "omnivore|Orvane": 2710705,
+     "carnivore|La mer d'Orvane": 54845,
+     "herbivore|La mer d'Orvane": 1159175,
+     "filtreur|La mer d'Orvane": 15982633,
+     "omnivore|La mer d'Orvane": 1122453,
+     "herbivore|la genèse 7": 18301137,
+     "omnivore|la genèse 7": 11279077,
+     "filtreur|la genèse 7": 193796,
+     "carnivore|la genèse 7": 1193333,
+     "synthetique|Orvane": 4868,
+     "omnivore|les eaux douces": 8541468,
+     "carnivore|les eaux douces": 111854,
+     "herbivore|les eaux douces": 9101935,
+     "detritivore|les eaux douces": 409507
+    }
+   },
+   {
+    "n": 76,
+    "date": "2026-12-06T03:05:59.992Z",
+    "evenements_joueurs": 0,
+    "saison": "automne",
+    "production": 1.167,
+    "betes": 124332478,
+    "lignees": 309,
+    "evenements": {
+     "nouveau_trait": 2,
+     "epidemie": 3,
+     "migration": 20,
+     "explosion": 16,
+     "hybridation": 1,
+     "savoir": 4
+    },
+    "groupes": {
+     "herbivore|Orvane": 52429566,
+     "carnivore|Orvane": 247157,
+     "filtreur|Orvane": 1377472,
+     "omnivore|Orvane": 2687423,
+     "carnivore|La mer d'Orvane": 55418,
+     "herbivore|La mer d'Orvane": 1165298,
+     "filtreur|La mer d'Orvane": 15964021,
+     "omnivore|La mer d'Orvane": 1115026,
+     "herbivore|la genèse 7": 18663627,
+     "omnivore|la genèse 7": 11097209,
+     "filtreur|la genèse 7": 196977,
+     "carnivore|la genèse 7": 1189678,
+     "synthetique|Orvane": 4990,
+     "omnivore|les eaux douces": 8521464,
+     "carnivore|les eaux douces": 114064,
+     "herbivore|les eaux douces": 9097711,
+     "detritivore|les eaux douces": 405377
+    }
+   },
+   {
+    "n": 77,
+    "date": "2026-12-07T03:05:58.371Z",
+    "evenements_joueurs": 0,
+    "saison": "automne",
+    "production": 1.157,
+    "betes": 123986441,
+    "lignees": 310,
+    "evenements": {
+     "nouveau_trait": 7,
+     "conception": 1,
+     "explosion": 24,
+     "migration": 15,
+     "hybridation": 1,
+     "savoir": 2
+    },
+    "groupes": {
+     "herbivore|Orvane": 52086688,
+     "carnivore|Orvane": 248054,
+     "filtreur|Orvane": 1359927,
+     "omnivore|Orvane": 2664343,
+     "carnivore|La mer d'Orvane": 55982,
+     "herbivore|La mer d'Orvane": 1170785,
+     "filtreur|La mer d'Orvane": 15930509,
+     "omnivore|La mer d'Orvane": 1106337,
+     "herbivore|la genèse 7": 18940184,
+     "omnivore|la genèse 7": 10901968,
+     "filtreur|la genèse 7": 199430,
+     "carnivore|la genèse 7": 1184992,
+     "synthetique|Orvane": 5134,
+     "omnivore|les eaux douces": 8510005,
+     "carnivore|les eaux douces": 116320,
+     "herbivore|les eaux douces": 9103837,
+     "detritivore|les eaux douces": 401946
+    }
+   },
+   {
+    "n": 78,
+    "date": "2026-12-08T03:06:03.153Z",
+    "evenements_joueurs": 59,
+    "saison": "automne",
+    "production": 1.147,
+    "betes": 123513124,
+    "lignees": 310,
+    "evenements": {
+     "nouveau_trait": 5,
+     "epidemie": 2,
+     "explosion": 29,
+     "migration": 18,
+     "effondrement": 3,
+     "hybridation": 1,
+     "savoir": 5
+    },
+    "groupes": {
+     "herbivore|Orvane": 51840955,
+     "carnivore|Orvane": 248686,
+     "filtreur|Orvane": 1341498,
+     "omnivore|Orvane": 2639039,
+     "carnivore|La mer d'Orvane": 56536,
+     "herbivore|La mer d'Orvane": 1175130,
+     "filtreur|La mer d'Orvane": 15885055,
+     "omnivore|La mer d'Orvane": 1096616,
+     "herbivore|la genèse 7": 19047024,
+     "omnivore|la genèse 7": 10662830,
+     "filtreur|la genèse 7": 201685,
+     "carnivore|la genèse 7": 1178051,
+     "synthetique|Orvane": 5251,
+     "omnivore|les eaux douces": 8498331,
+     "carnivore|les eaux douces": 118516,
+     "herbivore|les eaux douces": 9120753,
+     "detritivore|les eaux douces": 397168
+    }
+   },
+   {
+    "n": 79,
+    "date": "2026-12-09T03:06:00.107Z",
+    "evenements_joueurs": 0,
+    "saison": "automne",
+    "production": 1.136,
+    "betes": 123339458,
+    "lignees": 310,
+    "evenements": {
+     "nouveau_trait": 9,
+     "migration": 12,
+     "effondrement": 3,
+     "explosion": 32,
+     "savoir": 2
+    },
+    "groupes": {
+     "herbivore|Orvane": 51757577,
+     "carnivore|Orvane": 249255,
+     "filtreur|Orvane": 1321394,
+     "omnivore|Orvane": 2617871,
+     "carnivore|La mer d'Orvane": 57078,
+     "herbivore|La mer d'Orvane": 1179109,
+     "filtreur|La mer d'Orvane": 15832465,
+     "omnivore|La mer d'Orvane": 1084959,
+     "herbivore|la genèse 7": 19278210,
+     "omnivore|la genèse 7": 10450755,
+     "filtreur|la genèse 7": 203907,
+     "carnivore|la genèse 7": 1171399,
+     "synthetique|Orvane": 5365,
+     "omnivore|les eaux douces": 8479064,
+     "carnivore|les eaux douces": 120647,
+     "herbivore|les eaux douces": 9137821,
+     "detritivore|les eaux douces": 392582
+    }
+   },
+   {
+    "n": 80,
+    "date": "2026-12-10T03:06:11.213Z",
+    "evenements_joueurs": 0,
+    "saison": "automne",
+    "production": 1.125,
+    "betes": 123152507,
+    "lignees": 310,
+    "evenements": {
+     "nouveau_trait": 4,
+     "remission": 1,
+     "effondrement": 4,
+     "explosion": 26,
+     "migration": 16,
+     "savoir": 7
+    },
+    "groupes": {
+     "herbivore|Orvane": 51713500,
+     "carnivore|Orvane": 249904,
+     "filtreur|Orvane": 1299550,
+     "omnivore|Orvane": 2605121,
+     "carnivore|La mer d'Orvane": 57604,
+     "herbivore|La mer d'Orvane": 1182182,
+     "filtreur|La mer d'Orvane": 15775429,
+     "omnivore|La mer d'Orvane": 1071853,
+     "herbivore|la genèse 7": 19447375,
+     "omnivore|la genèse 7": 10215843,
+     "filtreur|la genèse 7": 205849,
+     "carnivore|la genèse 7": 1163689,
+     "synthetique|Orvane": 5480,
+     "omnivore|les eaux douces": 8472406,
+     "carnivore|les eaux douces": 122781,
+     "herbivore|les eaux douces": 9175488,
+     "detritivore|les eaux douces": 388453
+    }
+   },
+   {
+    "n": 81,
+    "date": "2026-12-11T03:12:13.156Z",
+    "evenements_joueurs": 0,
+    "saison": "automne",
+    "production": 1.113,
+    "betes": 122646993,
+    "lignees": 310,
+    "evenements": {
+     "nouveau_trait": 8,
+     "epidemie": 1,
+     "migration": 33,
+     "explosion": 25,
+     "savoir": 1
+    },
+    "groupes": {
+     "herbivore|Orvane": 51385410,
+     "carnivore|Orvane": 250170,
+     "filtreur|Orvane": 1277816,
+     "omnivore|Orvane": 2595467,
+     "carnivore|La mer d'Orvane": 58117,
+     "herbivore|La mer d'Orvane": 1183380,
+     "filtreur|La mer d'Orvane": 15703267,
+     "omnivore|La mer d'Orvane": 1058779,
+     "herbivore|la genèse 7": 19584135,
+     "omnivore|la genèse 7": 9996101,
+     "filtreur|la genèse 7": 206179,
+     "carnivore|la genèse 7": 1155175,
+     "synthetique|Orvane": 5584,
+     "omnivore|les eaux douces": 8462444,
+     "carnivore|les eaux douces": 124875,
+     "herbivore|les eaux douces": 9215648,
+     "detritivore|les eaux douces": 384446
+    }
+   },
+   {
+    "n": 82,
+    "date": "2026-12-12T03:09:55.202Z",
+    "evenements_joueurs": 0,
+    "saison": "automne",
+    "production": 1.102,
+    "betes": 121779382,
+    "lignees": 311,
+    "evenements": {
+     "nouveau_trait": 4,
+     "epidemie": 4,
+     "separation": 1,
+     "explosion": 30,
+     "migration": 43,
+     "effondrement": 3
+    },
+    "groupes": {
+     "herbivore|Orvane": 50610239,
+     "carnivore|Orvane": 250326,
+     "filtreur|Orvane": 1255153,
+     "omnivore|Orvane": 2589198,
+     "carnivore|La mer d'Orvane": 58585,
+     "herbivore|La mer d'Orvane": 1184529,
+     "filtreur|La mer d'Orvane": 15647552,
+     "omnivore|La mer d'Orvane": 1047022,
+     "herbivore|la genèse 7": 19762813,
+     "omnivore|la genèse 7": 9793835,
+     "filtreur|la genèse 7": 206034,
+     "carnivore|la genèse 7": 1146491,
+     "synthetique|Orvane": 5676,
+     "omnivore|les eaux douces": 8449238,
+     "carnivore|les eaux douces": 126931,
+     "herbivore|les eaux douces": 9266956,
+     "detritivore|les eaux douces": 378804
+    }
+   },
+   {
+    "n": 83,
+    "date": "2026-12-13T03:09:49.012Z",
+    "evenements_joueurs": 0,
+    "saison": "automne",
+    "production": 1.09,
+    "betes": 121233485,
+    "lignees": 311,
+    "evenements": {
+     "nouveau_trait": 3,
+     "epidemie": 3,
+     "transfert": 1,
+     "explosion": 26,
+     "migration": 57,
+     "effondrement": 12,
+     "savoir": 1
+    },
+    "groupes": {
+     "herbivore|Orvane": 50221553,
+     "carnivore|Orvane": 250506,
+     "filtreur|Orvane": 1232377,
+     "omnivore|Orvane": 2587810,
+     "carnivore|La mer d'Orvane": 59028,
+     "herbivore|La mer d'Orvane": 1184114,
+     "filtreur|La mer d'Orvane": 15590237,
+     "omnivore|La mer d'Orvane": 1034785,
+     "herbivore|la genèse 7": 19935077,
+     "omnivore|la genèse 7": 9597973,
+     "filtreur|la genèse 7": 205435,
+     "carnivore|la genèse 7": 1137523,
+     "synthetique|Orvane": 5760,
+     "omnivore|les eaux douces": 8372800,
+     "carnivore|les eaux douces": 128598,
+     "herbivore|les eaux douces": 9322171,
+     "detritivore|les eaux douces": 367738
+    }
+   },
+   {
+    "n": 84,
+    "date": "2026-12-14T03:10:39.471Z",
+    "evenements_joueurs": 38,
+    "saison": "automne",
+    "production": 1.077,
+    "betes": 120957819,
+    "lignees": 311,
+    "evenements": {
+     "nouveau_trait": 5,
+     "epidemie": 3,
+     "remission": 1,
+     "migration": 47,
+     "effondrement": 12,
+     "explosion": 35,
+     "hybridation": 2
+    },
+    "groupes": {
+     "herbivore|Orvane": 50080428,
+     "carnivore|Orvane": 250999,
+     "filtreur|Orvane": 1209826,
+     "omnivore|Orvane": 2589534,
+     "carnivore|La mer d'Orvane": 59437,
+     "herbivore|La mer d'Orvane": 1183047,
+     "filtreur|La mer d'Orvane": 15524201,
+     "omnivore|La mer d'Orvane": 1021428,
+     "herbivore|la genèse 7": 20111755,
+     "omnivore|la genèse 7": 9408244,
+     "filtreur|la genèse 7": 204443,
+     "carnivore|la genèse 7": 1128293,
+     "synthetique|Orvane": 5834,
+     "omnivore|les eaux douces": 8325703,
+     "carnivore|les eaux douces": 130473,
+     "herbivore|les eaux douces": 9362524,
+     "detritivore|les eaux douces": 361650
+    }
+   },
+   {
+    "n": 85,
+    "date": "2026-12-15T03:12:01.753Z",
+    "evenements_joueurs": 0,
+    "saison": "automne",
+    "production": 1.065,
+    "betes": 120302868,
+    "lignees": 311,
+    "evenements": {
+     "nouveau_trait": 8,
+     "epidemie": 3,
+     "remission": 1,
+     "migration": 54,
+     "explosion": 40,
+     "effondrement": 3,
+     "hybridation": 5,
+     "savoir": 3
+    },
+    "groupes": {
+     "herbivore|Orvane": 49555340,
+     "carnivore|Orvane": 251299,
+     "filtreur|Orvane": 1188289,
+     "omnivore|Orvane": 2596213,
+     "carnivore|La mer d'Orvane": 59798,
+     "herbivore|La mer d'Orvane": 1181032,
+     "filtreur|La mer d'Orvane": 15452136,
+     "omnivore|La mer d'Orvane": 1008460,
+     "herbivore|la genèse 7": 20262082,
+     "omnivore|la genèse 7": 9224101,
+     "filtreur|la genèse 7": 202246,
+     "carnivore|la genèse 7": 1118477,
+     "synthetique|Orvane": 5895,
+     "omnivore|les eaux douces": 8290630,
+     "carnivore|les eaux douces": 132347,
+     "herbivore|les eaux douces": 9419065,
+     "detritivore|les eaux douces": 355458
+    }
+   },
+   {
+    "n": 86,
+    "date": "2026-12-16T03:09:58.987Z",
+    "evenements_joueurs": 0,
+    "saison": "automne",
+    "production": 1.052,
+    "betes": 119403238,
+    "lignees": 312,
+    "evenements": {
+     "nouveau_trait": 2,
+     "epidemie": 4,
+     "separation": 1,
+     "migration": 37,
+     "explosion": 31,
+     "effondrement": 2,
+     "hybridation": 2,
+     "savoir": 3
+    },
+    "groupes": {
+     "herbivore|Orvane": 48948344,
+     "carnivore|Orvane": 251525,
+     "filtreur|Orvane": 1166979,
+     "omnivore|Orvane": 2604671,
+     "carnivore|La mer d'Orvane": 60110,
+     "herbivore|La mer d'Orvane": 1177998,
+     "filtreur|La mer d'Orvane": 15381803,
+     "omnivore|La mer d'Orvane": 995560,
+     "herbivore|la genèse 7": 20292696,
+     "omnivore|la genèse 7": 9013764,
+     "filtreur|la genèse 7": 201372,
+     "carnivore|la genèse 7": 1107328,
+     "synthetique|Orvane": 5949,
+     "omnivore|les eaux douces": 8249002,
+     "carnivore|les eaux douces": 134101,
+     "herbivore|les eaux douces": 9462911,
+     "detritivore|les eaux douces": 349125
+    }
+   },
+   {
+    "n": 87,
+    "date": "2026-12-17T03:11:35.775Z",
+    "evenements_joueurs": 0,
+    "saison": "automne",
+    "production": 1.039,
+    "betes": 118856026,
+    "lignees": 312,
+    "evenements": {
+     "nouveau_trait": 2,
+     "epidemie": 6,
+     "explosion": 38,
+     "migration": 22,
+     "effondrement": 1,
+     "hybridation": 3,
+     "savoir": 4
+    },
+    "groupes": {
+     "herbivore|Orvane": 48663546,
+     "carnivore|Orvane": 251698,
+     "filtreur|Orvane": 1145749,
+     "omnivore|Orvane": 2619894,
+     "carnivore|La mer d'Orvane": 60371,
+     "herbivore|La mer d'Orvane": 1172498,
+     "filtreur|La mer d'Orvane": 15320121,
+     "omnivore|La mer d'Orvane": 981082,
+     "herbivore|la genèse 7": 20334611,
+     "omnivore|la genèse 7": 8818141,
+     "filtreur|la genèse 7": 201857,
+     "carnivore|la genèse 7": 1096385,
+     "synthetique|Orvane": 5997,
+     "omnivore|les eaux douces": 8207084,
+     "carnivore|les eaux douces": 135801,
+     "herbivore|les eaux douces": 9498254,
+     "detritivore|les eaux douces": 342937
+    }
+   },
+   {
+    "n": 88,
+    "date": "2026-12-18T03:09:52.967Z",
+    "evenements_joueurs": 0,
+    "saison": "automne",
+    "production": 1.026,
+    "betes": 118122644,
+    "lignees": 313,
+    "evenements": {
+     "nouveau_trait": 6,
+     "epidemie": 1,
+     "remission": 1,
+     "separation": 1,
+     "explosion": 34,
+     "migration": 13,
+     "effondrement": 4,
+     "hybridation": 1,
+     "savoir": 2
+    },
+    "groupes": {
+     "herbivore|Orvane": 48194051,
+     "carnivore|Orvane": 251862,
+     "filtreur|Orvane": 1125046,
+     "omnivore|Orvane": 2636837,
+     "carnivore|La mer d'Orvane": 60576,
+     "herbivore|La mer d'Orvane": 1166887,
+     "filtreur|La mer d'Orvane": 15269746,
+     "omnivore|La mer d'Orvane": 966913,
+     "herbivore|la genèse 7": 20364369,
+     "omnivore|la genèse 7": 8636635,
+     "filtreur|la genèse 7": 201235,
+     "carnivore|la genèse 7": 1085375,
+     "synthetique|Orvane": 6028,
+     "omnivore|les eaux douces": 8159905,
+     "carnivore|les eaux douces": 137469,
+     "herbivore|les eaux douces": 9522803,
+     "detritivore|les eaux douces": 336907
+    }
+   },
+   {
+    "n": 89,
+    "date": "2026-12-19T03:10:46.968Z",
+    "evenements_joueurs": 0,
+    "saison": "automne",
+    "production": 1.013,
+    "betes": 117573924,
+    "lignees": 314,
+    "evenements": {
+     "nouveau_trait": 6,
+     "epidemie": 3,
+     "conception": 1,
+     "explosion": 44,
+     "migration": 20,
+     "savoir": 3
+    },
+    "groupes": {
+     "herbivore|Orvane": 47901979,
+     "carnivore|Orvane": 252082,
+     "filtreur|Orvane": 1107024,
+     "omnivore|Orvane": 2650939,
+     "carnivore|La mer d'Orvane": 60771,
+     "herbivore|La mer d'Orvane": 1163158,
+     "filtreur|La mer d'Orvane": 15227359,
+     "omnivore|La mer d'Orvane": 952185,
+     "herbivore|la genèse 7": 20392535,
+     "omnivore|la genèse 7": 8454882,
+     "filtreur|la genèse 7": 199200,
+     "carnivore|la genèse 7": 1074249,
+     "synthetique|Orvane": 6070,
+     "omnivore|les eaux douces": 8111111,
+     "carnivore|les eaux douces": 139078,
+     "herbivore|les eaux douces": 9550089,
+     "detritivore|les eaux douces": 331213
+    }
+   },
+   {
+    "n": 90,
+    "date": "2026-12-20T03:09:48.126Z",
+    "evenements_joueurs": 0,
+    "saison": "automne",
+    "production": 1,
+    "betes": 116879803,
+    "lignees": 314,
+    "evenements": {
+     "nouveau_trait": 6,
+     "epidemie": 1,
+     "migration": 18,
+     "explosion": 26,
+     "effondrement": 1,
+     "savoir": 1
+    },
+    "groupes": {
+     "herbivore|Orvane": 47497280,
+     "carnivore|Orvane": 252093,
+     "filtreur|Orvane": 1089285,
+     "omnivore|Orvane": 2668439,
+     "carnivore|La mer d'Orvane": 60941,
+     "herbivore|La mer d'Orvane": 1158136,
+     "filtreur|La mer d'Orvane": 15171344,
+     "omnivore|La mer d'Orvane": 937676,
+     "herbivore|la genèse 7": 20390861,
+     "omnivore|la genèse 7": 8272182,
+     "filtreur|la genèse 7": 195604,
+     "carnivore|la genèse 7": 1062750,
+     "synthetique|Orvane": 6070,
+     "omnivore|les eaux douces": 8065590,
+     "carnivore|les eaux douces": 140617,
+     "herbivore|les eaux douces": 9586282,
+     "detritivore|les eaux douces": 324653
+    }
+   },
+   {
+    "n": 91,
+    "date": "2026-12-21T03:10:19.432Z",
+    "evenements_joueurs": 0,
+    "saison": "automne",
+    "production": 0.987,
+    "betes": 116039149,
+    "lignees": 313,
+    "evenements": {
+     "nouveau_trait": 8,
+     "epidemie": 5,
+     "remission": 1,
+     "explosion": 26,
+     "migration": 29,
+     "extinction": 1,
+     "effondrement": 1,
+     "savoir": 1
+    },
+    "groupes": {
+     "herbivore|Orvane": 47031635,
+     "carnivore|Orvane": 251898,
+     "filtreur|Orvane": 1069209,
+     "omnivore|Orvane": 2684559,
+     "carnivore|La mer d'Orvane": 61073,
+     "herbivore|La mer d'Orvane": 1151429,
+     "filtreur|La mer d'Orvane": 15100283,
+     "omnivore|La mer d'Orvane": 920615,
+     "herbivore|la genèse 7": 20368010,
+     "omnivore|la genèse 7": 8084192,
+     "filtreur|la genèse 7": 191337,
+     "carnivore|la genèse 7": 1050954,
+     "synthetique|Orvane": 6055,
+     "omnivore|les eaux douces": 8006407,
+     "carnivore|les eaux douces": 142049,
+     "herbivore|les eaux douces": 9601053,
+     "detritivore|les eaux douces": 318391
+    }
+   }
+  ],
+  "groupes": [
+   {
+    "cle": "omnivore|la genèse 7",
+    "regime": "omnivore",
+    "origine": "la genèse 7",
+    "lignees": 37,
+    "depuis": 72,
+    "debut": 12071315,
+    "fin": 8084192,
+    "variation": -0.3303,
+    "pentes": [
+     -0.0198,
+     -0.0196,
+     -0.0228,
+     -0.0217,
+     -0.0206,
+     -0.021,
+     -0.0216,
+     -0.0227
+    ],
+    "satiete": 0.097
+   },
+   {
+    "cle": "carnivore|les eaux douces",
+    "regime": "carnivore",
+    "origine": "les eaux douces",
+    "lignees": 20,
+    "depuis": 72,
+    "debut": 105071,
+    "fin": 142049,
+    "variation": 0.3519,
+    "pentes": [
+     0.0146,
+     0.0144,
+     0.0133,
+     0.0127,
+     0.0123,
+     0.0117,
+     0.0111,
+     0.0102
+    ],
+    "satiete": 0.37
+   },
+   {
+    "cle": "filtreur|Orvane",
+    "regime": "filtreur",
+    "origine": "Orvane",
+    "lignees": 3,
+    "depuis": 72,
+    "debut": 1475201,
+    "fin": 1069209,
+    "variation": -0.2752,
+    "pentes": [
+     -0.0183,
+     -0.0178,
+     -0.0179,
+     -0.0182,
+     -0.0181,
+     -0.016,
+     -0.016,
+     -0.0184
+    ],
+    "satiete": null
+   },
+   {
+    "cle": "detritivore|les eaux douces",
+    "regime": "detritivore",
+    "origine": "les eaux douces",
+    "lignees": 1,
+    "depuis": 72,
+    "debut": 420375,
+    "fin": 318391,
+    "variation": -0.2426,
+    "pentes": [
+     -0.0166,
+     -0.0171,
+     -0.0178,
+     -0.0177,
+     -0.0176,
+     -0.0169,
+     -0.0198,
+     -0.0193
+    ],
+    "satiete": null
+   },
+   {
+    "cle": "synthetique|Orvane",
+    "regime": "synthetique",
+    "origine": "Orvane",
+    "lignees": 11,
+    "depuis": 72,
+    "debut": 4490,
+    "fin": 6055,
+    "variation": 0.3486,
+    "pentes": [
+     0.0128,
+     0.0105,
+     0.0092,
+     0.0081,
+     0.0052,
+     0.007,
+     0,
+     -0.0025
+    ],
+    "satiete": null
+   },
+   {
+    "cle": "omnivore|La mer d'Orvane",
+    "regime": "omnivore",
+    "origine": "La mer d'Orvane",
+    "lignees": 3,
+    "depuis": 72,
+    "debut": 1151030,
+    "fin": 920615,
+    "variation": -0.2002,
+    "pentes": [
+     -0.0129,
+     -0.0127,
+     -0.0128,
+     -0.0145,
+     -0.0144,
+     -0.0152,
+     -0.0152,
+     -0.0182
+    ],
+    "satiete": 0.086
+   },
+   {
+    "cle": "herbivore|la genèse 7",
+    "regime": "herbivore",
+    "origine": "la genèse 7",
+    "lignees": 21,
+    "depuis": 72,
+    "debut": 17751532,
+    "fin": 20368010,
+    "variation": 0.1474,
+    "pentes": [
+     0.0089,
+     0.0075,
+     0.0015,
+     0.0021,
+     0.0015,
+     0.0014,
+     -0.0001,
+     -0.0011
+    ],
+    "satiete": null
+   },
+   {
+    "cle": "herbivore|Orvane",
+    "regime": "herbivore",
+    "origine": "Orvane",
+    "lignees": 71,
+    "depuis": 72,
+    "debut": 52732475,
+    "fin": 47031635,
+    "variation": -0.1081,
+    "pentes": [
+     -0.0028,
+     -0.0105,
+     -0.0122,
+     -0.0058,
+     -0.0096,
+     -0.0061,
+     -0.0084,
+     -0.0098
+    ],
+    "satiete": null
+   },
+   {
+    "cle": "carnivore|la genèse 7",
+    "regime": "carnivore",
+    "origine": "la genèse 7",
+    "lignees": 40,
+    "depuis": 72,
+    "debut": 1207842,
+    "fin": 1050954,
+    "variation": -0.1299,
+    "pentes": [
+     -0.0081,
+     -0.0087,
+     -0.01,
+     -0.0099,
+     -0.01,
+     -0.0103,
+     -0.0107,
+     -0.0111
+    ],
+    "satiete": 0.4
+   },
+   {
+    "cle": "carnivore|La mer d'Orvane",
+    "regime": "carnivore",
+    "origine": "La mer d'Orvane",
+    "lignees": 10,
+    "depuis": 72,
+    "debut": 53176,
+    "fin": 61073,
+    "variation": 0.1485,
+    "pentes": [
+     0.0069,
+     0.0061,
+     0.0052,
+     0.0043,
+     0.0034,
+     0.0032,
+     0.0028,
+     0.0022
+    ],
+    "satiete": 0.568
+   },
+   {
+    "cle": "omnivore|les eaux douces",
+    "regime": "omnivore",
+    "origine": "les eaux douces",
+    "lignees": 29,
+    "depuis": 72,
+    "debut": 8612325,
+    "fin": 8006407,
+    "variation": -0.0704,
+    "pentes": [
+     -0.0056,
+     -0.0042,
+     -0.005,
+     -0.0051,
+     -0.0057,
+     -0.006,
+     -0.0056,
+     -0.0073
+    ],
+    "satiete": 0.147
+   },
+   {
+    "cle": "filtreur|La mer d'Orvane",
+    "regime": "filtreur",
+    "origine": "La mer d'Orvane",
+    "lignees": 10,
+    "depuis": 72,
+    "debut": 16104447,
+    "fin": 15100283,
+    "variation": -0.0624,
+    "pentes": [
+     -0.0042,
+     -0.0046,
+     -0.0046,
+     -0.004,
+     -0.0033,
+     -0.0028,
+     -0.0037,
+     -0.0047
+    ],
+    "satiete": null
+   },
+   {
+    "cle": "herbivore|les eaux douces",
+    "regime": "herbivore",
+    "origine": "les eaux douces",
+    "lignees": 10,
+    "depuis": 72,
+    "debut": 9171998,
+    "fin": 9601053,
+    "variation": 0.0468,
+    "pentes": [
+     0.0043,
+     0.006,
+     0.0047,
+     0.0037,
+     0.0026,
+     0.0029,
+     0.0038,
+     0.0015
+    ],
+    "satiete": null
+   },
+   {
+    "cle": "filtreur|la genèse 7",
+    "regime": "filtreur",
+    "origine": "la genèse 7",
+    "lignees": 1,
+    "depuis": 72,
+    "debut": 182718,
+    "fin": 191337,
+    "variation": 0.0472,
+    "pentes": [
+     -0.0048,
+     -0.0107,
+     -0.0043,
+     0.0024,
+     -0.0031,
+     -0.0101,
+     -0.0181,
+     -0.0218
+    ],
+    "satiete": null
+   },
+   {
+    "cle": "omnivore|Orvane",
+    "regime": "omnivore",
+    "origine": "Orvane",
+    "lignees": 23,
+    "depuis": 72,
+    "debut": 2774103,
+    "fin": 2684559,
+    "variation": -0.0323,
+    "pentes": [
+     0.0007,
+     0.0026,
+     0.0033,
+     0.0058,
+     0.0065,
+     0.0053,
+     0.0066,
+     0.006
+    ],
+    "satiete": 0.25
+   },
+   {
+    "cle": "carnivore|Orvane",
+    "regime": "carnivore",
+    "origine": "Orvane",
+    "lignees": 17,
+    "depuis": 72,
+    "debut": 242934,
+    "fin": 251898,
+    "variation": 0.0369,
+    "pentes": [
+     0.002,
+     0.0012,
+     0.0009,
+     0.0007,
+     0.0007,
+     0.0009,
+     0,
+     -0.0008
+    ],
+    "satiete": 0.502
+   },
+   {
+    "cle": "herbivore|La mer d'Orvane",
+    "regime": "herbivore",
+    "origine": "La mer d'Orvane",
+    "lignees": 6,
+    "depuis": 72,
+    "debut": 1147187,
+    "fin": 1151429,
+    "variation": 0.0037,
+    "pentes": [
+     -0.0009,
+     -0.0017,
+     -0.0026,
+     -0.0047,
+     -0.0048,
+     -0.0032,
+     -0.0043,
+     -0.0058
+    ],
+    "satiete": null
+   }
+  ],
+  "pressions": {
+   "evenements": 100,
+   "cycles": 20,
+   "cycles_avec_lots": 3,
+   "dernier_lot": 82,
+   "derniere_lecture": "2026-12-13T20:17:20.950853+00:00",
+   "jeux": [
+    {
+     "id": "braise",
+     "nom": "Braise",
+     "actif": true,
+     "expose": false
+    },
+    {
+     "id": "cataclysm-dark-days-ahead",
+     "nom": "Cataclysm: Dark Days Ahead",
+     "actif": true,
+     "expose": false
+    },
+    {
+     "id": "last-embers",
+     "nom": "Last Embers",
+     "actif": true,
+     "expose": false
+    },
+    {
+     "id": "lisiere",
+     "nom": "Lisière",
+     "actif": true,
+     "expose": false
+    },
+    {
+     "id": "stone-valley",
+     "nom": "Stone Valley",
+     "actif": true,
+     "expose": true
+    }
+   ],
+   "retrait_total": 0.095,
+   "retrait_perdu": 0,
+   "retraits": [
+    {
+     "taxon": "lokigra",
+     "nom": "Lokigra traqueur de prairie",
+     "origine": "la genèse 7",
+     "regime": "carnivore",
+     "biome": "prairie",
+     "phenotypes": [
+      "*"
+     ],
+     "retrait": 0.019,
+     "effectif": 18042,
+     "pression": null,
+     "applique": false,
+     "juge": false
+    },
+    {
+     "taxon": "silka",
+     "nom": "Silka chasseur de prairie",
+     "origine": "la genèse 7",
+     "regime": "carnivore",
+     "biome": "prairie",
+     "phenotypes": [
+      "*"
+     ],
+     "retrait": 0.019,
+     "effectif": 118,
+     "pression": 0.006,
+     "applique": true,
+     "juge": false
+    },
+    {
+     "taxon": "orkifir",
+     "nom": "Orkifir rôdeur de prairie",
+     "origine": "la genèse 7",
+     "regime": "carnivore",
+     "biome": "prairie",
+     "phenotypes": [
+      "*"
+     ],
+     "retrait": 0.019,
+     "effectif": 10337,
+     "pression": null,
+     "applique": false,
+     "juge": false
+    },
+    {
+     "taxon": "jadunou",
+     "nom": "Jadunou guetteur de prairie",
+     "origine": "la genèse 7",
+     "regime": "carnivore",
+     "biome": "prairie",
+     "phenotypes": [
+      "*"
+     ],
+     "retrait": 0.019,
+     "effectif": 19113,
+     "pression": null,
+     "applique": false,
+     "juge": false
+    },
+    {
+     "taxon": "muphene",
+     "nom": "Muphéne rôdeur de prairie",
+     "origine": "Orvane",
+     "regime": "carnivore",
+     "biome": "prairie",
+     "phenotypes": [
+      "*"
+     ],
+     "retrait": 0.019,
+     "effectif": 10182,
+     "pression": null,
+     "applique": false,
+     "juge": false
+    }
+   ],
+   "prises": [],
+   "plafonds": {
+    "par_compte_cycle": 30,
+    "part_max_compte": 0.15,
+    "part_max_jeu": 0.5,
+    "part_max_population": 0.2,
+    "part_max_population_jeu": 0.05
+   },
+   "memoire_cycles": 5
+  },
+  "memoire": {
+   "eveillee": 53,
+   "avec_trace": 163,
+   "populations": 1949,
+   "mefiance": {
+    "n": 51,
+    "max": {
+     "taxon": "ouvaan",
+     "nom": "Ouvaan guetteur de prairie",
+     "biome": "prairie",
+     "effectif": 1678,
+     "mefiance": 0.062515,
+     "habituation": 0.011,
+     "agressivite": 0.1704,
+     "attrait": 0,
+     "traque": 0,
+     "attitude": null,
+     "combativite": 0.704
+    }
+   },
+   "habituation": {
+    "n": 149,
+    "max": {
+     "taxon": "elnedun",
+     "nom": "Elnedun rapace de steppe",
+     "biome": "prairie",
+     "effectif": 321,
+     "mefiance": 0.004,
+     "habituation": 0.043648,
+     "agressivite": 0.0113,
+     "attrait": 0,
+     "traque": 0,
+     "attitude": null,
+     "combativite": 0.502
+    }
+   },
+   "agressivite": {
+    "n": 31,
+    "max": {
+     "taxon": "ouvaan",
+     "nom": "Ouvaan guetteur de prairie",
+     "biome": "prairie",
+     "effectif": 1678,
+     "mefiance": 0.062515,
+     "habituation": 0.011,
+     "agressivite": 0.1704,
+     "attrait": 0,
+     "traque": 0,
+     "attitude": null,
+     "combativite": 0.704
+    }
+   },
+   "attitudes": {},
+   "seuils": {
+    "fuyante": 0.5,
+    "agressive": 0.4,
+    "familiere": 0.5
+   },
+   "top": [
+    {
+     "taxon": "ouvaan",
+     "nom": "Ouvaan guetteur de prairie",
+     "biome": "prairie",
+     "effectif": 1678,
+     "mefiance": 0.062515,
+     "habituation": 0.011,
+     "agressivite": 0.1704,
+     "attrait": 0,
+     "traque": 0,
+     "attitude": null,
+     "combativite": 0.704
+    },
+    {
+     "taxon": "lokigra",
+     "nom": "Lokigra traqueur de prairie",
+     "biome": "prairie",
+     "effectif": 18042,
+     "mefiance": 0.04,
+     "habituation": 0.017,
+     "agressivite": 0.1409,
+     "attrait": 0,
+     "traque": 0,
+     "attitude": null,
+     "combativite": 0.713
+    },
+    {
+     "taxon": "jadunou",
+     "nom": "Jadunou guetteur de prairie",
+     "biome": "prairie",
+     "effectif": 19113,
+     "mefiance": 0.048,
+     "habituation": 0.011,
+     "agressivite": 0.1091,
+     "attrait": 0,
+     "traque": 0,
+     "attitude": null,
+     "combativite": 0.584
+    },
+    {
+     "taxon": "orkifir",
+     "nom": "Orkifir rôdeur de prairie",
+     "biome": "prairie",
+     "effectif": 10337,
+     "mefiance": 0.052281,
+     "habituation": 0,
+     "agressivite": 0.1005,
+     "attrait": 0,
+     "traque": 0,
+     "attitude": null,
+     "combativite": 0.552
+    },
+    {
+     "taxon": "tiskata",
+     "nom": "Tiskata fureteur de côte",
+     "biome": "steppe",
+     "effectif": 12,
+     "mefiance": 0.008,
+     "habituation": 0.011,
+     "agressivite": 0.063,
+     "attrait": 0,
+     "traque": 0.0105,
+     "attitude": null,
+     "combativite": 0.855
+    },
+    {
+     "taxon": "tisbeldun",
+     "nom": "Tisbeldun brouteur de prairie",
+     "biome": "steppe",
+     "effectif": 1338,
+     "mefiance": 0.05178,
+     "habituation": 0.006712,
+     "agressivite": 0.0524,
+     "attrait": 0,
+     "traque": 0,
+     "attitude": null,
+     "combativite": 0.457
+    },
+    {
+     "taxon": "tiskata",
+     "nom": "Tiskata fureteur de côte",
+     "biome": "prairie",
+     "effectif": 14,
+     "mefiance": 0.004,
+     "habituation": 0.01,
+     "agressivite": 0.0521,
+     "attrait": 0,
+     "traque": 0,
+     "attitude": null,
+     "combativite": 0.855
+    },
+    {
+     "taxon": "silka",
+     "nom": "Silka chasseur de prairie",
+     "biome": "prairie",
+     "effectif": 118,
+     "mefiance": 0.052017,
+     "habituation": 0.008,
+     "agressivite": 0.0492,
+     "attrait": 0,
+     "traque": 0,
+     "attitude": null,
+     "combativite": 0.379
+    },
+    {
+     "taxon": "muphene",
+     "nom": "Muphéne rôdeur de prairie",
+     "biome": "steppe",
+     "effectif": 361,
+     "mefiance": 0.010277,
+     "habituation": 0.011,
+     "agressivite": 0.0478,
+     "attrait": 0,
+     "traque": 0,
+     "attitude": null,
+     "combativite": 0.649
+    },
+    {
+     "taxon": "rograka",
+     "nom": "Rograka traqueur de prairie",
+     "biome": "prairie",
+     "effectif": 82,
+     "mefiance": 0.007,
+     "habituation": 0.011,
+     "agressivite": 0.0471,
+     "attrait": 0,
+     "traque": 0.019,
+     "attitude": null,
+     "combativite": 0.72
+    },
+    {
+     "taxon": "katorgra",
+     "nom": "Katorgra chasseur de bois",
+     "biome": "prairie",
+     "effectif": 542,
+     "mefiance": 0.01,
+     "habituation": 0.011,
+     "agressivite": 0.0448,
+     "attrait": 0,
+     "traque": 0,
+     "attitude": null,
+     "combativite": 0.663
+    },
+    {
+     "taxon": "soel",
+     "nom": "Soel fureteur de prairie",
+     "biome": "prairie",
+     "effectif": 2758,
+     "mefiance": 0.02,
+     "habituation": 0,
+     "agressivite": 0.0442,
+     "attrait": 0,
+     "traque": 0,
+     "attitude": null,
+     "combativite": 0.51
+    },
+    {
+     "taxon": "muphene",
+     "nom": "Muphéne rôdeur de prairie",
+     "biome": "desert-froid",
+     "effectif": 4,
+     "mefiance": 0.004,
+     "habituation": 0.007,
+     "agressivite": 0.041,
+     "attrait": 0,
+     "traque": 0,
+     "attitude": null,
+     "combativite": 0.649
+    },
+    {
+     "taxon": "umedun",
+     "nom": "Umedun traqueur de lande",
+     "biome": "prairie",
+     "effectif": 11,
+     "mefiance": 0.007,
+     "habituation": 0,
+     "agressivite": 0.0398,
+     "attrait": 0,
+     "traque": 0,
+     "attitude": null,
+     "combativite": 0.781
+    }
+   ],
+   "caractere": {
+    "lignees": 302,
+    "combatives": 41,
+    "fuyardes": 77,
+    "jamais_familieres": 82,
+    "opportunistes": 45,
+    "combativite": [
+     0.07,
+     0.34,
+     0.65
+    ]
+   }
+  },
+  "souches": {
+   "liste": [
+    {
+     "id": "souche-14",
+     "nom": "Kéverose",
+     "virulence": 0.228,
+     "transmission": 1.016,
+     "origine": "musilnou",
+     "apparu": 66,
+     "hotes": [
+      "musilnou",
+      "lotays"
+     ],
+     "infectes": 550210,
+     "vecteur": null,
+     "parent": null
+    },
+    {
+     "id": "souche-6",
+     "nom": "Goteose α",
+     "virulence": 0.391,
+     "transmission": 1.238,
+     "origine": "pheva",
+     "apparu": 57,
+     "hotes": [
+      "pheva",
+      "vivigra",
+      "vavator",
+      "lotays",
+      "graan",
+      "belki",
+      "some",
+      "rencorki",
+      "firvi",
+      "sotisvi",
+      "vidun",
+      "belnou",
+      "anphevi",
+      "belys",
+      "silmevi",
+      "ouorren",
+      "belantis"
+     ],
+     "infectes": 538991,
+     "vecteur": "orlingra",
+     "parent": "souche-3"
+    },
+    {
+     "id": "souche-12",
+     "nom": "Ridalose",
+     "virulence": 0.096,
+     "transmission": 0.765,
+     "origine": "anphevi",
+     "apparu": 59,
+     "hotes": [
+      "anphevi",
+      "jaren"
+     ],
+     "infectes": 438421,
+     "vecteur": null,
+     "parent": null
+    },
+    {
+     "id": "souche-8",
+     "nom": "Tecalose",
+     "virulence": 0.285,
+     "transmission": 1.101,
+     "origine": "vael",
+     "apparu": 58,
+     "hotes": [
+      "vael",
+      "musilnou",
+      "lotays"
+     ],
+     "infectes": 190327,
+     "vecteur": null,
+     "parent": null
+    },
+    {
+     "id": "souche-19",
+     "nom": "Ranuose",
+     "virulence": 0.17,
+     "transmission": 0.918,
+     "origine": "oucor",
+     "apparu": 73,
+     "hotes": [
+      "oucor",
+      "vior",
+      "linan",
+      "phefirlo",
+      "outa",
+      "orgrane",
+      "belfir",
+      "nounoufir",
+      "silta"
+     ],
+     "infectes": 163026,
+     "vecteur": null,
+     "parent": null
+    },
+    {
+     "id": "souche-21",
+     "nom": "Goteose δ",
+     "virulence": 0.281,
+     "transmission": 1.095,
+     "origine": "lotays",
+     "apparu": 75,
+     "hotes": [
+      "lotays"
+     ],
+     "infectes": 152259,
+     "vecteur": null,
+     "parent": "souche-6"
+    },
+    {
+     "id": "souche-24",
+     "nom": "Tecalose β",
+     "virulence": 0.6,
+     "transmission": 1.462,
+     "origine": "lotays",
+     "apparu": 78,
+     "hotes": [
+      "lotays"
+     ],
+     "infectes": 29077,
+     "vecteur": null,
+     "parent": "souche-8"
+    },
+    {
+     "id": "souche-3",
+     "nom": "Goteose",
+     "virulence": 0.282,
+     "transmission": 1.097,
+     "origine": "pheva",
+     "apparu": 46,
+     "hotes": [
+      "pheva"
+     ],
+     "infectes": 28366,
+     "vecteur": null,
+     "parent": null
+    },
+    {
+     "id": "souche-30",
+     "nom": "Goteose ζ",
+     "virulence": 0.301,
+     "transmission": 1.123,
+     "origine": "lotays",
+     "apparu": 83,
+     "hotes": [
+      "lotays",
+      "belantis",
+      "some"
+     ],
+     "infectes": 26702,
+     "vecteur": "tismusil",
+     "parent": "souche-6"
+    },
+    {
+     "id": "souche-22",
+     "nom": "Rateose",
+     "virulence": 0.09,
+     "transmission": 0.75,
+     "origine": "eltael",
+     "apparu": 76,
+     "hotes": [
+      "eltael"
+     ],
+     "infectes": 18199,
+     "vecteur": null,
+     "parent": null
+    },
+    {
+     "id": "souche-13",
+     "nom": "Vergoose α",
+     "virulence": 0.134,
+     "transmission": 0.849,
+     "origine": "grane",
+     "apparu": 64,
+     "hotes": [
+      "grane",
+      "oubelmu",
+      "elsilta"
+     ],
+     "infectes": 10622,
+     "vecteur": "kivine",
+     "parent": "souche-4"
+    },
+    {
+     "id": "souche-28",
+     "nom": "Tedalose",
+     "virulence": 0.145,
+     "transmission": 0.871,
+     "origine": "talinva",
+     "apparu": 82,
+     "hotes": [
+      "talinva",
+      "oukivi"
+     ],
+     "infectes": 10010,
+     "vecteur": null,
+     "parent": null
+    },
+    {
+     "id": "souche-2",
+     "nom": "Vuphiose",
+     "virulence": 0.138,
+     "transmission": 0.857,
+     "origine": "vaor",
+     "apparu": 44,
+     "hotes": [
+      "vaor"
+     ],
+     "infectes": 9127,
+     "vecteur": null,
+     "parent": null
+    },
+    {
+     "id": "souche-20",
+     "nom": "Tecalose α",
+     "virulence": 0.58,
+     "transmission": 1.442,
+     "origine": "musilnou",
+     "apparu": 73,
+     "hotes": [
+      "musilnou"
+     ],
+     "infectes": 7969,
+     "vecteur": null,
+     "parent": "souche-8"
+    },
+    {
+     "id": "souche-37",
+     "nom": "Ridalose γ",
+     "virulence": 0.099,
+     "transmission": 0.772,
+     "origine": "anphevi",
+     "apparu": 89,
+     "hotes": [
+      "anphevi"
+     ],
+     "infectes": 7482,
+     "vecteur": "somene",
+     "parent": "souche-12"
+    },
+    {
+     "id": "souche-39",
+     "nom": "Liphiose",
+     "virulence": 0.336,
+     "transmission": 1.169,
+     "origine": "anka",
+     "apparu": 91,
+     "hotes": [
+      "anka"
+     ],
+     "infectes": 5113,
+     "vecteur": null,
+     "parent": null
+    },
+    {
+     "id": "souche-32",
+     "nom": "Goteose η",
+     "virulence": 0.397,
+     "transmission": 1.245,
+     "origine": "vavator",
+     "apparu": 85,
+     "hotes": [
+      "vavator"
+     ],
+     "infectes": 4165,
+     "vecteur": null,
+     "parent": "souche-6"
+    },
+    {
+     "id": "souche-35",
+     "nom": "Ridalose β",
+     "virulence": 0.069,
+     "transmission": 0.694,
+     "origine": "anphevi",
+     "apparu": 87,
+     "hotes": [
+      "anphevi"
+     ],
+     "infectes": 2135,
+     "vecteur": null,
+     "parent": "souche-12"
+    },
+    {
+     "id": "souche-4",
+     "nom": "Vergoose",
+     "virulence": 0.13,
+     "transmission": 0.841,
+     "origine": "grane",
+     "apparu": 51,
+     "hotes": [
+      "grane"
+     ],
+     "infectes": 1449,
+     "vecteur": null,
+     "parent": null
+    },
+    {
+     "id": "souche-26",
+     "nom": "Goteose δ",
+     "virulence": 0.548,
+     "transmission": 1.41,
+     "origine": "sotisvi",
+     "apparu": 82,
+     "hotes": [
+      "sotisvi"
+     ],
+     "infectes": 1009,
+     "vecteur": null,
+     "parent": "souche-6"
+    },
+    {
+     "id": "souche-34",
+     "nom": "Goteose θ",
+     "virulence": 0.165,
+     "transmission": 0.909,
+     "origine": "lotays",
+     "apparu": 87,
+     "hotes": [
+      "lotays"
+     ],
+     "infectes": 958,
+     "vecteur": null,
+     "parent": "souche-21"
+    },
+    {
+     "id": "souche-23",
+     "nom": "Kéverose α",
+     "virulence": 0.21,
+     "transmission": 0.987,
+     "origine": "musilnou",
+     "apparu": 76,
+     "hotes": [
+      "musilnou"
+     ],
+     "infectes": 735,
+     "vecteur": null,
+     "parent": "souche-14"
+    },
+    {
+     "id": "souche-18",
+     "nom": "Rivuose",
+     "virulence": 0.046,
+     "transmission": 0.622,
+     "origine": "tormuvi",
+     "apparu": 72,
+     "hotes": [
+      "tormuvi"
+     ],
+     "infectes": 665,
+     "vecteur": null,
+     "parent": null
+    },
+    {
+     "id": "souche-17",
+     "nom": "Mogoose",
+     "virulence": 0.048,
+     "transmission": 0.629,
+     "origine": "musilnou",
+     "apparu": 70,
+     "hotes": [
+      "musilnou"
+     ],
+     "infectes": 279,
+     "vecteur": null,
+     "parent": null
+    },
+    {
+     "id": "souche-33",
+     "nom": "Ridalose α",
+     "virulence": 0.073,
+     "transmission": 0.705,
+     "origine": "anphevi",
+     "apparu": 86,
+     "hotes": [
+      "anphevi"
+     ],
+     "infectes": 111,
+     "vecteur": null,
+     "parent": "souche-12"
+    },
+    {
+     "id": "souche-38",
+     "nom": "Tedalose α",
+     "virulence": 0.162,
+     "transmission": 0.904,
+     "origine": "talinva",
+     "apparu": 89,
+     "hotes": [
+      "talinva"
+     ],
+     "infectes": 94,
+     "vecteur": null,
+     "parent": "souche-28"
+    },
+    {
+     "id": "souche-27",
+     "nom": "Goteose ε",
+     "virulence": 0.233,
+     "transmission": 1.024,
+     "origine": "vivigra",
+     "apparu": 82,
+     "hotes": [
+      "vivigra"
+     ],
+     "infectes": 42,
+     "vecteur": null,
+     "parent": "souche-6"
+    },
+    {
+     "id": "souche-5",
+     "nom": "Vuphiose α",
+     "virulence": 0.084,
+     "transmission": 0.735,
+     "origine": "vaor",
+     "apparu": 51,
+     "hotes": [
+      "vaor"
+     ],
+     "infectes": 37,
+     "vecteur": null,
+     "parent": "souche-2"
+    },
+    {
+     "id": "souche-41",
+     "nom": "Zoliose",
+     "virulence": 0.066,
+     "transmission": 0.685,
+     "origine": "umebelphe",
+     "apparu": 91,
+     "hotes": [
+      "umebelphe"
+     ],
+     "infectes": 17,
+     "vecteur": null,
+     "parent": null
+    },
+    {
+     "id": "souche-9",
+     "nom": "Zoteose",
+     "virulence": 0.303,
+     "transmission": 1.126,
+     "origine": "rencorki",
+     "apparu": 58,
+     "hotes": [
+      "rencorki"
+     ],
+     "infectes": 13,
+     "vecteur": null,
+     "parent": null
+    },
+    {
+     "id": "souche-40",
+     "nom": "Goteose ι",
+     "virulence": 0.41,
+     "transmission": 1.26,
+     "origine": "anphevi",
+     "apparu": 91,
+     "hotes": [
+      "anphevi"
+     ],
+     "infectes": 10,
+     "vecteur": null,
+     "parent": "souche-6"
+    }
+   ],
+   "infectes": 2197620,
+   "lignees_infectees": 43,
+   "populations": [
+    {
+     "taxon": "musilnou",
+     "nom": "Musilnou tondeur de prairie",
+     "biome": "prairie",
+     "souche": "souche-14",
+     "effectif": 1709516,
+     "infectes": 378594,
+     "part": 0.2215,
+     "immunises": 0.3694
+    },
+    {
+     "taxon": "anphevi",
+     "nom": "Anphévi broutard de jungle",
+     "biome": "taiga",
+     "souche": "souche-12",
+     "effectif": 936498,
+     "infectes": 257291,
+     "part": 0.2747,
+     "immunises": 0.2714
+    },
+    {
+     "taxon": "lotays",
+     "nom": "Lotays tondeur de marais",
+     "biome": "mangrove",
+     "souche": "souche-6",
+     "effectif": 1819695,
+     "infectes": 143647,
+     "part": 0.0789,
+     "immunises": 0.1568
+    },
+    {
+     "taxon": "vael",
+     "nom": "Vael fureteur de forêt",
+     "biome": "foret",
+     "souche": "souche-8",
+     "effectif": 2317115,
+     "infectes": 142038,
+     "part": 0.0613,
+     "immunises": 0.3441
+    },
+    {
+     "taxon": "anphevi",
+     "nom": "Anphévi broutard de jungle",
+     "biome": "foret",
+     "souche": "souche-12",
+     "effectif": 644989,
+     "infectes": 140294,
+     "part": 0.2175,
+     "immunises": 0.4825
+    },
+    {
+     "taxon": "lotays",
+     "nom": "Lotays tondeur de marais",
+     "biome": "jungle",
+     "souche": "souche-6",
+     "effectif": 7673159,
+     "infectes": 99099,
+     "part": 0.0129,
+     "immunises": 0.0191
+    },
+    {
+     "taxon": "belki",
+     "nom": "Belki brouteur de jungle",
+     "biome": "jungle",
+     "souche": "souche-6",
+     "effectif": 994506,
+     "infectes": 80695,
+     "part": 0.0811,
+     "immunises": 0.1088
+    },
+    {
+     "taxon": "oucor",
+     "nom": "Oucor brouteur de prairie",
+     "biome": "prairie",
+     "souche": "souche-19",
+     "effectif": 479941,
+     "infectes": 60490,
+     "part": 0.126,
+     "immunises": 0.0838
+    },
+    {
+     "taxon": "lotays",
+     "nom": "Lotays tondeur de marais",
+     "biome": "jungle",
+     "souche": "souche-21",
+     "effectif": 7673159,
+     "infectes": 59130,
+     "part": 0.0077,
+     "immunises": 0.0033
+    },
+    {
+     "taxon": "lotays",
+     "nom": "Lotays tondeur de marais",
+     "biome": "marais",
+     "souche": "souche-21",
+     "effectif": 2080555,
+     "infectes": 46861,
+     "part": 0.0225,
+     "immunises": 0.0113
+    },
+    {
+     "taxon": "musilnou",
+     "nom": "Musilnou tondeur de prairie",
+     "biome": "toundra",
+     "souche": "souche-14",
+     "effectif": 250266,
+     "infectes": 46605,
+     "part": 0.1862,
+     "immunises": 0.0974
+    },
+    {
+     "taxon": "lotays",
+     "nom": "Lotays tondeur de marais",
+     "biome": "mangrove",
+     "souche": "souche-21",
+     "effectif": 1819695,
+     "infectes": 39865,
+     "part": 0.0219,
+     "immunises": 0.0209
+    }
+   ]
+  },
+  "vivant": {
+   "savoirs": {
+    "populations": 191,
+    "par_savoir": {
+     "routes": 11,
+     "cris-precis": 106,
+     "laver": 72,
+     "reserves": 18,
+     "chasse-concertee": 13,
+     "nids-tisses": 2
+    }
+   },
+   "hybrides": 199,
+   "groupes_de_vie": {
+    "troupeau": 20,
+    "bande": 58,
+    "solitaire": 718,
+    "famille": 867,
+    "meute": 39,
+    "banc": 213,
+    "volee": 11
+   },
+   "migratrices": 102,
+   "machines": {
+    "lignees": 11,
+    "serie": [
+     4490,
+     4623,
+     4747,
+     4868,
+     4990,
+     5134,
+     5251,
+     5365,
+     5480,
+     5584,
+     5676,
+     5760,
+     5834,
+     5895,
+     5949,
+     5997,
+     6028,
+     6070,
+     6070,
+     6055
+    ],
+    "pente": -0.0025
+   },
+   "mere": {
+    "biome": "volcan",
+    "conceptions": 4,
+    "prochaine": 101
+   },
+   "chronique": {
+    "eveil": 6,
+    "savoir": 131,
+    "souche": 40,
+    "hybridation": 8,
+    "naissance": 210,
+    "arrivee": 1,
+    "climat": 1,
+    "catastrophe": 8,
+    "invention": 4,
+    "conception": 4,
+    "extinction": 3,
+    "mefiance": 4,
+    "epidemie": 33,
+    "remission": 9
+   }
+  },
+  "rythme": {
+   "cycles": [
+    {
+     "n": 72,
+     "date": "2026-12-02T03:06:15.182Z"
+    },
+    {
+     "n": 73,
+     "date": "2026-12-03T03:05:53.610Z"
+    },
+    {
+     "n": 74,
+     "date": "2026-12-04T03:05:55.404Z"
+    },
+    {
+     "n": 75,
+     "date": "2026-12-05T03:06:09.435Z"
+    },
+    {
+     "n": 76,
+     "date": "2026-12-06T03:05:59.992Z"
+    },
+    {
+     "n": 77,
+     "date": "2026-12-07T03:05:58.371Z"
+    },
+    {
+     "n": 78,
+     "date": "2026-12-08T03:06:03.153Z"
+    },
+    {
+     "n": 79,
+     "date": "2026-12-09T03:06:00.107Z"
+    },
+    {
+     "n": 80,
+     "date": "2026-12-10T03:06:11.213Z"
+    },
+    {
+     "n": 81,
+     "date": "2026-12-11T03:12:13.156Z"
+    },
+    {
+     "n": 82,
+     "date": "2026-12-12T03:09:55.202Z"
+    },
+    {
+     "n": 83,
+     "date": "2026-12-13T03:09:49.012Z"
+    },
+    {
+     "n": 84,
+     "date": "2026-12-14T03:10:39.471Z"
+    },
+    {
+     "n": 85,
+     "date": "2026-12-15T03:12:01.753Z"
+    },
+    {
+     "n": 86,
+     "date": "2026-12-16T03:09:58.987Z"
+    },
+    {
+     "n": 87,
+     "date": "2026-12-17T03:11:35.775Z"
+    },
+    {
+     "n": 88,
+     "date": "2026-12-18T03:09:52.967Z"
+    },
+    {
+     "n": 89,
+     "date": "2026-12-19T03:10:46.968Z"
+    },
+    {
+     "n": 90,
+     "date": "2026-12-20T03:09:48.126Z"
+    },
+    {
+     "n": 91,
+     "date": "2026-12-21T03:10:19.432Z"
+    }
+   ],
+   "ecarts": [],
+   "meme_jour": [],
+   "heure_habituelle": "03:09"
+  },
+  "calendrier": [
+   {
+    "cycle": 101,
+    "date": "2026-12-31T03:10:19.432Z",
+    "quoi": "la Mère peut concevoir une machine"
+   },
+   {
+    "cycle": 105,
+    "date": "2027-01-04T03:10:19.432Z",
+    "quoi": "début de l'hiver",
+    "production": 0.823
+   },
+   {
+    "cycle": 120,
+    "date": "2027-01-19T03:10:19.432Z",
+    "quoi": "production au plus bas, une année nouvelle",
+    "production": 0.75
+   },
+   {
+    "cycle": 135,
+    "date": "2027-02-03T03:10:19.432Z",
+    "quoi": "début du printemps",
+    "production": 0.823
+   },
+   {
+    "cycle": 165,
+    "date": "2027-03-05T03:10:19.432Z",
+    "quoi": "début de l'été",
+    "production": 1.177
+   },
+   {
+    "cycle": 180,
+    "date": "2027-03-20T03:10:19.432Z",
+    "quoi": "production au plus haut",
+    "production": 1.25
+   },
+   {
+    "cycle": 195,
+    "date": "2027-04-04T03:10:19.432Z",
+    "quoi": "début de l'automne",
+    "production": 1.177
+   }
+  ],
+  "climat": {
+   "depuis": 43,
+   "ecart": 0.0022,
+   "marche": -0.0024,
+   "ponts": 0,
+   "iles": 1,
+   "seuils": {
+    "emerger": -0.06,
+    "sombrer": -0.04
+   },
+   "ondes": [
+    {
+     "periode": 1500,
+     "ampleur": 0.08
+    },
+    {
+     "periode": 400,
+     "ampleur": 0.03
+    }
+   ],
+   "reperes": [
+    {
+     "cycle": 244,
+     "date": "2027-05-23T03:10:19.432Z",
+     "quoi": "le monde passe sous −0,06 : des ponts de terre peuvent émerger"
+    },
+    {
+     "cycle": 355,
+     "date": "2027-09-11T03:10:19.432Z",
+     "quoi": "le plus froid de la grande onde (−0,107)"
+    },
+    {
+     "cycle": 540,
+     "date": "2028-03-14T03:10:19.432Z",
+     "quoi": "il remonte au-dessus de −0,04 : les ponts sombrent"
+    },
+    {
+     "cycle": 1316,
+     "date": "2030-04-29T03:10:19.432Z",
+     "quoi": "le plus chaud de la grande onde (+0,092)"
+    }
+   ],
+   "courbe": [
+    [
+     91,
+     0.0046
+    ],
+    [
+     100,
+     0.0045
+    ],
+    [
+     110,
+     0.0039
+    ],
+    [
+     120,
+     0.0027
+    ],
+    [
+     130,
+     0.0009
+    ],
+    [
+     140,
+     -0.0017
+    ],
+    [
+     150,
+     -0.0048
+    ],
+    [
+     160,
+     -0.0087
+    ],
+    [
+     170,
+     -0.0132
+    ],
+    [
+     180,
+     -0.0184
+    ],
+    [
+     190,
+     -0.024
+    ],
+    [
+     200,
+     -0.0301
+    ],
+    [
+     210,
+     -0.0366
+    ],
+    [
+     220,
+     -0.0434
+    ],
+    [
+     230,
+     -0.0504
+    ],
+    [
+     240,
+     -0.0574
+    ],
+    [
+     250,
+     -0.0643
+    ],
+    [
+     260,
+     -0.071
+    ],
+    [
+     270,
+     -0.0775
+    ],
+    [
+     280,
+     -0.0835
+    ],
+    [
+     290,
+     -0.089
+    ],
+    [
+     300,
+     -0.0938
+    ],
+    [
+     310,
+     -0.098
+    ],
+    [
+     320,
+     -0.1014
+    ],
+    [
+     330,
+     -0.104
+    ],
+    [
+     340,
+     -0.1057
+    ],
+    [
+     350,
+     -0.1066
+    ],
+    [
+     360,
+     -0.1066
+    ],
+    [
+     370,
+     -0.1057
+    ],
+    [
+     380,
+     -0.1041
+    ],
+    [
+     390,
+     -0.1016
+    ],
+    [
+     400,
+     -0.0985
+    ],
+    [
+     410,
+     -0.0948
+    ],
+    [
+     420,
+     -0.0906
+    ],
+    [
+     430,
+     -0.086
+    ],
+    [
+     440,
+     -0.0811
+    ],
+    [
+     450,
+     -0.076
+    ],
+    [
+     460,
+     -0.0708
+    ],
+    [
+     470,
+     -0.0658
+    ],
+    [
+     480,
+     -0.0608
+    ],
+    [
+     490,
+     -0.0562
+    ],
+    [
+     500,
+     -0.0519
+    ],
+    [
+     510,
+     -0.0481
+    ],
+    [
+     520,
+     -0.0447
+    ],
+    [
+     530,
+     -0.042
+    ],
+    [
+     540,
+     -0.0398
+    ],
+    [
+     550,
+     -0.0383
+    ],
+    [
+     560,
+     -0.0373
+    ],
+    [
+     570,
+     -0.037
+    ],
+    [
+     580,
+     -0.0372
+    ],
+    [
+     590,
+     -0.0379
+    ],
+    [
+     600,
+     -0.0391
+    ],
+    [
+     610,
+     -0.0406
+    ],
+    [
+     620,
+     -0.0424
+    ],
+    [
+     630,
+     -0.0444
+    ],
+    [
+     640,
+     -0.0464
+    ],
+    [
+     650,
+     -0.0484
+    ],
+    [
+     660,
+     -0.0502
+    ],
+    [
+     670,
+     -0.0518
+    ],
+    [
+     680,
+     -0.0529
+    ],
+    [
+     690,
+     -0.0536
+    ],
+    [
+     700,
+     -0.0538
+    ],
+    [
+     710,
+     -0.0533
+    ],
+    [
+     720,
+     -0.0521
+    ],
+    [
+     730,
+     -0.0502
+    ],
+    [
+     740,
+     -0.0476
+    ],
+    [
+     750,
+     -0.0442
+    ],
+    [
+     760,
+     -0.04
+    ],
+    [
+     770,
+     -0.035
+    ],
+    [
+     780,
+     -0.0294
+    ],
+    [
+     790,
+     -0.0232
+    ],
+    [
+     800,
+     -0.0164
+    ],
+    [
+     810,
+     -0.0092
+    ],
+    [
+     820,
+     -0.0016
+    ],
+    [
+     830,
+     0.0063
+    ],
+    [
+     840,
+     0.0142
+    ],
+    [
+     850,
+     0.0222
+    ],
+    [
+     860,
+     0.0301
+    ],
+    [
+     870,
+     0.0377
+    ],
+    [
+     880,
+     0.045
+    ],
+    [
+     890,
+     0.0518
+    ],
+    [
+     900,
+     0.0581
+    ],
+    [
+     910,
+     0.0637
+    ],
+    [
+     920,
+     0.0686
+    ],
+    [
+     930,
+     0.0728
+    ],
+    [
+     940,
+     0.0762
+    ],
+    [
+     950,
+     0.0787
+    ],
+    [
+     960,
+     0.0804
+    ],
+    [
+     970,
+     0.0814
+    ],
+    [
+     980,
+     0.0815
+    ],
+    [
+     990,
+     0.081
+    ],
+    [
+     1000,
+     0.0798
+    ],
+    [
+     1010,
+     0.078
+    ],
+    [
+     1020,
+     0.0757
+    ],
+    [
+     1030,
+     0.0731
+    ],
+    [
+     1040,
+     0.0702
+    ],
+    [
+     1050,
+     0.0671
+    ],
+    [
+     1060,
+     0.064
+    ],
+    [
+     1070,
+     0.061
+    ],
+    [
+     1080,
+     0.0582
+    ],
+    [
+     1090,
+     0.0556
+    ],
+    [
+     1100,
+     0.0534
+    ],
+    [
+     1110,
+     0.0516
+    ],
+    [
+     1120,
+     0.0503
+    ],
+    [
+     1130,
+     0.0496
+    ],
+    [
+     1140,
+     0.0495
+    ],
+    [
+     1150,
+     0.05
+    ],
+    [
+     1160,
+     0.051
+    ],
+    [
+     1170,
+     0.0527
+    ],
+    [
+     1180,
+     0.0548
+    ],
+    [
+     1190,
+     0.0575
+    ],
+    [
+     1200,
+     0.0605
+    ],
+    [
+     1210,
+     0.0639
+    ],
+    [
+     1220,
+     0.0675
+    ],
+    [
+     1230,
+     0.0712
+    ],
+    [
+     1240,
+     0.075
+    ],
+    [
+     1250,
+     0.0786
+    ],
+    [
+     1260,
+     0.082
+    ],
+    [
+     1270,
+     0.0852
+    ],
+    [
+     1280,
+     0.0878
+    ],
+    [
+     1290,
+     0.09
+    ],
+    [
+     1300,
+     0.0915
+    ],
+    [
+     1310,
+     0.0923
+    ],
+    [
+     1320,
+     0.0924
+    ],
+    [
+     1330,
+     0.0917
+    ],
+    [
+     1340,
+     0.0901
+    ],
+    [
+     1350,
+     0.0877
+    ],
+    [
+     1360,
+     0.0844
+    ],
+    [
+     1370,
+     0.0804
+    ],
+    [
+     1380,
+     0.0755
+    ],
+    [
+     1390,
+     0.07
+    ],
+    [
+     1400,
+     0.0639
+    ],
+    [
+     1410,
+     0.0572
+    ],
+    [
+     1420,
+     0.05
+    ],
+    [
+     1430,
+     0.0426
+    ],
+    [
+     1440,
+     0.0349
+    ],
+    [
+     1450,
+     0.0271
+    ],
+    [
+     1460,
+     0.0193
+    ],
+    [
+     1470,
+     0.0117
+    ],
+    [
+     1480,
+     0.0044
+    ],
+    [
+     1490,
+     -0.0026
+    ],
+    [
+     1500,
+     -0.0091
+    ],
+    [
+     1510,
+     -0.015
+    ],
+    [
+     1520,
+     -0.0204
+    ],
+    [
+     1530,
+     -0.025
+    ],
+    [
+     1540,
+     -0.029
+    ],
+    [
+     1550,
+     -0.0322
+    ],
+    [
+     1560,
+     -0.0346
+    ],
+    [
+     1570,
+     -0.0364
+    ],
+    [
+     1580,
+     -0.0374
+    ],
+    [
+     1590,
+     -0.0378
+    ],
+    [
+     1600,
+     -0.0377
+    ],
+    [
+     1610,
+     -0.037
+    ],
+    [
+     1620,
+     -0.036
+    ],
+    [
+     1630,
+     -0.0346
+    ],
+    [
+     1640,
+     -0.033
+    ],
+    [
+     1650,
+     -0.0314
+    ],
+    [
+     1660,
+     -0.0297
+    ],
+    [
+     1670,
+     -0.0282
+    ],
+    [
+     1680,
+     -0.027
+    ],
+    [
+     1690,
+     -0.026
+    ],
+    [
+     1700,
+     -0.0255
+    ],
+    [
+     1710,
+     -0.0254
+    ],
+    [
+     1720,
+     -0.026
+    ],
+    [
+     1730,
+     -0.0271
+    ],
+    [
+     1740,
+     -0.0288
+    ],
+    [
+     1750,
+     -0.0312
+    ],
+    [
+     1760,
+     -0.0342
+    ],
+    [
+     1770,
+     -0.0378
+    ],
+    [
+     1780,
+     -0.0419
+    ],
+    [
+     1790,
+     -0.0466
+    ],
+    [
+     1800,
+     -0.0517
+    ],
+    [
+     1810,
+     -0.0571
+    ],
+    [
+     1820,
+     -0.0627
+    ],
+    [
+     1830,
+     -0.0685
+    ],
+    [
+     1840,
+     -0.0744
+    ],
+    [
+     1850,
+     -0.0801
+    ],
+    [
+     1860,
+     -0.0856
+    ],
+    [
+     1870,
+     -0.0907
+    ],
+    [
+     1880,
+     -0.0955
+    ],
+    [
+     1890,
+     -0.0996
+    ],
+    [
+     1900,
+     -0.1032
+    ],
+    [
+     1910,
+     -0.106
+    ],
+    [
+     1920,
+     -0.1081
+    ],
+    [
+     1930,
+     -0.1093
+    ],
+    [
+     1940,
+     -0.1096
+    ],
+    [
+     1950,
+     -0.1091
+    ],
+    [
+     1960,
+     -0.1077
+    ],
+    [
+     1970,
+     -0.1055
+    ],
+    [
+     1980,
+     -0.1024
+    ],
+    [
+     1990,
+     -0.0986
+    ],
+    [
+     2000,
+     -0.0941
+    ],
+    [
+     2010,
+     -0.089
+    ],
+    [
+     2020,
+     -0.0834
+    ],
+    [
+     2030,
+     -0.0774
+    ],
+    [
+     2040,
+     -0.0712
+    ],
+    [
+     2050,
+     -0.0648
+    ],
+    [
+     2060,
+     -0.0583
+    ],
+    [
+     2070,
+     -0.052
+    ],
+    [
+     2080,
+     -0.0458
+    ],
+    [
+     2090,
+     -0.0399
+    ],
+    [
+     2100,
+     -0.0344
+    ],
+    [
+     2110,
+     -0.0294
+    ],
+    [
+     2120,
+     -0.025
+    ],
+    [
+     2130,
+     -0.0211
+    ],
+    [
+     2140,
+     -0.0179
+    ],
+    [
+     2150,
+     -0.0153
+    ],
+    [
+     2160,
+     -0.0134
+    ],
+    [
+     2170,
+     -0.0121
+    ],
+    [
+     2180,
+     -0.0114
+    ],
+    [
+     2190,
+     -0.0113
+    ],
+    [
+     2200,
+     -0.0116
+    ],
+    [
+     2210,
+     -0.0124
+    ],
+    [
+     2220,
+     -0.0135
+    ],
+    [
+     2230,
+     -0.0148
+    ],
+    [
+     2240,
+     -0.0162
+    ],
+    [
+     2250,
+     -0.0176
+    ],
+    [
+     2260,
+     -0.0189
+    ],
+    [
+     2270,
+     -0.02
+    ],
+    [
+     2280,
+     -0.0208
+    ],
+    [
+     2290,
+     -0.0212
+    ],
+    [
+     2300,
+     -0.0211
+    ],
+    [
+     2310,
+     -0.0204
+    ],
+    [
+     2320,
+     -0.019
+    ],
+    [
+     2330,
+     -0.017
+    ],
+    [
+     2340,
+     -0.0143
+    ],
+    [
+     2350,
+     -0.0109
+    ],
+    [
+     2360,
+     -0.0068
+    ],
+    [
+     2370,
+     -0.002
+    ],
+    [
+     2380,
+     0.0034
+    ],
+    [
+     2390,
+     0.0094
+    ],
+    [
+     2400,
+     0.0159
+    ],
+    [
+     2410,
+     0.0228
+    ],
+    [
+     2420,
+     0.03
+    ],
+    [
+     2430,
+     0.0373
+    ],
+    [
+     2440,
+     0.0448
+    ],
+    [
+     2450,
+     0.0522
+    ],
+    [
+     2460,
+     0.0594
+    ],
+    [
+     2470,
+     0.0664
+    ],
+    [
+     2480,
+     0.0729
+    ],
+    [
+     2490,
+     0.079
+    ]
+   ]
+  },
+  "alertes": [
+   {
+    "niveau": "alerte",
+    "sujet": "groupe",
+    "cle": "omnivore|la genèse 7",
+    "titre": "Les omnivores (la genèse 7) reculent à chaque cycle",
+    "texte": "37 lignées, −33 % depuis le cycle 72 (de 12 071 315 à 8 084 192 bêtes), −2 % au dernier cycle ; satiété moyenne 0,1."
+   },
+   {
+    "niveau": "surveiller",
+    "sujet": "souche",
+    "titre": "Goteose α, portée par un insecte",
+    "texte": "Virulence 39 % par cycle, 538 991 bêtes infectées, vecteur Orlingra tondeur de mangrove."
+   },
+   {
+    "niveau": "surveiller",
+    "sujet": "souche",
+    "titre": "Tecalose β",
+    "texte": "Virulence 60 % par cycle, 29 077 bêtes infectées."
+   },
+   {
+    "niveau": "surveiller",
+    "sujet": "souche",
+    "titre": "Goteose ζ, portée par un insecte",
+    "texte": "Virulence 30 % par cycle, 26 702 bêtes infectées, vecteur Tismusil tondeur de marais."
+   },
+   {
+    "niveau": "surveiller",
+    "sujet": "souche",
+    "titre": "Vergoose α, portée par un insecte",
+    "texte": "Virulence 13 % par cycle, 10 622 bêtes infectées, vecteur Kivine broutard de forêt."
+   },
+   {
+    "niveau": "surveiller",
+    "sujet": "souche",
+    "titre": "Tecalose α",
+    "texte": "Virulence 58 % par cycle, 7 969 bêtes infectées."
+   },
+   {
+    "niveau": "surveiller",
+    "sujet": "souche",
+    "titre": "Ridalose γ, portée par un insecte",
+    "texte": "Virulence 10 % par cycle, 7 482 bêtes infectées, vecteur Soméne mangeur d'herbe de prairie."
+   },
+   {
+    "niveau": "surveiller",
+    "sujet": "souche",
+    "titre": "Goteose η",
+    "texte": "Virulence 40 % par cycle, 4 165 bêtes infectées."
+   },
+   {
+    "niveau": "surveiller",
+    "sujet": "souche",
+    "titre": "Goteose δ",
+    "texte": "Virulence 55 % par cycle, 1 009 bêtes infectées."
+   },
+   {
+    "niveau": "surveiller",
+    "sujet": "souche",
+    "titre": "Goteose ι",
+    "texte": "Virulence 41 % par cycle, 10 bêtes infectées."
+   },
+   {
+    "niveau": "info",
+    "sujet": "extinction",
+    "titre": "Phénouel brouteur de montagne s'est éteinte",
+    "texte": "Au cycle 91 : trop peu nombreuse pour tenir."
+   },
+   {
+    "niveau": "info",
+    "sujet": "silence",
+    "titre": "Aucun joueur depuis une semaine",
+    "texte": "Aucun événement de joueur sur les 7 derniers cycles."
+   }
+  ],
+  "comparaison": {
+   "rapport": "2026-12-14",
+   "cycle": 84,
+   "betes": -4918670,
+   "lignees_animales": 1,
+   "menacees": -1,
+   "evenements_joueurs": 0,
+   "retrait_perdu": -0.725,
+   "avec_trace": 1,
+   "infectes": 646388
+  },
+  "seuils": {
+   "groupe_min": 5,
+   "recul": 0.2,
+   "recul_suite": 5,
+   "essor": 2,
+   "machines": 0.1,
+   "retrait_min": 0.05,
+   "silence": 7,
+   "ecart_h": 30,
+   "virulence": 0.35
+  }
+ }
+}

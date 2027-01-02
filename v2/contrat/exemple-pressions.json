@@ -1,0 +1,36 @@
+{
+ "contrat": "orvane-v2/1.5",
+ "cycle": 2000,
+ "jeu": "un jeu de chasse",
+ "compte": "7f3a9c",
+ "id": "nuit-0001",
+ "pressions": [
+  {
+   "type": "prelevement",
+   "lignee": 2,
+   "zone": 85,
+   "part": 0.01,
+   "raison": "chasse"
+  },
+  {
+   "type": "blessure",
+   "lignee": 2,
+   "zone": 85,
+   "n": 2,
+   "moyen": "melee"
+  },
+  {
+   "type": "effarouchement",
+   "lignee": 2,
+   "zone": 85,
+   "n": 5,
+   "moyen": "feu"
+  },
+  {
+   "type": "rencontre",
+   "lignee": 2,
+   "zone": 85,
+   "n": 12
+  }
+ ]
+}

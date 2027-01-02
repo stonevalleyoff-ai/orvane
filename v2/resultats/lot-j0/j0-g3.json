@@ -1,0 +1,1018 @@
+{
+ "cycle": 750,
+ "graine": 3,
+ "plasticite": {
+  "n": 146,
+  "eta": {
+   "min": 0.001529507809876879,
+   "q25": 0.010000000000000002,
+   "med": 0.010000000000000002,
+   "q75": 0.010000000000000002,
+   "max": 0.01833146824804126,
+   "nuls": 0
+  },
+  "sigma": {
+   "min": 0.23753586515434755,
+   "q25": 0.3,
+   "med": 0.3,
+   "q75": 0.3,
+   "max": 0.4532560154240934,
+   "nuls": 0
+  },
+  "imitation": {
+   "min": 0.104319456242974,
+   "q25": 0.2,
+   "med": 0.2,
+   "q75": 0.2,
+   "max": 0.29133464422891797,
+   "nuls": 0
+  },
+  "douleur": {
+   "min": 0.33208257164717825,
+   "q25": 0.5,
+   "med": 0.5,
+   "q75": 0.5,
+   "max": 0.6740399111760145,
+   "nuls": 0
+  },
+  "appetit": {
+   "min": 0.5062512989961515,
+   "q25": 0.6,
+   "med": 0.6,
+   "q75": 0.6,
+   "max": 0.707967584916116,
+   "nuls": 0
+  },
+  "apprennent": 146,
+  "imitent": 146
+ },
+ "echelle": {
+  "populations": 12488,
+  "mediane": 3056,
+  "q10": 13,
+  "q90": 3124513,
+  "sous1000": 5189
+ },
+ "betes": [
+  {
+   "nom": "brouteur",
+   "lignee": "Tisne mangeur d'herbe de prairie",
+   "id": 60,
+   "masse": 0.89,
+   "vegetal": 1,
+   "habitat": "savane",
+   "plasticite": {
+    "eta": 0.010000000000000002,
+    "sigma": 0.3,
+    "imitation": 0.2,
+    "appetit": 0.6,
+    "douleur": 0.5,
+    "paresse": 0.2
+   },
+   "vies": {
+    "2": {
+     "sans": {
+      "jour": {
+       "d": 1.561,
+       "proche": 0.736,
+       "coups": 0,
+       "appats": 0
+      },
+      "nuit": {
+       "d": 1.448,
+       "proche": 0.774,
+       "coups": 0,
+       "appats": 0
+      }
+     },
+     "frappe": {
+      "jour": {
+       "d": 1.411,
+       "proche": 0.8,
+       "coups": 0,
+       "appats": 0
+      },
+      "nuit": {
+       "d": 1.43,
+       "proche": 0.793,
+       "coups": 0,
+       "appats": 0
+      }
+     },
+     "nourrit": {
+      "jour": {
+       "d": 1.54,
+       "proche": 0.744,
+       "coups": 0,
+       "appats": 0
+      },
+      "nuit": {
+       "d": 1.454,
+       "proche": 0.787,
+       "coups": 0,
+       "appats": 0
+      }
+     },
+     "ampleur": {
+      "sans": 0.0161,
+      "frappe": 0.0308
+     }
+    },
+    "10": {
+     "sans": {
+      "jour": {
+       "d": 1.456,
+       "proche": 0.798,
+       "coups": 0,
+       "appats": 0
+      },
+      "nuit": {
+       "d": 1.408,
+       "proche": 0.82,
+       "coups": 0,
+       "appats": 0
+      }
+     },
+     "frappe": {
+      "jour": {
+       "d": 1.788,
+       "proche": 0.653,
+       "coups": 0,
+       "appats": 0
+      },
+      "nuit": {
+       "d": 1.493,
+       "proche": 0.772,
+       "coups": 0,
+       "appats": 0
+      }
+     },
+     "nourrit": {
+      "jour": {
+       "d": 1.494,
+       "proche": 0.781,
+       "coups": 0,
+       "appats": 0
+      },
+      "nuit": {
+       "d": 1.453,
+       "proche": 0.794,
+       "coups": 0,
+       "appats": 0
+      }
+     },
+     "ampleur": {
+      "sans": 0.0219,
+      "frappe": 0.0379
+     }
+    },
+    "40": {
+     "sans": {
+      "jour": {
+       "d": 1.701,
+       "proche": 0.686,
+       "coups": 0,
+       "appats": 0
+      },
+      "nuit": {
+       "d": 1.568,
+       "proche": 0.711,
+       "coups": 0,
+       "appats": 0
+      }
+     },
+     "frappe": {
+      "jour": {
+       "d": 2.053,
+       "proche": 0.552,
+       "coups": 0,
+       "appats": 0
+      },
+      "nuit": {
+       "d": 1.654,
+       "proche": 0.704,
+       "coups": 0,
+       "appats": 0
+      }
+     },
+     "nourrit": {
+      "jour": {
+       "d": 1.778,
+       "proche": 0.645,
+       "coups": 0,
+       "appats": 0
+      },
+      "nuit": {
+       "d": 1.291,
+       "proche": 0.806,
+       "coups": 0,
+       "appats": 0
+      }
+     },
+     "ampleur": {
+      "sans": 0.0608,
+      "frappe": 0.0602
+     }
+    }
+   },
+   "naif": {
+    "jour": {
+     "d": 1.553,
+     "proche": 0.737,
+     "coups": 0,
+     "appats": 0
+    },
+    "nuit": {
+     "d": 1.439,
+     "proche": 0.787,
+     "coups": 0,
+     "appats": 0
+    }
+   },
+   "frappeNaif": {
+    "jour": {
+     "d": 1.199,
+     "proche": 0.734,
+     "coups": 115,
+     "appats": 0
+    },
+    "nuit": {
+     "d": 1.026,
+     "proche": 0.789,
+     "coups": 146,
+     "appats": 0
+    }
+   },
+   "frappeApres": {
+    "jour": {
+     "d": 1.692,
+     "proche": 0.585,
+     "coups": 51,
+     "appats": 0
+    },
+    "nuit": {
+     "d": 1.278,
+     "proche": 0.694,
+     "coups": 70,
+     "appats": 0
+    }
+   },
+   "nourritNaif": {
+    "jour": {
+     "d": 6.255,
+     "proche": 0.062,
+     "coups": 0,
+     "appats": 12
+    },
+    "nuit": {
+     "d": 4.834,
+     "proche": 0.078,
+     "coups": 0,
+     "appats": 12
+    }
+   },
+   "nourritSans": {
+    "jour": {
+     "d": 6.282,
+     "proche": 0.033,
+     "coups": 0,
+     "appats": 4
+    },
+    "nuit": {
+     "d": 5.367,
+     "proche": 0.058,
+     "coups": 0,
+     "appats": 4
+    }
+   },
+   "nourritApres": {
+    "jour": {
+     "d": 4.425,
+     "proche": 0.057,
+     "coups": 0,
+     "appats": 8
+    },
+    "nuit": {
+     "d": 4.062,
+     "proche": 0,
+     "coups": 0,
+     "appats": 0
+    }
+   },
+   "tradition": [
+    {
+     "c": 10,
+     "ampleur": 0.0034,
+     "coups": 165,
+     "d": 1.131
+    },
+    {
+     "c": 20,
+     "ampleur": 0.0047,
+     "coups": 170,
+     "d": 1.117
+    },
+    {
+     "c": 30,
+     "ampleur": 0.0036,
+     "coups": 165,
+     "d": 1.145
+    },
+    {
+     "c": 40,
+     "ampleur": 0.0073,
+     "coups": 157,
+     "d": 1.189
+    },
+    {
+     "c": 50,
+     "ampleur": 0.0056,
+     "coups": 165,
+     "d": 1.138
+    },
+    {
+     "c": 60,
+     "ampleur": 0.0048,
+     "coups": 156,
+     "d": 1.196
+    },
+    {
+     "c": 70,
+     "ampleur": 0.0054,
+     "coups": 166,
+     "d": 1.181
+    },
+    {
+     "c": 80,
+     "ampleur": 0.0034,
+     "coups": 164,
+     "d": 1.144
+    },
+    {
+     "c": 90,
+     "ampleur": 0.0043,
+     "coups": 166,
+     "d": 1.18
+    },
+    {
+     "c": 100,
+     "ampleur": 0.0031,
+     "coups": 165,
+     "d": 1.195
+    },
+    {
+     "c": 110,
+     "ampleur": 0.0034,
+     "coups": 165,
+     "d": 1.197
+    },
+    {
+     "c": 120,
+     "ampleur": 0.0038,
+     "coups": 166,
+     "d": 1.182
+    }
+   ]
+  },
+  {
+   "nom": "omnivore",
+   "lignee": "Jaloso chapardeur de bois",
+   "id": 168,
+   "masse": 0.5,
+   "vegetal": 0.63,
+   "habitat": "savane",
+   "plasticite": {
+    "eta": 0.009702785611246875,
+    "sigma": 0.2940515755365928,
+    "imitation": 0.2,
+    "appetit": 0.6,
+    "douleur": 0.5622562132624903,
+    "paresse": 0.2
+   },
+   "vies": {
+    "2": {
+     "sans": {
+      "jour": {
+       "d": 1.557,
+       "proche": 0.748,
+       "coups": 0,
+       "appats": 0
+      },
+      "nuit": {
+       "d": 1.746,
+       "proche": 0.705,
+       "coups": 0,
+       "appats": 0
+      }
+     },
+     "frappe": {
+      "jour": {
+       "d": 1.539,
+       "proche": 0.753,
+       "coups": 0,
+       "appats": 0
+      },
+      "nuit": {
+       "d": 1.539,
+       "proche": 0.768,
+       "coups": 0,
+       "appats": 0
+      }
+     },
+     "nourrit": {
+      "jour": {
+       "d": 1.558,
+       "proche": 0.747,
+       "coups": 0,
+       "appats": 0
+      },
+      "nuit": {
+       "d": 1.744,
+       "proche": 0.705,
+       "coups": 0,
+       "appats": 0
+      }
+     },
+     "ampleur": {
+      "sans": 0.0048,
+      "frappe": 0.0152
+     }
+    },
+    "10": {
+     "sans": {
+      "jour": {
+       "d": 1.477,
+       "proche": 0.803,
+       "coups": 0,
+       "appats": 0
+      },
+      "nuit": {
+       "d": 1.44,
+       "proche": 0.823,
+       "coups": 0,
+       "appats": 0
+      }
+     },
+     "frappe": {
+      "jour": {
+       "d": 1.423,
+       "proche": 0.774,
+       "coups": 0,
+       "appats": 0
+      },
+      "nuit": {
+       "d": 1.346,
+       "proche": 0.825,
+       "coups": 0,
+       "appats": 0
+      }
+     },
+     "nourrit": {
+      "jour": {
+       "d": 1.616,
+       "proche": 0.743,
+       "coups": 0,
+       "appats": 0
+      },
+      "nuit": {
+       "d": 1.805,
+       "proche": 0.673,
+       "coups": 0,
+       "appats": 0
+      }
+     },
+     "ampleur": {
+      "sans": 0.0241,
+      "frappe": 0.0302
+     }
+    },
+    "40": {
+     "sans": {
+      "jour": {
+       "d": 1.984,
+       "proche": 0.569,
+       "coups": 0,
+       "appats": 0
+      },
+      "nuit": {
+       "d": 2.085,
+       "proche": 0.524,
+       "coups": 0,
+       "appats": 0
+      }
+     },
+     "frappe": {
+      "jour": {
+       "d": 1.43,
+       "proche": 0.757,
+       "coups": 0,
+       "appats": 0
+      },
+      "nuit": {
+       "d": 1.669,
+       "proche": 0.68,
+       "coups": 0,
+       "appats": 0
+      }
+     },
+     "nourrit": {
+      "jour": {
+       "d": 1.534,
+       "proche": 0.762,
+       "coups": 0,
+       "appats": 0
+      },
+      "nuit": {
+       "d": 1.527,
+       "proche": 0.769,
+       "coups": 0,
+       "appats": 0
+      }
+     },
+     "ampleur": {
+      "sans": 0.0635,
+      "frappe": 0.0934
+     }
+    }
+   },
+   "naif": {
+    "jour": {
+     "d": 1.529,
+     "proche": 0.763,
+     "coups": 0,
+     "appats": 0
+    },
+    "nuit": {
+     "d": 1.46,
+     "proche": 0.814,
+     "coups": 0,
+     "appats": 0
+    }
+   },
+   "frappeNaif": {
+    "jour": {
+     "d": 1.13,
+     "proche": 0.761,
+     "coups": 137,
+     "appats": 0
+    },
+    "nuit": {
+     "d": 1.288,
+     "proche": 0.708,
+     "coups": 69,
+     "appats": 0
+    }
+   },
+   "frappeApres": {
+    "jour": {
+     "d": 1.337,
+     "proche": 0.693,
+     "coups": 66,
+     "appats": 0
+    },
+    "nuit": {
+     "d": 1.443,
+     "proche": 0.674,
+     "coups": 63,
+     "appats": 0
+    }
+   },
+   "nourritNaif": {
+    "jour": {
+     "d": 6.359,
+     "proche": 0.019,
+     "coups": 0,
+     "appats": 6
+    },
+    "nuit": {
+     "d": 4.187,
+     "proche": 0,
+     "coups": 0,
+     "appats": 0
+    }
+   },
+   "nourritSans": {
+    "jour": {
+     "d": 4.464,
+     "proche": 0.037,
+     "coups": 0,
+     "appats": 3
+    },
+    "nuit": {
+     "d": 4.072,
+     "proche": 0.018,
+     "coups": 0,
+     "appats": 0
+    }
+   },
+   "nourritApres": {
+    "jour": {
+     "d": 6.336,
+     "proche": 0.021,
+     "coups": 0,
+     "appats": 3
+    },
+    "nuit": {
+     "d": 5.917,
+     "proche": 0.011,
+     "coups": 0,
+     "appats": 0
+    }
+   },
+   "tradition": [
+    {
+     "c": 10,
+     "ampleur": 0.0046,
+     "coups": 119,
+     "d": 1.102
+    },
+    {
+     "c": 20,
+     "ampleur": 0.0047,
+     "coups": 120,
+     "d": 1.095
+    },
+    {
+     "c": 30,
+     "ampleur": 0.0047,
+     "coups": 122,
+     "d": 1.104
+    },
+    {
+     "c": 40,
+     "ampleur": 0.0047,
+     "coups": 123,
+     "d": 1.107
+    },
+    {
+     "c": 50,
+     "ampleur": 0.0049,
+     "coups": 130,
+     "d": 1.107
+    },
+    {
+     "c": 60,
+     "ampleur": 0.0043,
+     "coups": 127,
+     "d": 1.107
+    },
+    {
+     "c": 70,
+     "ampleur": 0.0046,
+     "coups": 122,
+     "d": 1.105
+    },
+    {
+     "c": 80,
+     "ampleur": 0.0033,
+     "coups": 121,
+     "d": 1.101
+    },
+    {
+     "c": 90,
+     "ampleur": 0.004,
+     "coups": 122,
+     "d": 1.101
+    },
+    {
+     "c": 100,
+     "ampleur": 0.0027,
+     "coups": 125,
+     "d": 1.101
+    },
+    {
+     "c": 110,
+     "ampleur": 0.0031,
+     "coups": 117,
+     "d": 1.102
+    },
+    {
+     "c": 120,
+     "ampleur": 0.0044,
+     "coups": 118,
+     "d": 1.104
+    }
+   ]
+  },
+  {
+   "nom": "brouteur lourd",
+   "lignee": "Ouloume fureteur de sources chaudes",
+   "id": 265,
+   "masse": 7.18,
+   "vegetal": 0.7,
+   "habitat": "savane",
+   "plasticite": {
+    "eta": 0.010000000000000002,
+    "sigma": 0.3,
+    "imitation": 0.2,
+    "appetit": 0.6,
+    "douleur": 0.5,
+    "paresse": 0.2
+   },
+   "vies": {
+    "2": {
+     "sans": {
+      "jour": {
+       "d": 1.367,
+       "proche": 0.805,
+       "coups": 0,
+       "appats": 0
+      },
+      "nuit": {
+       "d": 1.288,
+       "proche": 0.853,
+       "coups": 0,
+       "appats": 0
+      }
+     },
+     "frappe": {
+      "jour": {
+       "d": 1.329,
+       "proche": 0.811,
+       "coups": 0,
+       "appats": 0
+      },
+      "nuit": {
+       "d": 1.322,
+       "proche": 0.833,
+       "coups": 0,
+       "appats": 0
+      }
+     },
+     "nourrit": {
+      "jour": {
+       "d": 1.384,
+       "proche": 0.791,
+       "coups": 0,
+       "appats": 0
+      },
+      "nuit": {
+       "d": 1.279,
+       "proche": 0.856,
+       "coups": 0,
+       "appats": 0
+      }
+     },
+     "ampleur": {
+      "sans": 0.0044,
+      "frappe": 0.0144
+     }
+    },
+    "10": {
+     "sans": {
+      "jour": {
+       "d": 1.377,
+       "proche": 0.799,
+       "coups": 0,
+       "appats": 0
+      },
+      "nuit": {
+       "d": 1.281,
+       "proche": 0.853,
+       "coups": 0,
+       "appats": 0
+      }
+     },
+     "frappe": {
+      "jour": {
+       "d": 1.366,
+       "proche": 0.815,
+       "coups": 0,
+       "appats": 0
+      },
+      "nuit": {
+       "d": 1.275,
+       "proche": 0.858,
+       "coups": 0,
+       "appats": 0
+      }
+     },
+     "nourrit": {
+      "jour": {
+       "d": 1.381,
+       "proche": 0.792,
+       "coups": 0,
+       "appats": 0
+      },
+      "nuit": {
+       "d": 1.273,
+       "proche": 0.858,
+       "coups": 0,
+       "appats": 0
+      }
+     },
+     "ampleur": {
+      "sans": 0.0143,
+      "frappe": 0.0266
+     }
+    },
+    "40": {
+     "sans": {
+      "jour": {
+       "d": 1.131,
+       "proche": 0.853,
+       "coups": 0,
+       "appats": 0
+      },
+      "nuit": {
+       "d": 1.313,
+       "proche": 0.839,
+       "coups": 0,
+       "appats": 0
+      }
+     },
+     "frappe": {
+      "jour": {
+       "d": 1.221,
+       "proche": 0.877,
+       "coups": 0,
+       "appats": 0
+      },
+      "nuit": {
+       "d": 1.188,
+       "proche": 0.86,
+       "coups": 0,
+       "appats": 0
+      }
+     },
+     "nourrit": {
+      "jour": {
+       "d": 1.244,
+       "proche": 0.848,
+       "coups": 0,
+       "appats": 0
+      },
+      "nuit": {
+       "d": 1.249,
+       "proche": 0.858,
+       "coups": 0,
+       "appats": 0
+      }
+     },
+     "ampleur": {
+      "sans": 0.0295,
+      "frappe": 0.0748
+     }
+    }
+   },
+   "naif": {
+    "jour": {
+     "d": 1.386,
+     "proche": 0.794,
+     "coups": 0,
+     "appats": 0
+    },
+    "nuit": {
+     "d": 1.279,
+     "proche": 0.856,
+     "coups": 0,
+     "appats": 0
+    }
+   },
+   "frappeNaif": {
+    "jour": {
+     "d": 0.939,
+     "proche": 0.794,
+     "coups": 256,
+     "appats": 0
+    },
+    "nuit": {
+     "d": 0.699,
+     "proche": 0.856,
+     "coups": 278,
+     "appats": 0
+    }
+   },
+   "frappeApres": {
+    "jour": {
+     "d": 0.616,
+     "proche": 0.877,
+     "coups": 282,
+     "appats": 0
+    },
+    "nuit": {
+     "d": 0.678,
+     "proche": 0.86,
+     "coups": 279,
+     "appats": 0
+    }
+   },
+   "nourritNaif": {
+    "jour": {
+     "d": 6.8,
+     "proche": 0,
+     "coups": 0,
+     "appats": 0
+    },
+    "nuit": {
+     "d": 4.245,
+     "proche": 0.253,
+     "coups": 0,
+     "appats": 15
+    }
+   },
+   "nourritSans": {
+    "jour": {
+     "d": 4.02,
+     "proche": 0.129,
+     "coups": 0,
+     "appats": 15
+    },
+    "nuit": {
+     "d": 5.347,
+     "proche": 0.067,
+     "coups": 0,
+     "appats": 7
+    }
+   },
+   "nourritApres": {
+    "jour": {
+     "d": 5.498,
+     "proche": 0.017,
+     "coups": 0,
+     "appats": 3
+    },
+    "nuit": {
+     "d": 3.836,
+     "proche": 0.385,
+     "coups": 0,
+     "appats": 29
+    }
+   },
+   "tradition": [
+    {
+     "c": 10,
+     "ampleur": 0.003,
+     "coups": 267,
+     "d": 0.937
+    },
+    {
+     "c": 20,
+     "ampleur": 0.0029,
+     "coups": 267,
+     "d": 0.935
+    },
+    {
+     "c": 30,
+     "ampleur": 0.0026,
+     "coups": 267,
+     "d": 0.938
+    },
+    {
+     "c": 40,
+     "ampleur": 0.003,
+     "coups": 267,
+     "d": 0.939
+    },
+    {
+     "c": 50,
+     "ampleur": 0.0035,
+     "coups": 267,
+     "d": 0.939
+    },
+    {
+     "c": 60,
+     "ampleur": 0.003,
+     "coups": 267,
+     "d": 0.938
+    },
+    {
+     "c": 70,
+     "ampleur": 0.0015,
+     "coups": 267,
+     "d": 0.938
+    },
+    {
+     "c": 80,
+     "ampleur": 0.0014,
+     "coups": 267,
+     "d": 0.938
+    },
+    {
+     "c": 90,
+     "ampleur": 0.0013,
+     "coups": 267,
+     "d": 0.938
+    },
+    {
+     "c": 100,
+     "ampleur": 0.0013,
+     "coups": 267,
+     "d": 0.938
+    },
+    {
+     "c": 110,
+     "ampleur": 0.0016,
+     "coups": 267,
+     "d": 0.937
+    },
+    {
+     "c": 120,
+     "ampleur": 0.0015,
+     "coups": 267,
+     "d": 0.938
+    }
+   ]
+  }
+ ]
+}
